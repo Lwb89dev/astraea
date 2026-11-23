@@ -4,6 +4,7 @@ import 'dart:developer' as developer;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/event_model.dart';
+import '../models/import_summary.dart';
 import '../services/kairos_local_service.dart';
 import '../utils/event_timestamp.dart';
 import 'auth_provider.dart';
@@ -171,13 +172,29 @@ class EventsNotifier extends AsyncNotifier<List<Event>> {
     String? password,
     required String defaultTimezone,
   }) async {
+    final summary = await importSummaryFromIcs(
+      raw,
+      password: password,
+      defaultTimezone: defaultTimezone,
+    );
+    return summary.added;
+  }
+
+  /// [importFromIcs] with a full account of what happened (see
+  /// [ImportSummary]). This is what the "import from another calendar" flow
+  /// uses, for both an `.ics` file and the calendars of the device.
+  Future<ImportSummary> importSummaryFromIcs(
+    String raw, {
+    String? password,
+    required String defaultTimezone,
+  }) async {
     developer.log(
-      'EventsNotifier.importFromIcs called',
+      'EventsNotifier.importSummaryFromIcs called',
       name: 'EventsNotifier',
     );
-    final written = await ref
+    final summary = await ref
         .read(localStorageServiceProvider)
-        .importEventsFromIcs(
+        .importEvents(
           raw,
           password: password,
           defaultTimezone: defaultTimezone,
@@ -188,7 +205,7 @@ class EventsNotifier extends AsyncNotifier<List<Event>> {
     for (final event in state.value ?? const <Event>[]) {
       await notifications.scheduleForEvent(event);
     }
-    return written;
+    return summary;
   }
 
   Future<void> _publishInBackground(Event event) async {

@@ -9,6 +9,7 @@ import '../models/app_settings.dart';
 import '../models/event_model.dart';
 import '../models/user_model.dart';
 import '../utils/constants.dart';
+import '../models/import_summary.dart';
 import '../utils/ics.dart';
 import '../utils/relay_url.dart';
 import 'export_encryption_service.dart';
@@ -164,15 +165,39 @@ class LocalStorageService {
   ///
   /// Merges by [Event.id] with the same last-write-wins rule used for relay
   /// sync, so re-importing an old backup can't clobber newer local edits.
-  /// Events from other apps get fresh ids (see [IcsCodec.decode]) and are
-  /// always added. Returns how many events were actually written.
+  /// Events from other apps are added only if absent (see [importEvents]).
+  /// Returns how many events were actually written.
   Future<int> importEventsFromIcs(
     String raw, {
     String? password,
     required String defaultTimezone,
   }) async {
+    final summary = await importEvents(
+      raw,
+      password: password,
+      defaultTimezone: defaultTimezone,
+    );
+    return summary.added;
+  }
+
+  /// [importEventsFromIcs] with a full account of what happened.
+  ///
+  /// Two merge rules, by where an event came from:
+  ///  * An Astraea export keeps its ids and merges last-write-wins, so an old
+  ///    backup cannot clobber newer edits.
+  ///  * An event from another app has an id derived from its UID (see
+  ///    [IcsCodec.decodeWithOrigin]) and is added only if that id is unknown
+  ///    here. Importing the same calendar again therefore adds nothing twice,
+  ///    keeps the edits made to what was imported before, and does not bring
+  ///    back an event that was deleted since: deletions are kept as
+  ///    tombstones, which count as "already present".
+  Future<ImportSummary> importEvents(
+    String raw, {
+    String? password,
+    required String defaultTimezone,
+  }) async {
     developer.log(
-      'LocalStorageService.importEventsFromIcs called',
+      'LocalStorageService.importEvents called',
       name: 'LocalStorageService',
     );
     final String ics;
@@ -188,17 +213,35 @@ class LocalStorageService {
       ics = raw;
     }
 
-    final incoming = IcsCodec.decode(ics, defaultTimezone: defaultTimezone);
+    final incoming = IcsCodec.decodeWithOrigin(
+      ics,
+      defaultTimezone: defaultTimezone,
+    );
     final existingById = {for (final e in await loadEvents()) e.id: e};
-    var written = 0;
-    for (final event in incoming) {
+    var added = 0;
+    var alreadyPresent = 0;
+    var simplified = 0;
+    for (final decoded in incoming) {
+      final event = decoded.event;
       final existing = existingById[event.id];
-      if (existing == null || event.updatedAt.isAfter(existing.updatedAt)) {
-        await saveEvent(event);
-        written++;
+      final write = decoded.fromOtherApp
+          ? existing == null
+          : existing == null || event.updatedAt.isAfter(existing.updatedAt);
+      if (!write) {
+        alreadyPresent++;
+        continue;
       }
+      await saveEvent(event);
+      // Remember it, so the same UID twice in one file is not written twice.
+      existingById[event.id] = event;
+      added++;
+      if (decoded.recurrenceSimplified) simplified++;
     }
-    return written;
+    return ImportSummary(
+      added: added,
+      alreadyPresent: alreadyPresent,
+      recurrencesSimplified: simplified,
+    );
   }
 
   // ---------------------------------------------------------------------
@@ -351,6 +394,18 @@ class LocalStorageService {
     );
     final prefs = await _prefs;
     await prefs.setBool(AppConstants.prefsEnteredKey, true);
+  }
+
+  /// Whether the first-run "import from another calendar" offer has already
+  /// been considered. See [AppConstants.prefsImportOfferSeenKey].
+  Future<bool> hasSeenImportOffer() async {
+    final prefs = await _prefs;
+    return prefs.getBool(AppConstants.prefsImportOfferSeenKey) ?? false;
+  }
+
+  Future<void> markImportOfferSeen() async {
+    final prefs = await _prefs;
+    await prefs.setBool(AppConstants.prefsImportOfferSeenKey, true);
   }
 
   // ---------------------------------------------------------------------

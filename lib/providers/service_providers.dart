@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../services/calendar_sync_service.dart';
+import '../services/device_calendar_service.dart';
 import '../services/geocoding_service.dart';
 import '../services/export_encryption_service.dart';
 import '../services/file_cache_service.dart';
@@ -28,6 +29,12 @@ final localStorageServiceProvider = Provider<LocalStorageService>((ref) {
   return LocalStorageService(
     exportEncryptionService: ref.watch(exportEncryptionServiceProvider),
   );
+});
+
+/// Reads the calendars already on the phone (Android only), for the "import
+/// from another calendar" flow.
+final deviceCalendarServiceProvider = Provider<DeviceCalendarService>((ref) {
+  return DeviceCalendarService();
 });
 
 final nostrServiceProvider = Provider<NostrService>((ref) {

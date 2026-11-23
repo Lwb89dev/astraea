@@ -29,6 +29,7 @@ import '../utils/constants.dart';
 import '../utils/formatter.dart';
 import '../utils/relay_url.dart';
 import 'entry_screen.dart';
+import 'import_calendar_screen.dart';
 import 'widgets/timezone_picker.dart';
 import '../widgets/astraea_ui.dart';
 
@@ -718,6 +719,15 @@ class _DataSection extends ConsumerWidget {
           title: Text(l10n.exportEvents),
           subtitle: Text(l10n.exportEventsSubtitle),
           onTap: () => _export(context, ref),
+        ),
+        ListTile(
+          key: const Key('settings-import-another-calendar'),
+          leading: const Icon(Icons.move_to_inbox_outlined),
+          title: Text(l10n.importFromAnotherCalendar),
+          subtitle: Text(l10n.importFromAnotherCalendarSubtitle),
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute(builder: (_) => const ImportCalendarScreen()),
+          ),
         ),
         ListTile(
           leading: const Icon(Icons.download_outlined),

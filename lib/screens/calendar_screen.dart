@@ -16,6 +16,7 @@ import '../utils/formatter.dart';
 import '../utils/recurrence.dart';
 import 'event_details_screen.dart';
 import 'event_editor_screen.dart';
+import 'import_calendar_screen.dart';
 import 'settings_screen.dart';
 import '../widgets/astraea_ui.dart';
 
@@ -41,7 +42,18 @@ class _CalendarScreenState extends ConsumerState<CalendarScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       unawaited(ref.read(syncProvider.notifier).syncOnStartup());
+      unawaited(_offerImport());
     });
+  }
+
+  /// Once, on a fresh install with an empty calendar: "coming from another
+  /// calendar?". It must never get in the way, so any failure is ignored.
+  Future<void> _offerImport() async {
+    try {
+      await offerImportOnFirstRun(context, ref);
+    } catch (_) {
+      // The offer is a convenience, not something worth surfacing an error for.
+    }
   }
 
   @override

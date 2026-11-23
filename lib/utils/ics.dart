@@ -1,8 +1,31 @@
+import 'package:timezone/timezone.dart' as tz;
 import 'package:uuid/uuid.dart';
 
 import '../models/event_model.dart';
 import '../models/event_place.dart';
 import '../models/reminder_model.dart';
+
+/// One VEVENT as [IcsCodec.decodeWithOrigin] read it, with what the importer
+/// needs to treat it correctly.
+class DecodedEvent {
+  const DecodedEvent({
+    required this.event,
+    required this.fromOtherApp,
+    required this.recurrenceSimplified,
+  });
+
+  final Event event;
+
+  /// False for an event Astraea itself exported (its id is the original id, so
+  /// re-importing is a last-write-wins merge). True for anything else: it got
+  /// a stable id derived from the source UID, so importing the same calendar
+  /// twice addresses the same event instead of adding a copy.
+  final bool fromOtherApp;
+
+  /// The source had a recurrence rule Astraea cannot expand (BYDAY, INTERVAL
+  /// above 1, ...), so the event was imported as a one-off on its first date.
+  final bool recurrenceSimplified;
+}
 
 /// Encodes/decodes Astraea events as iCalendar (RFC 5545) — the interchange
 /// format every other calendar app speaks, so an export can be opened in
@@ -29,6 +52,11 @@ class IcsCodec {
   static const _colorProperty = 'X-ASTRAEA-COLOR';
   static const _legacyTzProperty = 'X-EPOCHS-TZ';
   static const _legacyColorProperty = 'X-EPOCHS-COLOR';
+
+  /// Set by an importer that had to drop a repeat rule before handing the
+  /// event over (see `DeviceCalendarIcs`), so that the import summary still
+  /// counts it as simplified.
+  static const recurrenceSimplifiedProperty = 'X-ASTRAEA-SIMPLIFIED';
 
   // ---------------------------------------------------------------------
   // Encode
@@ -183,11 +211,27 @@ class IcsCodec {
   /// [defaultTimezone] is used for events that carry no app timezone property
   /// anything exported by another app).
   static List<Event> decode(String text, {required String defaultTimezone}) {
+    return [
+      for (final decoded in decodeWithOrigin(
+        text,
+        defaultTimezone: defaultTimezone,
+      ))
+        decoded.event,
+    ];
+  }
+
+  /// Like [decode], but also says where each event came from and whether its
+  /// recurrence had to be simplified — what an importer needs to merge it
+  /// sensibly and to tell the user what was lost.
+  static List<DecodedEvent> decodeWithOrigin(
+    String text, {
+    required String defaultTimezone,
+  }) {
     if (!text.contains('BEGIN:VCALENDAR')) {
       throw const FormatException('Not an iCalendar (.ics) file.');
     }
     final lines = _unfold(text);
-    final events = <Event>[];
+    final events = <DecodedEvent>[];
 
     List<String>? current;
     for (final line in lines) {
@@ -225,8 +269,14 @@ class IcsCodec {
     return out;
   }
 
-  static Event? _parseEvent(List<String> lines, String defaultTimezone) {
+  static DecodedEvent? _parseEvent(List<String> lines, String defaultTimezone) {
     String? uid;
+    DateTime? stamp;
+    String? recurrenceId;
+    String? startZone;
+    String? endZoneId;
+    var recurrenceRulePresent = false;
+    var recurrenceDropped = false;
     String? summary;
     String? description;
     String? location;
@@ -248,6 +298,8 @@ class IcsCodec {
       switch (name) {
         case 'UID':
           uid = value;
+        case 'DTSTAMP':
+          stamp = _parseDateTime(value);
         case 'SUMMARY':
           summary = _unescape(value);
         case 'DESCRIPTION':
@@ -263,11 +315,25 @@ class IcsCodec {
         case _colorProperty || _legacyColorProperty:
           color = value.trim();
         case 'DTSTART':
-          isAllDay = params.contains('VALUE=DATE');
-          start = _parseDateTime(value);
+          isAllDay = params.toUpperCase().contains('VALUE=DATE');
+          final zoneId = _tzid(params);
+          start = _parseDateTimeIn(value, zoneId, defaultTimezone);
+          startZone = zoneId == null ? null : _resolveZone(zoneId)?.name;
+          endZoneId ??= zoneId;
         case 'DTEND':
-          end = _parseDateTime(value);
+          // A DTEND without its own TZID is in the same zone as the start.
+          end = _parseDateTimeIn(
+            value,
+            _tzid(params) ?? endZoneId,
+            defaultTimezone,
+          );
+        case recurrenceSimplifiedProperty:
+          recurrenceDropped = true;
+        case 'RECURRENCE-ID':
+          // Overrides one occurrence of a series and shares the series' UID.
+          recurrenceId = value.trim();
         case 'RRULE':
+          recurrenceRulePresent = true;
           final parsed = _parseRecurrence(value);
           recurrence = parsed.$1;
           recurrenceEnd = parsed.$2;
@@ -285,19 +351,21 @@ class IcsCodec {
     final effectiveEnd = end ?? start.add(const Duration(hours: 1));
     final now = DateTime.now().toUtc();
 
-    return Event(
+    final appId = _appUidId(uid);
+    final event = Event(
       // Reuse the exported id when this came from Astraea (or its former
-      // Epochs identity), so re-importing an
-      // export updates events in place instead of duplicating them. Anything
-      // else gets a fresh id.
-      id: _appUidId(uid) ?? _uuid.v4(),
+      // Epochs identity), so re-importing an export updates events in place
+      // instead of duplicating them. Anything else gets an id derived from
+      // its UID, so importing the same calendar again addresses the same
+      // event; with no UID there is nothing to derive from, so a fresh one.
+      id: appId ?? (uid == null ? _uuid.v4() : _foreignId(uid, recurrenceId)),
       title: summary ?? '',
       description: description ?? '',
       startTimeUtc: start,
       endTimeUtc: effectiveEnd.isAfter(start)
           ? effectiveEnd
           : start.add(const Duration(hours: 1)),
-      timezone: timezone ?? defaultTimezone,
+      timezone: timezone ?? startZone ?? defaultTimezone,
       isAllDay: isAllDay,
       recurrence: recurrence,
       recurrenceEnd: recurrenceEnd,
@@ -310,8 +378,27 @@ class IcsCodec {
       ),
       synced: false,
       createdAt: now,
-      updatedAt: now,
+      // An Astraea export writes the event's last change as DTSTAMP, and the
+      // merge on import is last-write-wins on it: stamping a restored backup
+      // "now" would let an old file overwrite newer local edits. Other apps'
+      // DTSTAMP says when their file was written, not when the event changed,
+      // so those are stamped "now" (and are never overwritten anyway).
+      updatedAt: appId != null ? (stamp ?? now) : now,
     );
+    return DecodedEvent(
+      event: event,
+      fromOtherApp: appId == null,
+      recurrenceSimplified:
+          recurrenceDropped ||
+          (recurrenceRulePresent && recurrence == RecurrenceType.none),
+    );
+  }
+
+  /// Id for an event that came from another app: stable for a given UID (and
+  /// RECURRENCE-ID, so a moved occurrence does not overwrite its series).
+  static String _foreignId(String uid, String? recurrenceId) {
+    final key = recurrenceId == null ? uid : '$uid|$recurrenceId';
+    return _uuid.v5(Namespace.url.value, 'astraea:ics-import:$key');
   }
 
   /// Extracts an event id from current and pre-rename Astraea export UIDs.
@@ -334,30 +421,139 @@ class IcsCodec {
     final value = line.substring(colon + 1);
     final semi = head.indexOf(';');
     if (semi < 0) return (head.toUpperCase(), '', value);
+    // Parameter *values* keep their case: a TZID such as Europe/Rome is
+    // case-sensitive. Callers upper-case when comparing keywords.
     return (
       head.substring(0, semi).toUpperCase(),
-      head.substring(semi + 1).toUpperCase(),
+      head.substring(semi + 1),
       value,
     );
   }
 
-  /// Parses "20260715T130000Z", "20260715T130000" (floating — treated as UTC,
-  /// since we have no VTIMEZONE support) or "20260715" (DATE).
-  static DateTime? _parseDateTime(String value) {
+  /// Parses "20260715T130000Z", "20260715T130000" or "20260715" (DATE) with no
+  /// zone context, so a local time is read as UTC. Only used for values that
+  /// carry no zone of their own, such as an RRULE's UNTIL.
+  static DateTime? _parseDateTime(String value) =>
+      _parseDateTimeIn(value, null, 'UTC');
+
+  /// Parses an iCalendar date-time. A UTC value (`...Z`) and a plain DATE are
+  /// taken as they are. A local date-time is read in [tzid] when the property
+  /// names one, otherwise in [defaultTimezone] (RFC 5545 "floating" time means
+  /// the viewer's own zone). If neither zone can be resolved it falls back to
+  /// treating the wall-clock time as UTC, which is what this parser did before
+  /// it knew about zones.
+  static DateTime? _parseDateTimeIn(
+    String value,
+    String? tzid,
+    String defaultTimezone,
+  ) {
     final v = value.trim();
     final match = RegExp(
       r'^(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})(Z?))?$',
     ).firstMatch(v);
     if (match == null) return null;
-    return DateTime.utc(
-      int.parse(match.group(1)!),
-      int.parse(match.group(2)!),
-      int.parse(match.group(3)!),
-      int.parse(match.group(4) ?? '0'),
-      int.parse(match.group(5) ?? '0'),
-      int.parse(match.group(6) ?? '0'),
+    final year = int.parse(match.group(1)!);
+    final month = int.parse(match.group(2)!);
+    final day = int.parse(match.group(3)!);
+    final hasTime = match.group(4) != null;
+    final isUtc = match.group(7) == 'Z';
+    final hour = int.parse(match.group(4) ?? '0');
+    final minute = int.parse(match.group(5) ?? '0');
+    final second = int.parse(match.group(6) ?? '0');
+    if (!hasTime || isUtc) {
+      return DateTime.utc(year, month, day, hour, minute, second);
+    }
+    final location =
+        (tzid == null ? null : _resolveZone(tzid)) ??
+        _resolveZone(defaultTimezone);
+    if (location == null) {
+      return DateTime.utc(year, month, day, hour, minute, second);
+    }
+    final local = tz.TZDateTime(
+      location,
+      year,
+      month,
+      day,
+      hour,
+      minute,
+      second,
+    );
+    return DateTime.fromMillisecondsSinceEpoch(
+      local.millisecondsSinceEpoch,
+      isUtc: true,
     );
   }
+
+  /// The TZID parameter of a property, quotes stripped, or null.
+  static String? _tzid(String params) {
+    final match = RegExp(
+      r'(?:^|;)TZID=("[^"]*"|[^;]*)',
+      caseSensitive: false,
+    ).firstMatch(params);
+    final raw = match?.group(1)?.replaceAll('"', '').trim();
+    return (raw == null || raw.isEmpty) ? null : raw;
+  }
+
+  /// Finds the IANA zone a TZID refers to, or null. Accepts the IANA name
+  /// itself, Windows zone names (what Outlook writes), and the path-prefixed
+  /// form some apps use (`/mozilla.org/20050126_1/Europe/Rome`). Needs the
+  /// timezone database to be initialised, as it is at app start; without it
+  /// everything resolves to null.
+  static tz.Location? _resolveZone(String raw) {
+    final name = raw.trim();
+    if (name.isEmpty) return null;
+    final candidates = <String>[?_windowsZones[name], name];
+    final parts = name.split('/').where((part) => part.isNotEmpty).toList();
+    for (var i = 1; i < parts.length; i++) {
+      candidates.add(parts.sublist(i).join('/'));
+    }
+    for (final candidate in candidates) {
+      try {
+        return tz.getLocation(candidate);
+      } catch (_) {
+        // Not a known zone name; try the next spelling.
+      }
+    }
+    return null;
+  }
+
+  /// Windows zone name -> IANA, for the zones Outlook-style exports use most.
+  /// Anything missing falls back to the importing user's own zone.
+  static const _windowsZones = <String, String>{
+    'UTC': 'UTC',
+    'GMT Standard Time': 'Europe/London',
+    'W. Europe Standard Time': 'Europe/Berlin',
+    'Central Europe Standard Time': 'Europe/Budapest',
+    'Romance Standard Time': 'Europe/Paris',
+    'Central European Standard Time': 'Europe/Warsaw',
+    'E. Europe Standard Time': 'Europe/Chisinau',
+    'FLE Standard Time': 'Europe/Kyiv',
+    'GTB Standard Time': 'Europe/Bucharest',
+    'Russian Standard Time': 'Europe/Moscow',
+    'Turkey Standard Time': 'Europe/Istanbul',
+    'Eastern Standard Time': 'America/New_York',
+    'Central Standard Time': 'America/Chicago',
+    'Mountain Standard Time': 'America/Denver',
+    'Pacific Standard Time': 'America/Los_Angeles',
+    'US Mountain Standard Time': 'America/Phoenix',
+    'Alaskan Standard Time': 'America/Anchorage',
+    'Hawaiian Standard Time': 'Pacific/Honolulu',
+    'Canada Central Standard Time': 'America/Regina',
+    'Atlantic Standard Time': 'America/Halifax',
+    'E. South America Standard Time': 'America/Sao_Paulo',
+    'Argentina Standard Time': 'America/Argentina/Buenos_Aires',
+    'India Standard Time': 'Asia/Kolkata',
+    'China Standard Time': 'Asia/Shanghai',
+    'Tokyo Standard Time': 'Asia/Tokyo',
+    'Korea Standard Time': 'Asia/Seoul',
+    'Singapore Standard Time': 'Asia/Singapore',
+    'Arab Standard Time': 'Asia/Riyadh',
+    'Israel Standard Time': 'Asia/Jerusalem',
+    'Egypt Standard Time': 'Africa/Cairo',
+    'South Africa Standard Time': 'Africa/Johannesburg',
+    'AUS Eastern Standard Time': 'Australia/Sydney',
+    'New Zealand Standard Time': 'Pacific/Auckland',
+  };
 
   /// Maps an RRULE to the MVP presets. Only a bare FREQ (with an optional
   /// UNTIL) is honoured: an INTERVAL other than 1, or any BY* part, describes a

@@ -46,6 +46,20 @@ Reminder notifications are scheduled locally by the operating system. Android
 may request notification and exact-alarm permissions. Internet access is used
 for optional Nostr sync and public profile/avatar retrieval.
 
+### Calendar access (Android, only when you import)
+
+"Import from another calendar" can copy the events of the calendars already on
+your phone (Google, Nextcloud/DAVx5, local calendar apps). This is the only
+reason Astraea declares the Android `READ_CALENDAR` permission, and it is asked
+for at the moment you choose that import, never at startup. Astraea only reads:
+it does not create, change or delete anything in your other calendars, and it
+does not keep reading afterwards. The events it copies are stored on the device
+like any event you create and, if you have sync turned on, are synchronized to
+your chosen relays encrypted like the rest of your calendar. You can decline
+the permission and import a `.ics` file instead, which needs no permission at
+all. Revoking it later in the system settings does not affect events already
+imported.
+
 ## Data deletion
 
 Local events can be deleted in the app. For synchronized events, Astraea also

@@ -1593,6 +1593,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Invitation declined'**
   String get invitationDeclined;
+
+  /// No description provided for @importFromAnotherCalendar.
+  ///
+  /// In en, this message translates to:
+  /// **'Import from another calendar'**
+  String get importFromAnotherCalendar;
+
+  /// No description provided for @importFromAnotherCalendarSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring your events over from the calendar app you used before'**
+  String get importFromAnotherCalendarSubtitle;
+
+  /// No description provided for @importAnotherIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose where your events are now. Astraea makes a copy; your other calendar is never changed.'**
+  String get importAnotherIntro;
+
+  /// No description provided for @importSourceDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendars on this phone'**
+  String get importSourceDevice;
+
+  /// No description provided for @importSourceDeviceSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything your calendar apps keep in the phone\'s own calendar'**
+  String get importSourceDeviceSubtitle;
+
+  /// No description provided for @importSourceFile.
+  ///
+  /// In en, this message translates to:
+  /// **'A calendar file (.ics)'**
+  String get importSourceFile;
+
+  /// No description provided for @importSourceFileSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Export it from your other calendar app, then pick the file here'**
+  String get importSourceFileSubtitle;
+
+  /// No description provided for @importNoDuplicatesNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Importing again never creates duplicates, and never overwrites what you changed here.'**
+  String get importNoDuplicatesNote;
+
+  /// No description provided for @importPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendar access was not allowed. You can allow it in the phone\'s settings, or import a .ics file instead.'**
+  String get importPermissionDenied;
+
+  /// No description provided for @importNoDeviceCalendars.
+  ///
+  /// In en, this message translates to:
+  /// **'No calendars were found on this phone.'**
+  String get importNoDeviceCalendars;
+
+  /// No description provided for @importChooseCalendars.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the calendars to import'**
+  String get importChooseCalendars;
+
+  /// No description provided for @importCalendarEventCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 event} other{{count} events}}'**
+  String importCalendarEventCount(int count);
+
+  /// No description provided for @importSelectedButton.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Import 1 event} other{Import {count} events}}'**
+  String importSelectedButton(int count);
+
+  /// No description provided for @importWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'Importing…'**
+  String get importWorking;
+
+  /// No description provided for @importFinishedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import finished'**
+  String get importFinishedTitle;
+
+  /// No description provided for @importResultAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 event added} other{{count} events added}}'**
+  String importResultAdded(int count);
+
+  /// No description provided for @importResultAlreadyHere.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 event was already here and was left as it is} other{{count} events were already here and were left as they are}}'**
+  String importResultAlreadyHere(int count);
+
+  /// No description provided for @importResultSimplified.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 repeating event uses a rule Astraea cannot show yet (for example “every Monday and Wednesday”), so it was added once, on its first date.} other{{count} repeating events use rules Astraea cannot show yet (for example “every Monday and Wednesday”), so each was added once, on its first date.}}'**
+  String importResultSimplified(int count);
+
+  /// No description provided for @importResultTruncated.
+  ///
+  /// In en, this message translates to:
+  /// **'This calendar is very large: only the first 20,000 events were imported.'**
+  String get importResultTruncated;
+
+  /// No description provided for @importEncryptedUseSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'This is an encrypted Astraea export. Restore it from Settings › Import events.'**
+  String get importEncryptedUseSettings;
+
+  /// No description provided for @importOfferTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming from another calendar?'**
+  String get importOfferTitle;
+
+  /// No description provided for @importOfferBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Bring your events over now, so you start with a calendar that is already full.'**
+  String get importOfferBody;
+
+  /// No description provided for @importOfferNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get importOfferNotNow;
 }
 
 class _AppLocalizationsDelegate

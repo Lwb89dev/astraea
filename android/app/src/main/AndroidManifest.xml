@@ -10,6 +10,10 @@
     <uses-permission android:name="android.permission.VIBRATE" />
     <!-- Encrypted sync to relays + fetching the public profile/avatar. -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- "Import from another calendar": a one-time, read-only copy of the
+         events in the calendars already on the phone. Requested only when the
+         user picks that import, never at startup; nothing is written back. -->
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
 
     <!-- allowBackup=false: Android's Auto Backup would otherwise upload the
          app's files — the Hive event store and SharedPreferences, i.e. the

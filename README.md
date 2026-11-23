@@ -45,6 +45,16 @@ details.
 - **Personal relay support** as an additional backup destination.
 - **Encrypted exports** using PBKDF2-HMAC-SHA256 and AES-256-GCM, alongside
   standard unencrypted iCalendar (`.ics`) import/export.
+- **Import from another calendar**, like a new browser asking to bring over your
+  bookmarks: copy the events from the calendars on your Android phone, or from
+  any `.ics` file your old calendar app exports. Times land at the right
+  instant (including `TZID` and Windows zone names), importing twice never
+  duplicates, and what you edited or deleted here is never overwritten. Repeat
+  rules Astraea cannot show yet are imported as a single event and reported.
+- **Invites only from your web of trust** (Linux): an event invite is processed
+  only when its sender is someone you follow or someone they follow, so the
+  open invite inbox cannot be used for spam. Everyone else is discarded
+  silently, before decryption.
 - **Android home-screen widgets** for daily, weekly and monthly agendas.
 - **Timezone-aware storage**: instants are stored in UTC and rendered in the
   selected or device timezone.

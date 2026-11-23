@@ -110,6 +110,11 @@ class AppConstants {
   /// retained so upgrades do not show onboarding again to existing users.
   static const String prefsEnteredKey = 'epochs.entered';
 
+  /// Set once the "coming from another calendar?" offer has been considered
+  /// (shown, or skipped because the calendar already had events), so it is
+  /// never offered twice.
+  static const String prefsImportOfferSeenKey = 'astraea.import_offer_seen';
+
   /// Maps an event id to the OS notification ids currently scheduled for it,
   /// so they can be cancelled exactly (across app restarts) when the event is
   /// edited or deleted — deriving ids from a hash of the event id instead

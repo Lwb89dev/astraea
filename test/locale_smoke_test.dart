@@ -50,6 +50,19 @@ void main() {
           isNotEmpty,
           reason: '${locale.languageCode}.importedEventCount($n)',
         );
+        for (final message in [
+          l10n.importCalendarEventCount(n),
+          l10n.importSelectedButton(n),
+          l10n.importResultAdded(n),
+          l10n.importResultAlreadyHere(n),
+          l10n.importResultSimplified(n),
+        ]) {
+          expect(
+            message,
+            isNotEmpty,
+            reason: '${locale.languageCode} import message for $n',
+          );
+        }
         expect(
           l10n.operationsFailingCount(n),
           isNotEmpty,

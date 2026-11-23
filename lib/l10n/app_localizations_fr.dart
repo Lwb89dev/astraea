@@ -888,4 +888,125 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get invitationDeclined => 'Invitation refusée';
+
+  @override
+  String get importFromAnotherCalendar => 'Import from another calendar';
+
+  @override
+  String get importFromAnotherCalendarSubtitle =>
+      'Bring your events over from the calendar app you used before';
+
+  @override
+  String get importAnotherIntro =>
+      'Choose where your events are now. Astraea makes a copy; your other calendar is never changed.';
+
+  @override
+  String get importSourceDevice => 'Calendars on this phone';
+
+  @override
+  String get importSourceDeviceSubtitle =>
+      'Everything your calendar apps keep in the phone\'s own calendar';
+
+  @override
+  String get importSourceFile => 'A calendar file (.ics)';
+
+  @override
+  String get importSourceFileSubtitle =>
+      'Export it from your other calendar app, then pick the file here';
+
+  @override
+  String get importNoDuplicatesNote =>
+      'Importing again never creates duplicates, and never overwrites what you changed here.';
+
+  @override
+  String get importPermissionDenied =>
+      'Calendar access was not allowed. You can allow it in the phone\'s settings, or import a .ics file instead.';
+
+  @override
+  String get importNoDeviceCalendars =>
+      'No calendars were found on this phone.';
+
+  @override
+  String get importChooseCalendars => 'Choose the calendars to import';
+
+  @override
+  String importCalendarEventCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count events',
+      one: '1 event',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importSelectedButton(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Import $count events',
+      one: 'Import 1 event',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importWorking => 'Importing…';
+
+  @override
+  String get importFinishedTitle => 'Import finished';
+
+  @override
+  String importResultAdded(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count events added',
+      one: '1 event added',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importResultAlreadyHere(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count events were already here and were left as they are',
+      one: '1 event was already here and was left as it is',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String importResultSimplified(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count repeating events use rules Astraea cannot show yet (for example “every Monday and Wednesday”), so each was added once, on its first date.',
+      one:
+          '1 repeating event uses a rule Astraea cannot show yet (for example “every Monday and Wednesday”), so it was added once, on its first date.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importResultTruncated =>
+      'This calendar is very large: only the first 20,000 events were imported.';
+
+  @override
+  String get importEncryptedUseSettings =>
+      'This is an encrypted Astraea export. Restore it from Settings › Import events.';
+
+  @override
+  String get importOfferTitle => 'Coming from another calendar?';
+
+  @override
+  String get importOfferBody =>
+      'Bring your events over now, so you start with a calendar that is already full.';
+
+  @override
+  String get importOfferNotNow => 'Not now';
 }

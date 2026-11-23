@@ -13,6 +13,30 @@ All notable changes to Astraea are documented here. The format follows
   stay inside the encrypted event, and on Android Navigate opens Roadstr
   when that app is installed.
 
+- Import from another calendar (Settings, and offered once on a fresh install
+  with an empty calendar). On Android it reads the calendars already on the
+  phone, which needs the read-only `READ_CALENDAR` permission, asked only when
+  you choose that import; on every platform it also reads a `.ics` file. The
+  result says what was added, what was already here and which repeat rules had
+  to be simplified.
+- On the Linux service, event invites are accepted only from senders in your
+  web of trust: you, the pubkeys you follow and the pubkeys they follow, from
+  NIP-02 contact lists. Everyone else is discarded silently before decryption.
+  See docs/nostr-sync.md, "Who may invite you".
+
+### Fixed
+
+- Importing an `.ics` file ignored `TZID`, so events from Google Calendar,
+  Thunderbird, Apple Calendar and similar apps arrived shifted by their UTC
+  offset. Time zones are now honoured, including Windows zone names and
+  path-prefixed identifiers, and a floating time means your own zone.
+- Importing the same calendar from another app twice created every event
+  twice. Imported events now keep a stable identity, and a re-import leaves
+  alone what you edited and does not bring back what you deleted.
+- Restoring an old Astraea backup could overwrite events you had edited since,
+  because the importer stamped every restored event as changed "now". The
+  backup's own timestamps are now used, so the newest version wins.
+
 ### Planned
 
 - Final Android application ID and production signing setup.
