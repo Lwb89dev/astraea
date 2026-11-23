@@ -12,6 +12,7 @@ use tracing::{info, warn};
 const MIGRATIONS: &[&str] = &[
     include_str!("../migrations/001_init.sql"),
     include_str!("../migrations/002_invites.sql"),
+    include_str!("../migrations/003_web_of_trust.sql"),
 ];
 
 #[derive(Debug, thiserror::Error)]

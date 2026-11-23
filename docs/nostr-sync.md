@@ -214,6 +214,45 @@ into the same `run_once` cycle as calendar sync).
   gates the other). Every pulled event is re-checked locally for the `p`-tag
   match even though the relay filter already asked for it — relays are
   untrusted.
+- **Who may invite you (web of trust).** An invite is a kind-30078 event
+  anyone can `p`-tag at any pubkey, so an open inbox is a spam vector. Only
+  invites whose sender is inside the receiving account's web of trust are
+  processed; every other invite is discarded silently. The check happens
+  *before* decryption, so spam costs nothing and a NIP-46 bunker is never
+  asked to decrypt a stranger's message. The web of trust is built from
+  NIP-02 contact lists (kind 3):
+
+  | Hop | Who |
+  | --- | --- |
+  | 0 | the account itself |
+  | 1 | pubkeys the account follows |
+  | 2 | pubkeys those follow |
+
+  Rules (`native/service/src/sync/wot.rs`, applied in
+  `SyncEngine::trusted_senders`):
+  - A contact list counts only if it is a signed kind-3 event authored by a
+    pubkey that was asked about; the newest per author wins. Relays are
+    untrusted, so anything else a relay returns is dropped.
+  - Trust is directional: only who *you* follow matters, not who follows you.
+  - Bounds: at most 10 000 follows are read from your own list; a followed
+    account that itself follows more than 2 000 is ignored for hop 2 (such
+    lists are aggregators or bots, and truncating them would keep an arbitrary
+    subset); the whole graph is capped at 100 000 pubkeys, closer hops first.
+  - Anyone you have invited yourself stays allowed, so responses to your own
+    invitations always arrive even from someone you do not follow.
+  - The graph is cached per account in `wot_members` and rebuilt every six
+    hours. If a rebuild fails the previous graph keeps being used — trust is
+    neither widened nor emptied by a relay outage. If there is no previous
+    graph at all, the invite stream is held back and its cursor is not moved,
+    so the same invites are looked at again once the contact lists are
+    reachable (fail closed). A rebuild where only some batches failed is
+    kept, but retried after 30 minutes.
+  - A discarded invite is not kept anywhere, and the invite cursor moves past
+    it. If a friend's invite was discarded because you did not follow them
+    yet, follow them and ask them to send it again. Only a count of
+    discarded invites is logged, never who sent them.
+  - An account that publishes no contact list trusts only itself and the
+    people it invited, so it receives no invites from others.
 - **Accepting** an invitation creates an independent local copy of the
   event, owned by the invitee, `sync_state = local_only`. It is a one-time
   snapshot: the organizer's later edits are not propagated automatically.

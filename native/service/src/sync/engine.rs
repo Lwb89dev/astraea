@@ -7,7 +7,7 @@
 //! run). D-Bus handlers only *request* work and read status snapshots — they
 //! never wait on the network.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 use std::time::Duration;
 
@@ -25,6 +25,7 @@ use crate::store::{self, QueueItem, Store};
 use crate::sync::invite;
 use crate::sync::transport::{PublishOutcome, RelayTransport};
 use crate::sync::wire;
+use crate::sync::wot;
 
 /// How the engine paces itself.
 const PERIODIC_SYNC: Duration = Duration::from_secs(5 * 60);
@@ -185,6 +186,9 @@ impl SyncEngine {
             Err(PullError::SignerUnavailable) => {
                 last_error = Some("pull skipped: signer holds no decryption key".into());
             }
+            Err(PullError::TrustUnavailable(e)) => {
+                last_error = Some(e);
+            }
         }
 
         if network == "online" {
@@ -196,6 +200,9 @@ impl SyncEngine {
                 }
                 Err(PullError::SignerUnavailable) => {
                     last_error = Some("invite pull skipped: signer holds no decryption key".into());
+                }
+                Err(PullError::TrustUnavailable(e)) => {
+                    last_error = Some(e);
                 }
             }
         }
@@ -320,6 +327,11 @@ impl SyncEngine {
     /// author — unlike calendar sync, these are not self-authored) and
     /// applies each to the store. Errors mirror `pull`'s contract exactly.
     async fn pull_invites(&self, identity: &ActiveIdentity) -> Result<(), PullError> {
+        // Decided before anything is fetched: if the web of trust cannot be
+        // established, return without touching the cursor so the same
+        // invites are looked at again on the next run.
+        let trusted = self.trusted_senders(identity).await?;
+        let mut outside_web_of_trust = 0usize;
         let cursor: Option<i64> = self
             .blocking_store(|s| s.get_setting(INVITE_CURSOR_KEY))
             .await
@@ -355,6 +367,16 @@ impl SyncEngine {
                 continue;
             }
             let sender = event.pubkey;
+            // Anyone can p-tag an invite at any pubkey, so only senders in
+            // the web of trust (or people I invited myself) are decrypted at
+            // all: spam costs nothing, and a NIP-46 bunker is never asked to
+            // decrypt a stranger's message. Dropped silently, and the cursor
+            // moves past it so it is not re-examined on every run.
+            if !trusted.contains(&sender.to_hex()) {
+                outside_web_of_trust += 1;
+                max_seen = max_seen.max(event.created_at.as_secs() as i64);
+                continue;
+            }
             let plaintext = match identity
                 .signer
                 .nip44_decrypt_from(sender, &event.content)
@@ -377,6 +399,14 @@ impl SyncEngine {
             max_seen = max_seen.max(event.created_at.as_secs() as i64);
         }
 
+        if outside_web_of_trust > 0 {
+            // A count only: who tried to invite the user is nobody's business
+            // but the user's, and logs outlive the session.
+            info!(
+                count = outside_web_of_trust,
+                "discarded invites from outside the web of trust"
+            );
+        }
         if max_seen > 0 {
             let value = max_seen.to_string();
             let _ = self
@@ -384,6 +414,70 @@ impl SyncEngine {
                 .await;
         }
         Ok(())
+    }
+
+    /// Hex pubkeys whose invites are accepted for `identity`: the account's
+    /// web of trust (itself, who it follows, who they follow) plus everyone
+    /// it has invited, so responses to its own invitations always get
+    /// through. The graph is cached and rebuilt every
+    /// [wot::REFRESH_AFTER_SECS]; if a rebuild fails the previous graph keeps
+    /// being used rather than widening or emptying trust, and if there is no
+    /// previous graph at all the invite stream is held back entirely.
+    async fn trusted_senders(
+        &self,
+        identity: &ActiveIdentity,
+    ) -> Result<HashSet<String>, PullError> {
+        let owner = identity.pubkey.to_hex();
+        let (mut trusted, refreshed) = self
+            .blocking_store({
+                let owner = owner.clone();
+                move |s| s.wot_load(&owner)
+            })
+            .await
+            .unwrap_or_default();
+
+        let now_s = Utc::now().timestamp();
+        let due = refreshed.is_none_or(|at| now_s - at >= wot::REFRESH_AFTER_SECS);
+        if due {
+            match wot::build(
+                &*self.transport,
+                identity.pubkey,
+                FETCH_TIMEOUT,
+                wot::Limits::default(),
+            )
+            .await
+            {
+                Ok(graph) => {
+                    if !graph.complete {
+                        warn!("web of trust is partial; some contact lists could not be fetched");
+                    }
+                    if graph.truncated {
+                        warn!("web of trust hit its size cap; the farthest follows were left out");
+                    }
+                    let rows = graph.rows();
+                    let stamp = graph.refreshed_stamp(now_s);
+                    trusted = rows.iter().map(|(pubkey, _)| pubkey.clone()).collect();
+                    let _ = self
+                        .blocking_store({
+                            let owner = owner.clone();
+                            move |s| s.wot_replace(&owner, &rows, stamp)
+                        })
+                        .await;
+                }
+                Err(e) if refreshed.is_none() => {
+                    return Err(PullError::TrustUnavailable(format!(
+                        "invite pull skipped: web of trust unavailable ({e})"
+                    )));
+                }
+                Err(e) => warn!("web of trust refresh failed, keeping the cached one: {e}"),
+            }
+        }
+
+        if let Ok(invitees) = self.blocking_store(|s| s.attendee_pubkeys()).await {
+            trusted.extend(invitees);
+        }
+        trusted.insert(owner);
+        Ok(trusted)
     }
 
     /// Records an incoming invitation and notifies the invitee, but only
@@ -947,6 +1041,10 @@ impl SyncEngine {
 enum PullError {
     Offline(String),
     SignerUnavailable,
+    /// The web of trust could not be established (never built, and the
+    /// relays did not answer). Invites are held back rather than let in, but
+    /// this is not a network outage: the rest of the sync still runs.
+    TrustUnavailable(String),
 }
 
 enum PushError {

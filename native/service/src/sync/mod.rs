@@ -6,5 +6,6 @@ pub mod engine;
 pub mod invite;
 pub mod transport;
 pub mod wire;
+pub mod wot;
 
 pub use engine::SyncEngine;

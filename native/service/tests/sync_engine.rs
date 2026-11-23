@@ -113,6 +113,9 @@ struct FakeRelayState {
     rejecting: Vec<String>,
     /// When true every network call fails (offline).
     offline: bool,
+    /// When true only kind-3 (contact list) fetches fail: relays are up but
+    /// the web of trust cannot be built.
+    fail_contact_lists: bool,
     configured: Vec<String>,
 }
 
@@ -149,12 +152,19 @@ impl RelayTransport for FakeRelays {
 
     async fn fetch(
         &self,
-        _filter: Filter,
+        filter: Filter,
         _timeout: Duration,
     ) -> Result<Vec<nostr::Event>, TransportError> {
         let state = self.state.lock().await;
         if state.offline {
             return Err(TransportError::Failed("connection refused".into()));
+        }
+        let wants_contact_lists = filter
+            .kinds
+            .as_ref()
+            .is_some_and(|kinds| kinds.contains(&nostr::Kind::ContactList));
+        if state.fail_contact_lists && wants_contact_lists {
+            return Err(TransportError::Failed("contact lists unavailable".into()));
         }
         Ok(state.remote.clone())
     }
@@ -591,7 +601,12 @@ async fn two_party_invite_is_encrypted_end_to_end_and_reaches_acceptance() {
     for e in &published {
         assert!(!e.content.contains("Team lunch"));
     }
-    transport.state.lock().await.remote = published;
+    // Bob follows Alice, so she is inside his web of trust. (Alice has no
+    // contact list at all; Bob's answer below still reaches her because she
+    // invited him.)
+    let mut relayed = published;
+    relayed.push(contact_list(&bob_keys, &[alice_keys.public_key()]));
+    transport.state.lock().await.remote = relayed;
 
     // Bob's calendar stays empty — he does not own Alice's event — but he
     // gains exactly one pending invitation with the decrypted details.
@@ -663,4 +678,252 @@ async fn push_refuses_to_republish_an_event_owned_by_a_different_account() {
         0,
         "the dangerous queue item must be dropped, not retried forever"
     );
+}
+
+// ---------------------------------------------------------------------
+// Web of trust: who may invite me
+// ---------------------------------------------------------------------
+
+/// A signed NIP-02 contact list (kind 3) by `keys` following `follows`.
+fn contact_list(keys: &Keys, follows: &[nostr::PublicKey]) -> nostr::Event {
+    nostr::EventBuilder::new(nostr::Kind::ContactList, "")
+        .tags(follows.iter().map(|pubkey| nostr::Tag::public_key(*pubkey)))
+        .sign_with_keys(keys)
+        .expect("sign")
+}
+
+struct Party {
+    keys: Keys,
+    store: Arc<Store>,
+    engine: Arc<SyncEngine>,
+}
+
+/// A user with an in-memory store, sharing `transport`. `can_decrypt: false`
+/// gives a read-only signer, which fails the moment anything asks it to
+/// decrypt — a probe for "was a stranger's message ever decrypted".
+fn party(transport: &Arc<FakeRelays>, can_decrypt: bool) -> Party {
+    let keys = Keys::generate();
+    let store = Arc::new(Store::open_in_memory().expect("store"));
+    store
+        .set_relays(&["wss://relay.example".into()])
+        .expect("relays");
+    let identity = Arc::new(FixedIdentity {
+        pubkey: keys.public_key(),
+        keys: can_decrypt.then(|| keys.clone()),
+    });
+    let engine = SyncEngine::new(store.clone(), identity, transport.clone());
+    Party {
+        keys,
+        store,
+        engine,
+    }
+}
+
+/// Alice creates an event, invites Bob and syncs; returns what she published.
+async fn alice_invites(
+    transport: &Arc<FakeRelays>,
+    alice: &Party,
+    bob: &nostr::PublicKey,
+) -> Vec<nostr::Event> {
+    let event = create_event(&alice.store, "Spam or friend?");
+    alice
+        .store
+        .add_attendee(&event.id, &bob.to_hex())
+        .expect("add attendee");
+    alice.engine.run_once().await;
+    transport.state.lock().await.published.clone()
+}
+
+/// How many invitations Bob ends up with, given the contact lists the
+/// relays serve (built by `graph` from Alice's and Bob's keys).
+async fn pending_after(graph: impl FnOnce(&Keys, &Keys) -> Vec<nostr::Event>) -> usize {
+    let transport = Arc::new(FakeRelays::default());
+    let alice = party(&transport, true);
+    let bob = party(&transport, true);
+    let mut relayed = alice_invites(&transport, &alice, &bob.keys.public_key()).await;
+    relayed.extend(graph(&alice.keys, &bob.keys));
+    transport.state.lock().await.remote = relayed;
+    bob.engine.run_once().await;
+    bob.store.pending_invitations().expect("pending").len()
+}
+
+#[tokio::test]
+async fn invite_from_someone_outside_the_web_of_trust_is_discarded() {
+    // Bob follows nobody: Alice is a stranger to him.
+    let pending = pending_after(|_alice, bob| vec![contact_list(bob, &[])]).await;
+    assert_eq!(pending, 0);
+    // ...and with no contact list published at all.
+    assert_eq!(pending_after(|_, _| Vec::new()).await, 0);
+}
+
+#[tokio::test]
+async fn invite_from_someone_i_follow_is_accepted() {
+    let pending = pending_after(|alice, bob| vec![contact_list(bob, &[alice.public_key()])]).await;
+    assert_eq!(pending, 1);
+}
+
+#[tokio::test]
+async fn invite_from_a_follow_of_a_follow_is_accepted() {
+    let carol = Keys::generate();
+    let pending = pending_after(|alice, bob| {
+        vec![
+            contact_list(bob, &[carol.public_key()]),
+            contact_list(&carol, &[alice.public_key()]),
+        ]
+    })
+    .await;
+    assert_eq!(pending, 1);
+}
+
+#[tokio::test]
+async fn invite_from_three_hops_away_is_discarded() {
+    let (carol, dave) = (Keys::generate(), Keys::generate());
+    let pending = pending_after(|alice, bob| {
+        vec![
+            contact_list(bob, &[carol.public_key()]),
+            contact_list(&carol, &[dave.public_key()]),
+            contact_list(&dave, &[alice.public_key()]),
+        ]
+    })
+    .await;
+    assert_eq!(pending, 0);
+}
+
+#[tokio::test]
+async fn trust_is_directional_so_following_me_is_not_enough() {
+    // Alice follows Bob, but Bob does not follow Alice.
+    let pending = pending_after(|alice, bob| vec![contact_list(alice, &[bob.public_key()])]).await;
+    assert_eq!(pending, 0);
+}
+
+#[tokio::test]
+async fn a_stranger_is_never_decrypted_but_a_followed_sender_is() {
+    // With a read-only signer, decrypting anything fails the sync with
+    // "signer holds no decryption key" — so that message appearing (or not)
+    // shows whether the engine asked the signer to decrypt.
+    for (follows_alice, expect_decrypt_attempt) in [(false, false), (true, true)] {
+        let transport = Arc::new(FakeRelays::default());
+        let alice = party(&transport, true);
+        let bob = party(&transport, false);
+        let mut relayed = alice_invites(&transport, &alice, &bob.keys.public_key()).await;
+        let follows = if follows_alice {
+            vec![alice.keys.public_key()]
+        } else {
+            Vec::new()
+        };
+        relayed.push(contact_list(&bob.keys, &follows));
+        transport.state.lock().await.remote = relayed;
+
+        bob.engine.run_once().await;
+        let status: serde_json::Value =
+            serde_json::from_str(&bob.engine.status_json().await).expect("status json");
+        let error = status["lastError"].as_str().unwrap_or_default();
+        assert_eq!(
+            error.contains("no decryption key"),
+            expect_decrypt_attempt,
+            "follows_alice={follows_alice}, lastError={error:?}"
+        );
+    }
+}
+
+#[tokio::test]
+async fn invites_are_held_back_while_the_web_of_trust_cannot_be_built() {
+    let transport = Arc::new(FakeRelays::default());
+    let alice = party(&transport, true);
+    let bob = party(&transport, true);
+    let mut relayed = alice_invites(&transport, &alice, &bob.keys.public_key()).await;
+    relayed.push(contact_list(&bob.keys, &[alice.keys.public_key()]));
+    {
+        let mut state = transport.state.lock().await;
+        state.remote = relayed;
+        state.fail_contact_lists = true;
+    }
+
+    // Relays answer, but there is no way to know who is trusted yet and no
+    // earlier graph to fall back on: fail closed, and do not move the cursor.
+    bob.engine.run_once().await;
+    assert!(bob.store.pending_invitations().expect("pending").is_empty());
+    let status: serde_json::Value =
+        serde_json::from_str(&bob.engine.status_json().await).expect("status json");
+    assert!(status["lastError"]
+        .as_str()
+        .unwrap_or_default()
+        .contains("web of trust unavailable"));
+    assert_eq!(
+        bob.store
+            .get_setting("sync.invite_cursor_s")
+            .expect("cursor"),
+        None,
+        "the same invites must be looked at again once trust is known"
+    );
+
+    // Once the contact lists are reachable the held-back invite comes in.
+    transport.state.lock().await.fail_contact_lists = false;
+    bob.engine.run_once().await;
+    assert_eq!(bob.store.pending_invitations().expect("pending").len(), 1);
+}
+
+#[tokio::test]
+async fn a_failed_refresh_keeps_using_the_cached_web_of_trust() {
+    let transport = Arc::new(FakeRelays::default());
+    let alice = party(&transport, true);
+    let bob = party(&transport, true);
+    let bob_hex = bob.keys.public_key().to_hex();
+
+    // First run builds and caches Bob's graph (he follows Alice).
+    transport.state.lock().await.remote = vec![contact_list(&bob.keys, &[alice.keys.public_key()])];
+    bob.engine.run_once().await;
+    let (cached, refreshed) = bob.store.wot_load(&bob_hex).expect("load");
+    assert!(cached.contains(&alice.keys.public_key().to_hex()));
+    assert!(refreshed.is_some());
+
+    // Age the cache so a rebuild is due, then make rebuilding impossible.
+    let rows: Vec<(String, u8)> = cached.into_iter().map(|pubkey| (pubkey, 1)).collect();
+    bob.store
+        .wot_replace(&bob_hex, &rows, 0)
+        .expect("age cache");
+    let mut relayed = alice_invites(&transport, &alice, &bob.keys.public_key()).await;
+    relayed.push(contact_list(&bob.keys, &[alice.keys.public_key()]));
+    {
+        let mut state = transport.state.lock().await;
+        state.remote = relayed;
+        state.fail_contact_lists = true;
+    }
+
+    bob.engine.run_once().await;
+    assert_eq!(
+        bob.store.pending_invitations().expect("pending").len(),
+        1,
+        "the stale-but-known graph still vouches for Alice"
+    );
+}
+
+#[tokio::test]
+async fn the_web_of_trust_cache_is_replaced_atomically_and_scoped_per_account() {
+    let store = Store::open_in_memory().expect("store");
+    let (a, b) = ("a".repeat(64), "b".repeat(64));
+    let (x, y) = ("1".repeat(64), "2".repeat(64));
+
+    assert_eq!(
+        store.wot_load(&a).expect("load"),
+        (Default::default(), None)
+    );
+
+    store
+        .wot_replace(&a, &[(x.clone(), 1), (y.clone(), 2)], 100)
+        .expect("replace");
+    store
+        .wot_replace(&b, &[(x.clone(), 1)], 200)
+        .expect("replace");
+    let (members_a, at_a) = store.wot_load(&a).expect("load");
+    assert_eq!((members_a.len(), at_a), (2, Some(100)));
+
+    // Replacing A's graph drops its old members and leaves B's alone.
+    store
+        .wot_replace(&a, &[(y.clone(), 1)], 300)
+        .expect("replace");
+    let (members_a, at_a) = store.wot_load(&a).expect("load");
+    assert_eq!((members_a, at_a), ([y].into_iter().collect(), Some(300)));
+    let (members_b, at_b) = store.wot_load(&b).expect("load");
+    assert_eq!((members_b, at_b), ([x].into_iter().collect(), Some(200)));
 }

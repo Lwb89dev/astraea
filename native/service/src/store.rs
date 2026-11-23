@@ -1,6 +1,7 @@
 //! Synchronous data-access layer over SQLite. The D-Bus layer calls this via
 //! `tokio::task::spawn_blocking`; nothing here performs network I/O.
 
+use std::collections::HashSet;
 use std::path::PathBuf;
 use std::sync::Mutex;
 
@@ -134,6 +135,10 @@ pub struct Store {
 
 fn now_ms() -> i64 {
     Utc::now().timestamp_millis()
+}
+
+fn wot_refreshed_key(owner: &str) -> String {
+    format!("wot.refreshed_s.{owner}")
 }
 
 fn ms_to_dt(ms: i64) -> DateTime<Utc> {
@@ -997,6 +1002,77 @@ impl Store {
                      last_error = ?3 WHERE id = ?1",
                 params![item_id, next_attempt_ms, error],
             )?;
+            Ok(())
+        })
+    }
+
+    /// Every pubkey I have invited to any event. Their responses are
+    /// expected traffic, so they stay allowed even when they sit outside the
+    /// web of trust: inviting someone is itself an explicit act of trust.
+    pub fn attendee_pubkeys(&self) -> Result<HashSet<String>, StoreError> {
+        self.with_conn(|conn| {
+            let mut stmt = conn.prepare("SELECT DISTINCT pubkey FROM attendees")?;
+            let rows = stmt.query_map([], |row| row.get::<_, String>(0))?;
+            let mut out = HashSet::new();
+            for row in rows {
+                out.insert(row?);
+            }
+            Ok(out)
+        })
+    }
+
+    // ------------------------------------------------------------------
+    // Web of trust cache (see migrations/003_web_of_trust.sql)
+    // ------------------------------------------------------------------
+
+    /// The cached web of trust for `owner` and when it was last rebuilt
+    /// (Unix seconds). `None` means it was never built for this account.
+    pub fn wot_load(&self, owner: &str) -> Result<(HashSet<String>, Option<i64>), StoreError> {
+        self.with_conn(|conn| {
+            let refreshed: Option<i64> = conn
+                .query_row(
+                    "SELECT value FROM app_settings WHERE key = ?1",
+                    [wot_refreshed_key(owner)],
+                    |r| r.get::<_, String>(0),
+                )
+                .optional()?
+                .and_then(|v| v.parse().ok());
+            let mut stmt = conn.prepare("SELECT pubkey FROM wot_members WHERE owner = ?1")?;
+            let rows = stmt.query_map([owner], |row| row.get::<_, String>(0))?;
+            let mut members = HashSet::new();
+            for row in rows {
+                members.insert(row?);
+            }
+            Ok((members, refreshed))
+        })
+    }
+
+    /// Atomically replaces `owner`'s cached web of trust. `refreshed_s` is
+    /// what [Store::wot_load] will report afterwards, so a caller can age a
+    /// partial rebuild artificially to have it retried sooner.
+    pub fn wot_replace(
+        &self,
+        owner: &str,
+        members: &[(String, u8)],
+        refreshed_s: i64,
+    ) -> Result<(), StoreError> {
+        self.with_conn(|conn| {
+            let tx = conn.unchecked_transaction()?;
+            tx.execute("DELETE FROM wot_members WHERE owner = ?1", [owner])?;
+            {
+                let mut insert = tx.prepare(
+                    "INSERT OR REPLACE INTO wot_members (owner, pubkey, hop) VALUES (?1, ?2, ?3)",
+                )?;
+                for (pubkey, hop) in members {
+                    insert.execute(params![owner, pubkey, hop])?;
+                }
+            }
+            tx.execute(
+                "INSERT INTO app_settings (key, value) VALUES (?1, ?2)
+                 ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+                params![wot_refreshed_key(owner), refreshed_s.to_string()],
+            )?;
+            tx.commit()?;
             Ok(())
         })
     }
