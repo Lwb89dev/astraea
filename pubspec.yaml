@@ -58,7 +58,7 @@ dependencies:
   # Encrypted storage dedicated to the account private key (nsec). The
   # private key must never end up in plaintext SharedPreferences: native
   # keystore/keychain instead.
-  flutter_secure_storage: ^10.3.1
+  flutter_secure_storage: ^10.3.4
 
   # Stable per-event ids (also used as the NIP-78 `d` tag suffix).
   uuid: ^4.5.3
