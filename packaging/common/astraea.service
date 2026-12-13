@@ -4,7 +4,7 @@
 # @LIBEXECDIR@). Started on demand via D-Bus activation (Type=dbus).
 
 [Unit]
-Description=Astraea Calendar Background Service
+Description=Echoes Calendar Background Service
 Documentation=https://github.com/Lwb89dev/astraea
 After=graphical-session.target
 

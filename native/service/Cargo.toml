@@ -1,9 +1,9 @@
 [package]
 name = "astraea-service"
-version = "1.1.0"
+version = "1.2.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "Astraea calendar background service: local database, Nostr sync, authentication and the com.lwb89dev.Astraea D-Bus API."
+description = "Echoes Calendar background service: local database, Nostr sync, authentication and the com.lwb89dev.Astraea D-Bus API."
 homepage = "https://github.com/Lwb89dev/astraea"
 rust-version = "1.85"
 

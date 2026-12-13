@@ -151,7 +151,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'Astraea'**
+  /// **'Echoes Calendar'**
   String get appTitle;
 
   /// No description provided for @cancel.
@@ -565,7 +565,7 @@ abstract class AppLocalizations {
   /// No description provided for @welcomeTitle.
   ///
   /// In en, this message translates to:
-  /// **'Welcome to Astraea'**
+  /// **'Welcome to Echoes Calendar'**
   String get welcomeTitle;
 
   /// No description provided for @welcomeSubtitle.
@@ -619,7 +619,7 @@ abstract class AppLocalizations {
   /// No description provided for @featureAmberBody.
   ///
   /// In en, this message translates to:
-  /// **'On Android, an external signer can approve access without exposing your private key to Astraea.'**
+  /// **'On Android, an external signer can approve access without exposing your private key to Echoes Calendar.'**
   String get featureAmberBody;
 
   /// No description provided for @featureRemindersTitle.
@@ -643,7 +643,7 @@ abstract class AppLocalizations {
   /// No description provided for @connectNostrAccountBody.
   ///
   /// In en, this message translates to:
-  /// **'This is only needed for encrypted synchronization. You can also use Astraea entirely offline.'**
+  /// **'This is only needed for encrypted synchronization. You can also use Echoes Calendar entirely offline.'**
   String get connectNostrAccountBody;
 
   /// No description provided for @chooseRelaysTitle.
@@ -781,7 +781,7 @@ abstract class AppLocalizations {
   /// No description provided for @remoteSignerHelp.
   ///
   /// In en, this message translates to:
-  /// **'Paste the bunker:// string from your signer (Amber, nsec.app, nostrify, your own bunker). Astraea only stores a throwaway key for this device — never your private key.'**
+  /// **'Paste the bunker:// string from your signer (Amber, nsec.app, nostrify, your own bunker). Echoes Calendar only stores a throwaway key for this device — never your private key.'**
   String get remoteSignerHelp;
 
   /// No description provided for @remoteSignerConnect.
@@ -1087,7 +1087,7 @@ abstract class AppLocalizations {
   /// No description provided for @darkThemeDefault.
   ///
   /// In en, this message translates to:
-  /// **'Astraea uses the dark theme by default'**
+  /// **'Echoes Calendar uses the dark theme by default'**
   String get darkThemeDefault;
 
   /// No description provided for @languageLabel.
@@ -1147,7 +1147,7 @@ abstract class AppLocalizations {
   /// No description provided for @importEventsSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'From a .ics file or an encrypted Astraea export'**
+  /// **'From a .ics file or an encrypted Echoes Calendar export'**
   String get importEventsSubtitle;
 
   /// No description provided for @encryptExportTitle.
@@ -1159,7 +1159,7 @@ abstract class AppLocalizations {
   /// No description provided for @encryptExportBody.
   ///
   /// In en, this message translates to:
-  /// **'A plain .ics can be opened by any calendar app — and by anyone who gets the file. Set a password to encrypt it (only Astraea will be able to import it back).'**
+  /// **'A plain .ics can be opened by any calendar app — and by anyone who gets the file. Set a password to encrypt it (only Echoes Calendar will be able to import it back).'**
   String get encryptExportBody;
 
   /// No description provided for @exportPasswordLabel.
@@ -1267,7 +1267,7 @@ abstract class AppLocalizations {
   /// No description provided for @supportAstraea.
   ///
   /// In en, this message translates to:
-  /// **'Support Astraea'**
+  /// **'Support Echoes Calendar'**
   String get supportAstraea;
 
   /// No description provided for @noLightningWalletFound.
@@ -1279,7 +1279,7 @@ abstract class AppLocalizations {
   /// No description provided for @desktopServiceUnreachableTitle.
   ///
   /// In en, this message translates to:
-  /// **'Astraea background service unavailable'**
+  /// **'Echoes Calendar background service unavailable'**
   String get desktopServiceUnreachableTitle;
 
   /// No description provided for @desktopServiceUnreachableBody.
@@ -1609,7 +1609,7 @@ abstract class AppLocalizations {
   /// No description provided for @importAnotherIntro.
   ///
   /// In en, this message translates to:
-  /// **'Choose where your events are now. Astraea makes a copy; your other calendar is never changed.'**
+  /// **'Choose where your events are now. Echoes Calendar makes a copy; your other calendar is never changed.'**
   String get importAnotherIntro;
 
   /// No description provided for @importSourceDevice.
@@ -1699,7 +1699,7 @@ abstract class AppLocalizations {
   /// No description provided for @importResultSimplified.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{1 repeating event uses a rule Astraea cannot show yet (for example “every Monday and Wednesday”), so it was added once, on its first date.} other{{count} repeating events use rules Astraea cannot show yet (for example “every Monday and Wednesday”), so each was added once, on its first date.}}'**
+  /// **'{count, plural, one{1 repeating event uses a rule Echoes Calendar cannot show yet (for example “every Monday and Wednesday”), so it was added once, on its first date.} other{{count} repeating events use rules Echoes Calendar cannot show yet (for example “every Monday and Wednesday”), so each was added once, on its first date.}}'**
   String importResultSimplified(int count);
 
   /// No description provided for @importResultTruncated.
@@ -1711,7 +1711,7 @@ abstract class AppLocalizations {
   /// No description provided for @importEncryptedUseSettings.
   ///
   /// In en, this message translates to:
-  /// **'This is an encrypted Astraea export. Restore it from Settings › Import events.'**
+  /// **'This is an encrypted Echoes Calendar export. Restore it from Settings › Import events.'**
   String get importEncryptedUseSettings;
 
   /// No description provided for @importOfferTitle.

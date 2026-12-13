@@ -1,8 +1,6 @@
 {
   "@@locale": "cs",
-
-  "appTitle": "Astraea",
-
+  "appTitle": "Echoes Calendar",
   "cancel": "Zrušit",
   "save": "Uložit",
   "delete": "Odstranit",
@@ -10,7 +8,6 @@
   "next": "Další",
   "back": "Zpět",
   "loading": "Načítání…",
-
   "settingsTooltip": "Nastavení",
   "newEventButton": "Nová událost",
   "couldNotLoadEvents": "Události se nepodařilo načíst:\n{error}",
@@ -24,9 +21,7 @@
   "allDay": "Celý den",
   "addAccountToSyncTooltip": "Přidat účet Nostr pro synchronizaci",
   "syncNowTooltip": "Synchronizovat nyní",
-
   "addNostrAccountTitle": "Přidat účet Nostr",
-
   "eventNotFound": "Událost nebyla nalezena.",
   "eventAppBarTitle": "Událost",
   "editTooltip": "Upravit",
@@ -37,7 +32,6 @@
   "notYetSynced": "Zatím nesynchronizováno",
   "deleteEventTitle": "Odstranit událost?",
   "deleteEventBody": "Tím se událost odstraní z tohoto zařízení a požádá se o její odstranění z relají.",
-
   "editEventTitle": "Upravit událost",
   "newEventTitle": "Nová událost",
   "fieldTitle": "Název",
@@ -54,7 +48,6 @@
   "locationLabel": "Místo",
   "descriptionLabel": "Popis",
   "couldNotSaveEvent": "Událost se nepodařilo uložit: {error}",
-
   "recurrenceNone": "Neopakuje se",
   "recurrenceDaily": "Denně",
   "recurrenceWeekly": "Týdně",
@@ -64,10 +57,9 @@
   "reminderMinutesBefore": "{count} min předem",
   "reminderHoursBefore": "{count, plural, one{1 hodinu předem} few{{count} hodiny předem} many{{count} hodiny předem} other{{count} hodin předem}}",
   "reminderDaysBefore": "{count, plural, one{1 den předem} few{{count} dny předem} many{{count} dne předem} other{{count} dní předem}}",
-
   "getStarted": "Začít",
   "useOffline": "Použít offline",
-  "welcomeTitle": "Vítejte v Astraea",
+  "welcomeTitle": "Vítejte v Echoes Calendar",
   "welcomeSubtitle": "Soukromý kalendář, offline na prvním místě, který vám ponechává kontrolu.",
   "featureLocalTitle": "Váš kalendář zůstává na vašem zařízení",
   "featureLocalBody": "Vytvářejte události, opakování a připomenutí bez účtu nebo internetového připojení.",
@@ -76,11 +68,11 @@
   "featureEncryptedTitle": "Vždy zašifrováno před nahráním",
   "featureEncryptedBody": "Obsah kalendáře je šifrován end-to-end, než opustí toto zařízení. Provozovatelé relají jej nemohou číst.",
   "featureAmberTitle": "Uchovávejte klíč v Amber",
-  "featureAmberBody": "V Androidu může externí podepisovatel schválit přístup, aniž by vystavil váš soukromý klíč Astraea.",
+  "featureAmberBody": "V Androidu může externí podepisovatel schválit přístup, aniž by vystavil váš soukromý klíč Echoes Calendar.",
   "featureRemindersTitle": "Soukromá místní připomenutí",
   "featureRemindersBody": "Oznámení naplánuje vaše zařízení a nejsou závislá na cloudové kalendářové službě.",
   "connectNostrAccountTitle": "Připojit účet Nostr",
-  "connectNostrAccountBody": "Toto je potřeba pouze pro šifrovanou synchronizaci. Astraea můžete používat i zcela offline.",
+  "connectNostrAccountBody": "Toto je potřeba pouze pro šifrovanou synchronizaci. Echoes Calendar můžete používat i zcela offline.",
   "chooseRelaysTitle": "Vyberte relaje pro synchronizaci",
   "chooseRelaysBody": "Relaje ukládají váš šifrovaný kalendář a zpřístupňují jej na vašich dalších zařízeních. Přidejte jeden nebo více, nebo ponechte seznam prázdný a nastavte to později.",
   "couldNotLoadRelaySettings": "Nastavení relají se nepodařilo načíst: {error}",
@@ -92,7 +84,6 @@
   "removeRelayTooltip": "Odebrat relaj",
   "invalidRelayUrl": "Zadejte platnou adresu wss:// (nebo ws:// pro soukromý relaj).",
   "insecureRelayWarning": "ws:// je při přenosu nešifrované — používejte jej pouze pro relaj, kterému důvěřujete.",
-
   "nostrAccountConnected": "Účet Nostr připojen",
   "invalidPrivateKey": "Tento soukromý klíč není platný. Zkontrolujte jej a zkuste to znovu.",
   "couldNotSignIn": "Přihlášení se nezdařilo: {error}",
@@ -102,11 +93,9 @@
   "importExistingKey": "Importovat existující klíč",
   "privateKeyFieldLabel": "nsec nebo hexadecimální soukromý klíč",
   "importButton": "Importovat",
-
   "followDeviceTimezone": "Použít časové pásmo zařízení",
   "searchCityRegion": "Hledat město nebo region",
   "noMatchingTimezone": "Žádné odpovídající časové pásmo.",
-
   "settingsTitle": "Nastavení",
   "couldNotLoadSettings": "Nastavení se nepodařilo načíst:\n{error}",
   "sectionAccount": "Účet",
@@ -116,7 +105,6 @@
   "sectionData": "Data",
   "sectionRemindersTimezone": "Připomenutí a časové pásmo",
   "sectionSupport": "Podpora",
-
   "somethingWentWrong": "Něco se pokazilo: {error}",
   "offlineNoAccount": "Offline — žádný účet",
   "signInToSyncAcrossDevices": "Přihlaste se pro synchronizaci šifrovaného kalendáře mezi zařízeními.",
@@ -133,7 +121,6 @@
   "nsecWarning": "Kdokoli s tímto klíčem ovládá váš účet. Nikdy jej nesdílejte; uchovávejte jej ve správci hesel.",
   "copy": "Kopírovat",
   "done": "Hotovo",
-
   "syncNowTitle": "Synchronizovat nyní",
   "signInToSyncSubtitle": "Přihlaste se pro synchronizaci šifrovaného kalendáře.",
   "addRelayToSyncSubtitle": "Pro synchronizaci přidejte alespoň jeden relaj.",
@@ -142,7 +129,6 @@
   "lastSyncedLabel": "Naposledy synchronizováno {when}",
   "lastSyncFailedLabel": "Poslední synchronizace se nezdařila: {error}",
   "pullMergePublish": "Stáhne, sloučí a publikuje vaše události",
-
   "publicRelays": "Veřejné relaje",
   "relaysConfiguredCount": "{count, plural, one{1 nakonfigurovaný} few{{count} nakonfigurované} many{{count} nakonfigurovaného} other{{count} nakonfigurovaných}}",
   "addRelay": "Přidat relaj",
@@ -151,18 +137,16 @@
   "homeRelayBackup": "Osobní relaj (záloha)",
   "homeRelayNotConfigured": "Nenakonfigurováno — další osobní relaj pro zálohování vašich událostí",
   "homeRelayDialogTitle": "Osobní relaj",
-
   "lightTheme": "Světlý motiv",
-  "darkThemeDefault": "Astraea ve výchozím nastavení používá tmavý motiv",
+  "darkThemeDefault": "Echoes Calendar ve výchozím nastavení používá tmavý motiv",
   "languageLabel": "Jazyk",
   "systemLanguage": "Jazyk systému",
-
   "exportEvents": "Exportovat události",
   "exportEventsSubtitle": "Uložit soubor .ics — volitelně chráněný heslem",
   "importEvents": "Importovat události",
-  "importEventsSubtitle": "Ze souboru .ics nebo šifrovaného exportu Astraea",
+  "importEventsSubtitle": "Ze souboru .ics nebo šifrovaného exportu Echoes Calendar",
   "encryptExportTitle": "Zašifrovat tento export?",
-  "encryptExportBody": "Obyčejný soubor .ics může otevřít jakákoli kalendářová aplikace — a kdokoli, kdo jej získá. Nastavte heslo pro jeho zašifrování (znovu jej bude moci importovat pouze Astraea).",
+  "encryptExportBody": "Obyčejný soubor .ics může otevřít jakákoli kalendářová aplikace — a kdokoli, kdo jej získá. Nastavte heslo pro jeho zašifrování (znovu jej bude moci importovat pouze Echoes Calendar).",
   "exportPasswordLabel": "Heslo (ponechte prázdné pro obyčejný soubor .ics)",
   "export": "Exportovat",
   "encryptedExportSaved": "Šifrovaný export uložen.",
@@ -176,16 +160,13 @@
   "passwordLabel": "Heslo",
   "wrongPassword": "Nesprávné heslo.",
   "invalidEncryptedExport": "Tento šifrovaný export není platný.",
-
   "reminders": "Připomenutí",
   "scheduleLocalNotifications": "Naplánovat místní oznámení pro připomenutí událostí",
   "timezone": "Časové pásmo",
   "followDeviceTimezoneWithName": "Použít časové pásmo zařízení ({zone})",
-
-  "supportAstraea": "Podpořit Astraea",
+  "supportAstraea": "Podpořit Echoes Calendar",
   "noLightningWalletFound": "Nebyla nalezena žádná Lightning peněženka — adresa zkopírována: {address}",
-
-  "desktopServiceUnreachableTitle": "Služba Astraea na pozadí není dostupná",
+  "desktopServiceUnreachableTitle": "Služba Echoes Calendar na pozadí není dostupná",
   "desktopServiceUnreachableBody": "Desktopová aplikace komunikuje se službou astraea-service přes D-Bus kvůli ukládání, synchronizaci a oznámením, ale nepodařilo se ji zastihnout. Pokud ji spouštíte ze zdrojového kódu, nainstalujte ji pomocí:\n\n./scripts/install-dev.sh",
   "retry": "Zkusit znovu",
   "calendarsLabel": "Kalendáře",
@@ -196,7 +177,6 @@
   "localOnlyMode": "Pouze místní režim (žádná identita Nostr)",
   "syncStarted": "Synchronizace zahájena",
   "syncUnavailable": "Synchronizace není dostupná: {error}",
-
   "notSignedIn": "Nepřihlášeno",
   "signInWithBrowserSubtitle": "Přihlaste se přes prohlížeč (NIP-07) pro synchronizaci tohoto kalendáře přes Nostr.",
   "signedInBackgroundSigning": "Přihlášeno — podepisování na pozadí pomocí delegovaného klíče",
@@ -208,20 +188,16 @@
   "loginSessionExpired": "Tato přihlašovací relace vypršela. Zkuste to znovu.",
   "loginWaitingBody": "Byla otevřena karta prohlížeče pro potvrzení vaší identity Nostr (NIP-07). Schvalte ji tam — toto okno se zavře automaticky. Váš soukromý klíč není nikdy vyžadován.",
   "openAgain": "Otevřít znovu",
-
   "offlineWillRetry": "Offline — automaticky to zkusí znovu.",
   "upToDate": "Aktuální",
   "operationsFailingCount": "{count, plural, one{1 neúspěšná operace} few{{count} neúspěšné operace} many{{count} neúspěšné operace} other{{count} neúspěšných operací}}",
   "pendingCount": "{count, plural, one{1 čekající} few{{count} čekající} many{{count} čekající} other{{count} čekajících}}",
   "pendingFailingCount": "{pending}, {failing}",
   "relayStatus": "Stav relají",
-
   "relaysLabel": "Relaje",
   "relaysConfiguredLabel": "{count, plural, one{1 nakonfigurovaný} few{{count} nakonfigurované} many{{count} nakonfigurovaného} other{{count} nakonfigurovaných}}",
   "unencryptedTransport": "Nešifrovaný přenos",
-
   "couldNotReachService": "Nepodařilo se spojit se službou astraea-service: {error}",
-
   "inviteSectionTitle": "Účastníci",
   "inviteButtonLabel": "Pozvat",
   "noAttendeesYet": "Zatím nikdo nebyl pozván",
@@ -243,7 +219,6 @@
   "respondToInvitationFailed": "Odpověď se nepodařilo odeslat: {error}",
   "invitationAccepted": "Pozvánka přijata",
   "invitationDeclined": "Pozvánka odmítnuta",
-
   "accentColorLabel": "Barva zvýraznění",
   "accentNavy": "Tmavě modrá",
   "accentBitcoin": "Bitcoinová oranžová",

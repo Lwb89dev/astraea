@@ -35,7 +35,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('Welcome to Astraea'), findsOneWidget);
+    expect(find.text('Welcome to Echoes Calendar'), findsOneWidget);
 
     final pages = find.byType(PageView);
     await tester.drag(pages, const Offset(-700, 0));

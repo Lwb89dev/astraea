@@ -9,7 +9,7 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
-  String get appTitle => 'Astraea';
+  String get appTitle => 'Echoes Calendar';
 
   @override
   String get cancel => '取消';
@@ -243,7 +243,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get useOffline => '离线使用';
 
   @override
-  String get welcomeTitle => '欢迎使用 Astraea';
+  String get welcomeTitle => '欢迎使用 Echoes Calendar';
 
   @override
   String get welcomeSubtitle => '一款以离线优先为原则的私密日历，掌控权始终在你手中。';
@@ -271,7 +271,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get featureAmberBody =>
-      '在 Android 上，外部签名者可以批准访问权限，而不会向 Astraea 暴露你的私钥。';
+      '在 Android 上，外部签名者可以批准访问权限，而不会向 Echoes Calendar 暴露你的私钥。';
 
   @override
   String get featureRemindersTitle => '私密的本地提醒';
@@ -283,7 +283,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get connectNostrAccountTitle => '连接 Nostr 账户';
 
   @override
-  String get connectNostrAccountBody => '这仅在需要加密同步时才需要。你也可以完全离线使用 Astraea。';
+  String get connectNostrAccountBody =>
+      '这仅在需要加密同步时才需要。你也可以完全离线使用 Echoes Calendar。';
 
   @override
   String get chooseRelaysTitle => '选择用于同步的中继';
@@ -358,7 +359,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get remoteSignerHelp =>
-      'Paste the bunker:// string from your signer (Amber, nsec.app, nostrify, your own bunker). Astraea only stores a throwaway key for this device — never your private key.';
+      'Paste the bunker:// string from your signer (Amber, nsec.app, nostrify, your own bunker). Echoes Calendar only stores a throwaway key for this device — never your private key.';
 
   @override
   String get remoteSignerConnect => 'Connect';
@@ -530,7 +531,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get lightTheme => '浅色主题';
 
   @override
-  String get darkThemeDefault => 'Astraea 默认使用深色主题';
+  String get darkThemeDefault => 'Echoes Calendar 默认使用深色主题';
 
   @override
   String get languageLabel => '语言';
@@ -560,14 +561,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get importEvents => '导入事件';
 
   @override
-  String get importEventsSubtitle => '从 .ics 文件或加密的 Astraea 导出文件导入';
+  String get importEventsSubtitle => '从 .ics 文件或加密的 Echoes Calendar 导出文件导入';
 
   @override
   String get encryptExportTitle => '加密此导出？';
 
   @override
   String get encryptExportBody =>
-      '任何日历应用都可以打开普通的 .ics 文件 — 任何获取该文件的人也可以。设置密码以加密它（只有 Astraea 才能重新导入它）。';
+      '任何日历应用都可以打开普通的 .ics 文件 — 任何获取该文件的人也可以。设置密码以加密它（只有 Echoes Calendar 才能重新导入它）。';
 
   @override
   String get exportPasswordLabel => '密码（留空以生成普通 .ics 文件）';
@@ -634,7 +635,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get supportAstraea => '支持 Astraea';
+  String get supportAstraea => '支持 Echoes Calendar';
 
   @override
   String noLightningWalletFound(String address) {
@@ -642,7 +643,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get desktopServiceUnreachableTitle => 'Astraea 后台服务不可用';
+  String get desktopServiceUnreachableTitle => 'Echoes Calendar 后台服务不可用';
 
   @override
   String get desktopServiceUnreachableBody =>
@@ -858,7 +859,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get importAnotherIntro =>
-      'Choose where your events are now. Astraea makes a copy; your other calendar is never changed.';
+      'Choose where your events are now. Echoes Calendar makes a copy; your other calendar is never changed.';
 
   @override
   String get importSourceDevice => 'Calendars on this phone';
@@ -945,9 +946,9 @@ class AppLocalizationsZh extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          '$count repeating events use rules Astraea cannot show yet (for example “every Monday and Wednesday”), so each was added once, on its first date.',
+          '$count repeating events use rules Echoes Calendar cannot show yet (for example “every Monday and Wednesday”), so each was added once, on its first date.',
       one:
-          '1 repeating event uses a rule Astraea cannot show yet (for example “every Monday and Wednesday”), so it was added once, on its first date.',
+          '1 repeating event uses a rule Echoes Calendar cannot show yet (for example “every Monday and Wednesday”), so it was added once, on its first date.',
     );
     return '$_temp0';
   }
@@ -958,7 +959,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get importEncryptedUseSettings =>
-      'This is an encrypted Astraea export. Restore it from Settings › Import events.';
+      'This is an encrypted Echoes Calendar export. Restore it from Settings › Import events.';
 
   @override
   String get importOfferTitle => 'Coming from another calendar?';

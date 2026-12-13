@@ -9,7 +9,7 @@ class AppLocalizationsEl extends AppLocalizations {
   AppLocalizationsEl([String locale = 'el']) : super(locale);
 
   @override
-  String get appTitle => 'Astraea';
+  String get appTitle => 'Echoes Calendar';
 
   @override
   String get cancel => 'Άκυρο';
@@ -248,7 +248,7 @@ class AppLocalizationsEl extends AppLocalizations {
   String get useOffline => 'Χρήση εκτός σύνδεσης';
 
   @override
-  String get welcomeTitle => 'Καλώς ήρθατε στο Astraea';
+  String get welcomeTitle => 'Καλώς ήρθατε στο Echoes Calendar';
 
   @override
   String get welcomeSubtitle =>
@@ -281,7 +281,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get featureAmberBody =>
-      'Στο Android, ένας εξωτερικός υπογράφων μπορεί να εγκρίνει την πρόσβαση χωρίς να εκθέτει το ιδιωτικό σας κλειδί στο Astraea.';
+      'Στο Android, ένας εξωτερικός υπογράφων μπορεί να εγκρίνει την πρόσβαση χωρίς να εκθέτει το ιδιωτικό σας κλειδί στο Echoes Calendar.';
 
   @override
   String get featureRemindersTitle => 'Ιδιωτικές τοπικές υπενθυμίσεις';
@@ -295,7 +295,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get connectNostrAccountBody =>
-      'Αυτό απαιτείται μόνο για κρυπτογραφημένο συγχρονισμό. Μπορείτε επίσης να χρησιμοποιήσετε το Astraea εντελώς εκτός σύνδεσης.';
+      'Αυτό απαιτείται μόνο για κρυπτογραφημένο συγχρονισμό. Μπορείτε επίσης να χρησιμοποιήσετε το Echoes Calendar εντελώς εκτός σύνδεσης.';
 
   @override
   String get chooseRelaysTitle => 'Επιλέξτε relay για συγχρονισμό';
@@ -374,7 +374,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get remoteSignerHelp =>
-      'Paste the bunker:// string from your signer (Amber, nsec.app, nostrify, your own bunker). Astraea only stores a throwaway key for this device — never your private key.';
+      'Paste the bunker:// string from your signer (Amber, nsec.app, nostrify, your own bunker). Echoes Calendar only stores a throwaway key for this device — never your private key.';
 
   @override
   String get remoteSignerConnect => 'Connect';
@@ -558,7 +558,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get darkThemeDefault =>
-      'Το Astraea χρησιμοποιεί το σκούρο θέμα ως προεπιλογή';
+      'Το Echoes Calendar χρησιμοποιεί το σκούρο θέμα ως προεπιλογή';
 
   @override
   String get languageLabel => 'Γλώσσα';
@@ -590,14 +590,14 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get importEventsSubtitle =>
-      'Από αρχείο .ics ή κρυπτογραφημένη εξαγωγή Astraea';
+      'Από αρχείο .ics ή κρυπτογραφημένη εξαγωγή Echoes Calendar';
 
   @override
   String get encryptExportTitle => 'Κρυπτογράφηση αυτής της εξαγωγής;';
 
   @override
   String get encryptExportBody =>
-      'Ένα απλό αρχείο .ics μπορεί να ανοιχθεί από οποιαδήποτε εφαρμογή ημερολογίου — και από όποιον το αποκτήσει. Ορίστε έναν κωδικό πρόσβασης για να το κρυπτογραφήσετε (μόνο το Astraea θα μπορεί να το επανεισαγάγει).';
+      'Ένα απλό αρχείο .ics μπορεί να ανοιχθεί από οποιαδήποτε εφαρμογή ημερολογίου — και από όποιον το αποκτήσει. Ορίστε έναν κωδικό πρόσβασης για να το κρυπτογραφήσετε (μόνο το Echoes Calendar θα μπορεί να το επανεισαγάγει).';
 
   @override
   String get exportPasswordLabel =>
@@ -670,7 +670,7 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get supportAstraea => 'Υποστηρίξτε το Astraea';
+  String get supportAstraea => 'Υποστηρίξτε το Echoes Calendar';
 
   @override
   String noLightningWalletFound(String address) {
@@ -679,7 +679,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get desktopServiceUnreachableTitle =>
-      'Η υπηρεσία παρασκηνίου του Astraea δεν είναι διαθέσιμη';
+      'Η υπηρεσία παρασκηνίου του Echoes Calendar δεν είναι διαθέσιμη';
 
   @override
   String get desktopServiceUnreachableBody =>
@@ -903,7 +903,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get importAnotherIntro =>
-      'Choose where your events are now. Astraea makes a copy; your other calendar is never changed.';
+      'Choose where your events are now. Echoes Calendar makes a copy; your other calendar is never changed.';
 
   @override
   String get importSourceDevice => 'Calendars on this phone';
@@ -990,9 +990,9 @@ class AppLocalizationsEl extends AppLocalizations {
       count,
       locale: localeName,
       other:
-          '$count repeating events use rules Astraea cannot show yet (for example “every Monday and Wednesday”), so each was added once, on its first date.',
+          '$count repeating events use rules Echoes Calendar cannot show yet (for example “every Monday and Wednesday”), so each was added once, on its first date.',
       one:
-          '1 repeating event uses a rule Astraea cannot show yet (for example “every Monday and Wednesday”), so it was added once, on its first date.',
+          '1 repeating event uses a rule Echoes Calendar cannot show yet (for example “every Monday and Wednesday”), so it was added once, on its first date.',
     );
     return '$_temp0';
   }
@@ -1003,7 +1003,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get importEncryptedUseSettings =>
-      'This is an encrypted Astraea export. Restore it from Settings › Import events.';
+      'This is an encrypted Echoes Calendar export. Restore it from Settings › Import events.';
 
   @override
   String get importOfferTitle => 'Coming from another calendar?';

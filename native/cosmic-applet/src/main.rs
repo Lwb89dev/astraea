@@ -43,7 +43,7 @@ async fn main() -> std::process::ExitCode {
         Err(_) => applet.service_unreachable(),
     }
 
-    println!("Astraea — {date}  [{}]", applet.indicator_label());
+    println!("Echoes Calendar — {date}  [{}]", applet.indicator_label());
     for item in &applet.items {
         let location = item
             .location

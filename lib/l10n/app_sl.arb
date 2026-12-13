@@ -1,8 +1,6 @@
 {
   "@@locale": "sl",
-
-  "appTitle": "Astraea",
-
+  "appTitle": "Echoes Calendar",
   "cancel": "Prekliči",
   "save": "Shrani",
   "delete": "Izbriši",
@@ -10,7 +8,6 @@
   "next": "Naprej",
   "back": "Nazaj",
   "loading": "Nalaganje…",
-
   "settingsTooltip": "Nastavitve",
   "newEventButton": "Nov dogodek",
   "couldNotLoadEvents": "Dogodkov ni bilo mogoče naložiti:\n{error}",
@@ -24,9 +21,7 @@
   "allDay": "Ves dan",
   "addAccountToSyncTooltip": "Dodaj račun Nostr za sinhronizacijo",
   "syncNowTooltip": "Sinhroniziraj zdaj",
-
   "addNostrAccountTitle": "Dodaj račun Nostr",
-
   "eventNotFound": "Dogodek ni bil najden.",
   "eventAppBarTitle": "Dogodek",
   "editTooltip": "Uredi",
@@ -37,7 +32,6 @@
   "notYetSynced": "Še ni sinhronizirano",
   "deleteEventTitle": "Izbrišem dogodek?",
   "deleteEventBody": "To odstrani dogodek iz te naprave in zahteva izbris iz relejev.",
-
   "editEventTitle": "Uredi dogodek",
   "newEventTitle": "Nov dogodek",
   "fieldTitle": "Naslov",
@@ -54,7 +48,6 @@
   "locationLabel": "Lokacija",
   "descriptionLabel": "Opis",
   "couldNotSaveEvent": "Dogodka ni bilo mogoče shraniti: {error}",
-
   "recurrenceNone": "Se ne ponavlja",
   "recurrenceDaily": "Dnevno",
   "recurrenceWeekly": "Tedensko",
@@ -64,10 +57,9 @@
   "reminderMinutesBefore": "{count} min prej",
   "reminderHoursBefore": "{count, plural, one{1 uro prej} two{{count} uri prej} few{{count} ure prej} other{{count} ur prej}}",
   "reminderDaysBefore": "{count, plural, one{1 dan prej} two{{count} dneva prej} few{{count} dni prej} other{{count} dni prej}}",
-
   "getStarted": "Začni",
   "useOffline": "Uporabi brez povezave",
-  "welcomeTitle": "Dobrodošli v Astraea",
+  "welcomeTitle": "Dobrodošli v Echoes Calendar",
   "welcomeSubtitle": "Zaseben koledar, ki daje prednost delu brez povezave in vam prepušča nadzor.",
   "featureLocalTitle": "Vaš koledar ostane na vaši napravi",
   "featureLocalBody": "Ustvarjajte dogodke, ponavljanja in opomnike brez računa ali internetne povezave.",
@@ -76,11 +68,11 @@
   "featureEncryptedTitle": "Vedno šifrirano pred nalaganjem",
   "featureEncryptedBody": "Vsebina koledarja je šifrirana od konca do konca, preden zapusti to napravo. Upravljavci relejev je ne morejo brati.",
   "featureAmberTitle": "Hranite ključ v Amberju",
-  "featureAmberBody": "Na Androidu lahko zunanji podpisnik odobri dostop, ne da bi izpostavil vaš zasebni ključ Astraei.",
+  "featureAmberBody": "Na Androidu lahko zunanji podpisnik odobri dostop, ne da bi izpostavil vaš zasebni ključ Echoes Calendaru.",
   "featureRemindersTitle": "Zasebni lokalni opomniki",
   "featureRemindersBody": "Obvestila razporeja vaša naprava in niso odvisna od storitve koledarja v oblaku.",
   "connectNostrAccountTitle": "Poveži račun Nostr",
-  "connectNostrAccountBody": "To je potrebno samo za šifrirano sinhronizacijo. Astraeo lahko uporabljate tudi popolnoma brez povezave.",
+  "connectNostrAccountBody": "To je potrebno samo za šifrirano sinhronizacijo. Echoes Calendar lahko uporabljate tudi popolnoma brez povezave.",
   "chooseRelaysTitle": "Izberite releje za sinhronizacijo",
   "chooseRelaysBody": "Releji shranjujejo vaš šifrirani koledar in ga naredijo dostopnega na vaših drugih napravah. Dodajte enega ali več, ali pustite seznam prazen in ga konfigurirajte pozneje.",
   "couldNotLoadRelaySettings": "Nastavitev relejev ni bilo mogoče naložiti: {error}",
@@ -92,7 +84,6 @@
   "removeRelayTooltip": "Odstrani relej",
   "invalidRelayUrl": "Vnesite veljaven naslov URL wss:// (ali ws:// za zasebni relej).",
   "insecureRelayWarning": "ws:// med prenosom ni šifriran — uporabite ga le za relej, ki mu zaupate.",
-
   "nostrAccountConnected": "Račun Nostr povezan",
   "invalidPrivateKey": "Ta zasebni ključ ni veljaven. Preverite ga in poskusite znova.",
   "couldNotSignIn": "Prijava ni uspela: {error}",
@@ -102,11 +93,9 @@
   "importExistingKey": "Uvozi obstoječi ključ",
   "privateKeyFieldLabel": "nsec ali šestnajstiški zasebni ključ",
   "importButton": "Uvozi",
-
   "followDeviceTimezone": "Sledi časovnemu pasu naprave",
   "searchCityRegion": "Iskanje mesta ali regije",
   "noMatchingTimezone": "Ni ujemajočega časovnega pasu.",
-
   "settingsTitle": "Nastavitve",
   "couldNotLoadSettings": "Nastavitev ni bilo mogoče naložiti:\n{error}",
   "sectionAccount": "Račun",
@@ -116,7 +105,6 @@
   "sectionData": "Podatki",
   "sectionRemindersTimezone": "Opomniki in časovni pas",
   "sectionSupport": "Podpora",
-
   "somethingWentWrong": "Nekaj je šlo narobe: {error}",
   "offlineNoAccount": "Brez povezave — brez računa",
   "signInToSyncAcrossDevices": "Prijavite se za sinhronizacijo šifriranega koledarja med napravami.",
@@ -133,7 +121,6 @@
   "nsecWarning": "Kdorkoli ima ta ključ, nadzoruje vaš račun. Nikoli ga ne delite; hranite ga v upravitelju gesel.",
   "copy": "Kopiraj",
   "done": "Končano",
-
   "syncNowTitle": "Sinhroniziraj zdaj",
   "signInToSyncSubtitle": "Prijavite se za sinhronizacijo šifriranega koledarja.",
   "addRelayToSyncSubtitle": "Za sinhronizacijo dodajte vsaj en relej.",
@@ -142,7 +129,6 @@
   "lastSyncedLabel": "Nazadnje sinhronizirano {when}",
   "lastSyncFailedLabel": "Zadnja sinhronizacija ni uspela: {error}",
   "pullMergePublish": "Pridobi, združi in objavi vaše dogodke",
-
   "publicRelays": "Javni releji",
   "relaysConfiguredCount": "{count, plural, one{1 konfiguriran} two{{count} konfigurirana} few{{count} konfigurirani} other{{count} konfiguriranih}}",
   "addRelay": "Dodaj relej",
@@ -151,18 +137,16 @@
   "homeRelayBackup": "Osebni relej (varnostna kopija)",
   "homeRelayNotConfigured": "Ni konfiguriran — dodaten osebni relej za varnostno kopiranje vaših dogodkov",
   "homeRelayDialogTitle": "Osebni relej",
-
   "lightTheme": "Svetla tema",
-  "darkThemeDefault": "Astraea privzeto uporablja temno temo",
+  "darkThemeDefault": "Echoes Calendar privzeto uporablja temno temo",
   "languageLabel": "Jezik",
   "systemLanguage": "Sistemski jezik",
-
   "exportEvents": "Izvozi dogodke",
   "exportEventsSubtitle": "Shrani datoteko .ics — po izbiri zaščiteno z geslom",
   "importEvents": "Uvozi dogodke",
-  "importEventsSubtitle": "Iz datoteke .ics ali šifriranega izvoza Astraea",
+  "importEventsSubtitle": "Iz datoteke .ics ali šifriranega izvoza Echoes Calendar",
   "encryptExportTitle": "Šifriram ta izvoz?",
-  "encryptExportBody": "Navadno datoteko .ics lahko odpre katera koli koledarska aplikacija — in kdor koli, ki jo pridobi. Nastavite geslo za njeno šifriranje (le Astraea jo bo lahko ponovno uvozila).",
+  "encryptExportBody": "Navadno datoteko .ics lahko odpre katera koli koledarska aplikacija — in kdor koli, ki jo pridobi. Nastavite geslo za njeno šifriranje (le Echoes Calendar jo bo lahko ponovno uvozila).",
   "exportPasswordLabel": "Geslo (pustite prazno za navadno datoteko .ics)",
   "export": "Izvozi",
   "encryptedExportSaved": "Šifriran izvoz shranjen.",
@@ -176,16 +160,13 @@
   "passwordLabel": "Geslo",
   "wrongPassword": "Napačno geslo.",
   "invalidEncryptedExport": "Ta šifriran izvoz ni veljaven.",
-
   "reminders": "Opomniki",
   "scheduleLocalNotifications": "Razporedi lokalna obvestila za opomnike dogodkov",
   "timezone": "Časovni pas",
   "followDeviceTimezoneWithName": "Sledi časovnemu pasu naprave ({zone})",
-
-  "supportAstraea": "Podprite Astraeo",
+  "supportAstraea": "Podprite Echoes Calendar",
   "noLightningWalletFound": "Denarnice Lightning ni bilo mogoče najti — naslov kopiran: {address}",
-
-  "desktopServiceUnreachableTitle": "Ozadnja storitev Astraea ni na voljo",
+  "desktopServiceUnreachableTitle": "Ozadnja storitev Echoes Calendar ni na voljo",
   "desktopServiceUnreachableBody": "Namizna aplikacija se za shranjevanje, sinhronizacijo in obvestila povezuje z astraea-service prek D-Bus, vendar je ni bilo mogoče doseči. Če jo poganjate iz izvorne kode, jo namestite z:\n\n./scripts/install-dev.sh",
   "retry": "Poskusi znova",
   "calendarsLabel": "Koledarji",
@@ -196,7 +177,6 @@
   "localOnlyMode": "Samo lokalni način (brez identitete Nostr)",
   "syncStarted": "Sinhronizacija se je začela",
   "syncUnavailable": "Sinhronizacija ni na voljo: {error}",
-
   "notSignedIn": "Niste prijavljeni",
   "signInWithBrowserSubtitle": "Prijavite se prek brskalnika (NIP-07), da sinhronizirate ta koledar prek Nostra.",
   "signedInBackgroundSigning": "Prijavljeni — podpisovanje v ozadju z delegiranim ključem",
@@ -208,20 +188,16 @@
   "loginSessionExpired": "Ta prijavna seja je potekla. Poskusite znova.",
   "loginWaitingBody": "Odprl se je zavihek brskalnika za potrditev vaše identitete Nostr (NIP-07). Odobrite jo tam — to pogovorno okno se samodejno zapre. Vaš zasebni ključ nikoli ni zahtevan.",
   "openAgain": "Odpri znova",
-
   "offlineWillRetry": "Brez povezave — samodejno bo poskusilo znova.",
   "upToDate": "Posodobljeno",
   "operationsFailingCount": "{count, plural, one{1 spodletela operacija} two{{count} spodleteli operaciji} few{{count} spodletele operacije} other{{count} spodletelih operacij}}",
   "pendingCount": "{count, plural, one{1 v čakanju} two{{count} v čakanju} few{{count} v čakanju} other{{count} v čakanju}}",
   "pendingFailingCount": "{pending}, {failing}",
   "relayStatus": "Stanje relejev",
-
   "relaysLabel": "Releji",
   "relaysConfiguredLabel": "{count, plural, one{1 konfiguriran} two{{count} konfigurirana} few{{count} konfigurirani} other{{count} konfiguriranih}}",
   "unencryptedTransport": "Nešifriran prenos",
-
   "couldNotReachService": "S astraea-service ni bilo mogoče vzpostaviti povezave: {error}",
-
   "inviteSectionTitle": "Udeleženci",
   "inviteButtonLabel": "Povabi",
   "noAttendeesYet": "Nihče še ni povabljen",
@@ -243,7 +219,6 @@
   "respondToInvitationFailed": "Odgovora ni bilo mogoče poslati: {error}",
   "invitationAccepted": "Povabilo sprejeto",
   "invitationDeclined": "Povabilo zavrnjeno",
-
   "accentColorLabel": "Barva poudarka",
   "accentNavy": "Mornarsko modra",
   "accentBitcoin": "Bitcoin oranžna",

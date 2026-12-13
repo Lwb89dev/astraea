@@ -754,7 +754,9 @@ class _DataSection extends ConsumerWidget {
 
       final path = await FilePicker.platform.saveFile(
         dialogTitle: l10n.exportEvents,
-        fileName: encrypted ? 'astraea-$stamp.ics.json' : 'astraea-$stamp.ics',
+        fileName: encrypted
+            ? 'echoes-calendar-$stamp.ics.json'
+            : 'echoes-calendar-$stamp.ics',
         bytes: bytes,
       );
       if (path == null) return; // Cancelled.

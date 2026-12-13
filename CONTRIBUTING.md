@@ -1,4 +1,4 @@
-# Contributing to Astraea
+# Contributing to Echoes Calendar
 
 Thank you for helping improve Astraea. Contributions should preserve its core
 properties: offline-first behavior, explicit network use, authenticated

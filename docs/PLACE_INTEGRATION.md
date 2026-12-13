@@ -1,17 +1,17 @@
 # Place integration
 
-Astraea can attach a resolved place to an event. The text the user typed
+Echoes Calendar can attach a resolved place to an event. The text the user typed
 stays in `location`. Coordinates and OpenStreetMap identity, when the user
 asks for them, live in `place`.
 
-Resolving a location is a user action (Save, or Resolve again). Astraea does
+Resolving a location is a user action (Save, or Resolve again). Echoes Calendar does
 not geocode the calendar in the background and does not send the title,
 description, reminders, or any other event field to the geocoder.
 
 ## `lwb.place/1`
 
 This is a small interchange object. It is not private to Astraea. Another
-app that decrypts an Astraea calendar payload, or that shares this schema,
+app that decrypts an Echoes Calendar calendar payload, or that shares this schema,
 can read it.
 
 ```json
@@ -86,7 +86,7 @@ The default provider is the public Nominatim search endpoint:
 `https://nominatim.openstreetmap.org/search`
 
 The service is `NominatimGeocodingService`. Pass another `https` URI to point
-it at a self-hosted instance. Plain `http` is rejected. There is no Astraea
+it at a self-hosted instance. Plain `http` is rejected. There is no Echoes Calendar
 backend in between.
 
 The public instance is used within its usage policy:
@@ -124,7 +124,7 @@ another app cannot stand in for Roadstr. The manifest declares package
 visibility for `app.roadstr` only.
 
 Roadstr is not a dependency. The event saves without it. If Roadstr is
-absent, or installed but does not handle the URI, Astraea sends the same
+absent, or installed but does not handle the URI, Echoes Calendar sends the same
 `geo:` URI with no package set. If nothing handles it, the screen says so.
 It does not crash.
 
@@ -137,7 +137,7 @@ the event.
 exports RFC 5545 `GEO:<latitude>;<longitude>`.
 
 Import reads `LOCATION` as before. A valid `GEO` becomes a place with
-`source` `icalendar` and no OSM id. An Astraea round trip through iCalendar
+`source` `icalendar` and no OSM id. An Echoes Calendar round trip through iCalendar
 keeps the coordinates and the location text. OSM identity does not survive
 `GEO`, because the standard property has no place for it.
 

@@ -18,7 +18,7 @@ msgstr ""
 msgid "New event…"
 msgstr ""
 
-msgid "Open Astraea"
+msgid "Open Echoes Calendar"
 msgstr ""
 
 msgid "Title"
@@ -51,10 +51,10 @@ msgstr ""
 msgid "No events"
 msgstr ""
 
-msgid "%d more — open Astraea"
+msgid "%d more — open Echoes Calendar"
 msgstr ""
 
-msgid "Astraea service unavailable — install astraea-service, then reopen this menu."
+msgid "Echoes Calendar service unavailable — install astraea-service, then reopen this menu."
 msgstr ""
 
 msgid "signed in"

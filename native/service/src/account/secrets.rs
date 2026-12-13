@@ -33,7 +33,7 @@ impl SecretStore {
             pubkey,
             "delegated-key",
             &format!(
-                "Astraea delegated calendar key ({})",
+                "Echoes Calendar delegated calendar key ({})",
                 &pubkey[..8.min(pubkey.len())]
             ),
             secret,
@@ -61,7 +61,7 @@ impl SecretStore {
             pubkey,
             "remote-signer",
             &format!(
-                "Astraea remote signer session ({})",
+                "Echoes Calendar remote signer session ({})",
                 &pubkey[..8.min(pubkey.len())]
             ),
             session,

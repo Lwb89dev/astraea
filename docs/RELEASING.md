@@ -1,4 +1,4 @@
-# Releasing Astraea for Android
+# Releasing Echoes Calendar for Android
 
 This checklist deliberately separates public source preparation from signing.
 Signing secrets must never enter the repository.

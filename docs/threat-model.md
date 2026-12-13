@@ -1,4 +1,4 @@
-# Threat model — Astraea on Linux
+# Threat model — Echoes Calendar on Linux
 
 Scope: the Linux desktop stack (astraea-service, Flutter app, GNOME
 extension, COSMIC applet, packaging). The mobile app has its own
@@ -65,7 +65,7 @@ process in the session can call the API. Consequences, by design:
 | Invite spam from arbitrary pubkeys | Invites are kind-30078 events anyone can `p`-tag at the account, so only senders inside the account's web of trust (itself, its follows, and their follows, from NIP-02 contact lists) plus people it invited itself are processed; the rest are discarded silently *before* decryption (docs/nostr-sync.md, "Who may invite you"). The graph is bounded (hop-2 lists over 2 000 follows ignored, 100 000 pubkeys total), cached per account, and fails closed when it cannot be established. Residual risk: anyone inside the graph can still send invites, and following an account that mass-follows lets its contacts in at hop 1 — only a smaller or manually curated follow list narrows that. |
 | Metadata leakage to relays | Relays see: pubkey, event count, timing, sizes. Content, titles and locations are encrypted. Residual metadata risk documented; mitigations (padding, relay selection) are future work. |
 | Geocoding a location | Only the location text the user chose to resolve is sent, and only on that action, to the configured HTTPS geocoder. Title, description and the rest of the calendar are not. Coordinates are stored on the event and stay inside the encrypted payload. |
-| Another app writing self-authored calendar events | Kairos (sibling task manager, docs/nostr-sync.md) legitimately publishes kind-30078 `epochs:` events using the *same* account key to mirror dated tasks — indistinguishable on the wire from an event Astraea itself published, by design (self-encryption requires the same key either way). This is not a new trust boundary: it requires the same key material an Astraea client on the same account already holds, i.e. it is the user's own choice of which apps run under that account, not something a third party can forge. |
+| Another app writing self-authored calendar events | Echoes Tasks (sibling task manager, docs/nostr-sync.md) legitimately publishes kind-30078 `epochs:` events using the *same* account key to mirror dated tasks — indistinguishable on the wire from an event Echoes Calendar itself published, by design (self-encryption requires the same key either way). This is not a new trust boundary: it requires the same key material an Echoes Calendar client on the same account already holds, i.e. it is the user's own choice of which apps run under that account, not something a third party can forge. |
 
 ### Local storage
 

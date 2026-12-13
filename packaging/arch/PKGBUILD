@@ -6,9 +6,9 @@
 # docs/packaging.md. An -git variant only needs pkgver() over this file.
 
 pkgname=astraea
-pkgver=1.1.0
+pkgver=1.2.0
 pkgrel=1
-pkgdesc="Nostr-synced calendar and agenda (desktop app, background service, GNOME extension)"
+pkgdesc="Echoes Calendar — Nostr-synced calendar and agenda (desktop app, background service, GNOME extension)"
 arch=('x86_64')
 url="https://github.com/Lwb89dev/astraea"
 license=('GPL-3.0-or-later')

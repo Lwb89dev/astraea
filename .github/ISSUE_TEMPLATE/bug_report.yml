@@ -1,5 +1,5 @@
 name: Bug report
-description: Report a reproducible problem in Astraea.
+description: Report a reproducible problem in Echoes Calendar.
 title: "[Bug]: "
 labels: [bug]
 body:
@@ -12,7 +12,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: Astraea version
+      label: Echoes Calendar version
       placeholder: 0.1.0
     validations:
       required: true

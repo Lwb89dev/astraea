@@ -1,4 +1,4 @@
-# Troubleshooting — Astraea on Linux
+# Troubleshooting — Echoes Calendar on Linux
 
 Start with the two built-in commands (both are read-only):
 

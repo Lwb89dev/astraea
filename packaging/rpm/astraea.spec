@@ -14,7 +14,7 @@
 %global app_id com.lwb89dev.Astraea
 
 Name:           astraea
-Version: 1.1.0
+Version: 1.2.0
 Release:        1%{?dist}
 Summary:        Nostr-synced calendar and agenda
 License:        GPL-3.0-or-later
@@ -24,12 +24,13 @@ BuildRequires:  desktop-file-utils
 BuildRequires:  libappstream-glib
 
 %description
-Astraea is an offline-first, privacy-first calendar synchronized through
-Nostr relays with end-to-end encryption. This source package builds the
-background service, the desktop application and the GNOME Shell extension.
+Echoes Calendar (formerly Astraea) is an offline-first, privacy-first calendar
+synchronized through Nostr relays with end-to-end encryption. This source
+package builds the background service, the desktop application and the GNOME
+Shell extension.
 
 %package service
-Summary:        Astraea calendar background service
+Summary:        Echoes Calendar background service
 Requires:       dbus
 Recommends:     gnome-keyring
 %description service
@@ -38,15 +39,15 @@ authentication and the com.lwb89dev.Astraea D-Bus API. Started on demand
 via D-Bus activation; systemd user units are shipped but not required.
 
 %package desktop
-Summary:        Astraea calendar desktop application
+Summary:        Echoes Calendar desktop application
 Requires:       %{name}-service = %{version}-%{release}
 Requires:       gtk3
 %description desktop
-Full calendar UI for the Astraea Nostr calendar. Talks to astraea-service
+Full calendar UI for the Echoes Calendar Nostr app. Talks to astraea-service
 over D-Bus and registers the astraea:// URL scheme.
 
 %package gnome-shell-extension
-Summary:        Astraea agenda in the GNOME top bar
+Summary:        Echoes Calendar agenda in the GNOME top bar
 BuildArch:      noarch
 Requires:       %{name}-service = %{version}-%{release}
 Requires:       gnome-shell >= 45

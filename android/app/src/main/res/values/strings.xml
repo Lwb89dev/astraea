@@ -5,9 +5,9 @@
     <string name="astraea_widget_add">New event</string>
     <string name="astraea_widget_previous">Previous period</string>
     <string name="astraea_widget_next">Next period</string>
-    <string name="astraea_widget_day_label">Astraea — daily agenda</string>
-    <string name="astraea_widget_week_label">Astraea — weekly agenda</string>
-    <string name="astraea_widget_month_label">Astraea — monthly agenda</string>
+    <string name="astraea_widget_day_label">Echoes Calendar — daily agenda</string>
+    <string name="astraea_widget_week_label">Echoes Calendar — weekly agenda</string>
+    <string name="astraea_widget_month_label">Echoes Calendar — monthly agenda</string>
 
     <!-- Per-widget theme picker (AstraeaWidgetConfigActivity): shown when a
          widget is first placed, and reachable afterwards from most launchers'

@@ -195,10 +195,12 @@ class _IntroPage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(
-                Icons.wb_sunny_outlined,
-                size: 56,
-                color: theme.colorScheme.primary,
+              Image.asset(
+                'assets/icon/icon_squircle.png',
+                width: 84,
+                height: 84,
+                fit: BoxFit.contain,
+                filterQuality: FilterQuality.high,
               ),
               const SizedBox(height: 16),
               Text(l10n.welcomeTitle, style: theme.textTheme.headlineSmall),

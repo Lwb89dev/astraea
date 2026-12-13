@@ -1,6 +1,6 @@
 # Authentication
 
-How Astraea on Linux proves a Nostr identity and how events get signed
+How Echoes Calendar on Linux proves a Nostr identity and how events get signed
 afterwards. Implementation: `native/service/src/account/`.
 
 Two ways in, in decreasing order of what they leave the service able to do:
@@ -10,7 +10,7 @@ machine) and the **browser NIP-07 bridge** (identity only).
 ## Browser login (NIP-07 bridge)
 
 NIP-07 (`window.nostr`) exists **only inside browsers**; neither a Flutter
-app nor a shell extension can call it. Astraea therefore logs in through the
+app nor a shell extension can call it. Echoes Calendar therefore logs in through the
 default browser:
 
 ```
@@ -120,7 +120,7 @@ astraea-service auth status           # signer: remote_nip46, state: ready
 The mobile wire format requires events to be authored by the account pubkey
 (docs/nostr-sync.md), so a background signer must hold *that identity's*
 key. The rule is therefore: **use a calendar-scoped Nostr identity** —
-imported on your phone's Astraea too — rather than your main social
+imported on your phone's Echoes Calendar too — rather than your main social
 identity. Provisioning:
 
 ```bash
@@ -136,7 +136,7 @@ SQLite, config files, `~/.config`, or logs.
 Since 0.4.0 this is the fallback, not the recommendation: `auth
 connect-bunker` gives the same unattended signing with no local key at all.
 
-## Shared identity with Echoes and Kairos (future)
+## Shared identity with Echoes and Echoes Tasks (future)
 
 `com.lwb89dev.NostrAccount1` is deliberately product-neutral and lives in a
 module that imports no calendar code (ADR-004). The extraction path to a

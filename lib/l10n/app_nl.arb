@@ -1,8 +1,6 @@
 {
   "@@locale": "nl",
-
-  "appTitle": "Astraea",
-
+  "appTitle": "Echoes Calendar",
   "cancel": "Annuleren",
   "save": "Opslaan",
   "delete": "Verwijderen",
@@ -10,7 +8,6 @@
   "next": "Volgende",
   "back": "Terug",
   "loading": "Bezig met laden…",
-
   "settingsTooltip": "Instellingen",
   "newEventButton": "Nieuwe afspraak",
   "couldNotLoadEvents": "Kon afspraken niet laden:\n{error}",
@@ -24,9 +21,7 @@
   "allDay": "Hele dag",
   "addAccountToSyncTooltip": "Nostr-account toevoegen om te synchroniseren",
   "syncNowTooltip": "Nu synchroniseren",
-
   "addNostrAccountTitle": "Nostr-account toevoegen",
-
   "eventNotFound": "Afspraak niet gevonden.",
   "eventAppBarTitle": "Afspraak",
   "editTooltip": "Bewerken",
@@ -37,7 +32,6 @@
   "notYetSynced": "Nog niet gesynchroniseerd",
   "deleteEventTitle": "Afspraak verwijderen?",
   "deleteEventBody": "Dit verwijdert de afspraak van dit apparaat en vraagt om verwijdering bij de relays.",
-
   "editEventTitle": "Afspraak bewerken",
   "newEventTitle": "Nieuwe afspraak",
   "fieldTitle": "Titel",
@@ -54,7 +48,6 @@
   "locationLabel": "Locatie",
   "descriptionLabel": "Beschrijving",
   "couldNotSaveEvent": "Kon afspraak niet opslaan: {error}",
-
   "recurrenceNone": "Herhaalt niet",
   "recurrenceDaily": "Dagelijks",
   "recurrenceWeekly": "Wekelijks",
@@ -64,10 +57,9 @@
   "reminderMinutesBefore": "{count} min. van tevoren",
   "reminderHoursBefore": "{count, plural, one{1 uur van tevoren} other{{count} uur van tevoren}}",
   "reminderDaysBefore": "{count, plural, one{1 dag van tevoren} other{{count} dagen van tevoren}}",
-
   "getStarted": "Aan de slag",
   "useOffline": "Offline gebruiken",
-  "welcomeTitle": "Welkom bij Astraea",
+  "welcomeTitle": "Welkom bij Echoes Calendar",
   "welcomeSubtitle": "Een privé, offline-first agenda die jou de controle geeft.",
   "featureLocalTitle": "Je agenda blijft op je apparaat",
   "featureLocalBody": "Maak afspraken, herhalingen en herinneringen zonder account of internetverbinding.",
@@ -76,11 +68,11 @@
   "featureEncryptedTitle": "Altijd versleuteld voor het uploaden",
   "featureEncryptedBody": "Agenda-inhoud wordt end-to-end versleuteld voordat het dit apparaat verlaat. Relay-beheerders kunnen het niet lezen.",
   "featureAmberTitle": "Bewaar je sleutel in Amber",
-  "featureAmberBody": "Op Android kan een externe ondertekenaar toegang goedkeuren zonder je privésleutel aan Astraea bloot te stellen.",
+  "featureAmberBody": "Op Android kan een externe ondertekenaar toegang goedkeuren zonder je privésleutel aan Echoes Calendar bloot te stellen.",
   "featureRemindersTitle": "Privé lokale herinneringen",
   "featureRemindersBody": "Meldingen worden door je apparaat gepland en zijn niet afhankelijk van een cloudagendadienst.",
   "connectNostrAccountTitle": "Nostr-account verbinden",
-  "connectNostrAccountBody": "Dit is alleen nodig voor versleutelde synchronisatie. Je kunt Astraea ook volledig offline gebruiken.",
+  "connectNostrAccountBody": "Dit is alleen nodig voor versleutelde synchronisatie. Je kunt Echoes Calendar ook volledig offline gebruiken.",
   "chooseRelaysTitle": "Kies relays voor synchronisatie",
   "chooseRelaysBody": "Relays bewaren je versleutelde agenda en maken deze beschikbaar op je andere apparaten. Voeg er een of meer toe, of laat de lijst leeg en configureer dit later.",
   "couldNotLoadRelaySettings": "Kon relay-instellingen niet laden: {error}",
@@ -92,7 +84,6 @@
   "removeRelayTooltip": "Relay verwijderen",
   "invalidRelayUrl": "Voer een geldige wss://-URL in (of ws:// voor een privérelay).",
   "insecureRelayWarning": "ws:// is onversleuteld tijdens transport — gebruik dit alleen voor een relay die je vertrouwt.",
-
   "nostrAccountConnected": "Nostr-account verbonden",
   "invalidPrivateKey": "Die privésleutel is niet geldig. Controleer deze en probeer het opnieuw.",
   "couldNotSignIn": "Kon niet inloggen: {error}",
@@ -102,11 +93,9 @@
   "importExistingKey": "Bestaande sleutel importeren",
   "privateKeyFieldLabel": "nsec of hexadecimale privésleutel",
   "importButton": "Importeren",
-
   "followDeviceTimezone": "Tijdzone van apparaat volgen",
   "searchCityRegion": "Zoek een stad of regio",
   "noMatchingTimezone": "Geen overeenkomende tijdzone.",
-
   "settingsTitle": "Instellingen",
   "couldNotLoadSettings": "Kon instellingen niet laden:\n{error}",
   "sectionAccount": "Account",
@@ -116,7 +105,6 @@
   "sectionData": "Gegevens",
   "sectionRemindersTimezone": "Herinneringen en tijdzone",
   "sectionSupport": "Ondersteuning",
-
   "somethingWentWrong": "Er is iets misgegaan: {error}",
   "offlineNoAccount": "Offline — geen account",
   "signInToSyncAcrossDevices": "Log in om je versleutelde agenda tussen apparaten te synchroniseren.",
@@ -133,7 +121,6 @@
   "nsecWarning": "Iedereen met deze sleutel heeft controle over je account. Deel deze nooit; bewaar hem in een wachtwoordbeheerder.",
   "copy": "Kopiëren",
   "done": "Klaar",
-
   "syncNowTitle": "Nu synchroniseren",
   "signInToSyncSubtitle": "Log in om je versleutelde agenda te synchroniseren.",
   "addRelayToSyncSubtitle": "Voeg minstens één relay toe om te synchroniseren.",
@@ -142,7 +129,6 @@
   "lastSyncedLabel": "Laatst gesynchroniseerd op {when}",
   "lastSyncFailedLabel": "Laatste synchronisatie mislukt: {error}",
   "pullMergePublish": "Haalt je afspraken op, voegt ze samen en publiceert ze",
-
   "publicRelays": "Openbare relays",
   "relaysConfiguredCount": "{count, plural, one{1 geconfigureerd} other{{count} geconfigureerd}}",
   "addRelay": "Relay toevoegen",
@@ -151,18 +137,16 @@
   "homeRelayBackup": "Persoonlijke relay (back-up)",
   "homeRelayNotConfigured": "Niet geconfigureerd — een extra persoonlijke relay om je afspraken te back-uppen",
   "homeRelayDialogTitle": "Persoonlijke relay",
-
   "lightTheme": "Licht thema",
-  "darkThemeDefault": "Astraea gebruikt standaard het donkere thema",
+  "darkThemeDefault": "Echoes Calendar gebruikt standaard het donkere thema",
   "languageLabel": "Taal",
   "systemLanguage": "Systeemtaal",
-
   "exportEvents": "Afspraken exporteren",
   "exportEventsSubtitle": "Een .ics-bestand opslaan — optioneel met wachtwoord beveiligd",
   "importEvents": "Afspraken importeren",
-  "importEventsSubtitle": "Vanuit een .ics-bestand of een versleutelde Astraea-export",
+  "importEventsSubtitle": "Vanuit een .ics-bestand of een versleutelde Echoes Calendar-export",
   "encryptExportTitle": "Deze export versleutelen?",
-  "encryptExportBody": "Een gewoon .ics-bestand kan door elke agenda-app worden geopend — en door iedereen die het bestand bemachtigt. Stel een wachtwoord in om het te versleutelen (alleen Astraea kan het dan weer importeren).",
+  "encryptExportBody": "Een gewoon .ics-bestand kan door elke agenda-app worden geopend — en door iedereen die het bestand bemachtigt. Stel een wachtwoord in om het te versleutelen (alleen Echoes Calendar kan het dan weer importeren).",
   "exportPasswordLabel": "Wachtwoord (leeg laten voor een gewoon .ics-bestand)",
   "export": "Exporteren",
   "encryptedExportSaved": "Versleutelde export opgeslagen.",
@@ -176,16 +160,13 @@
   "passwordLabel": "Wachtwoord",
   "wrongPassword": "Onjuist wachtwoord.",
   "invalidEncryptedExport": "Deze versleutelde export is ongeldig.",
-
   "reminders": "Herinneringen",
   "scheduleLocalNotifications": "Lokale meldingen plannen voor afspraakherinneringen",
   "timezone": "Tijdzone",
   "followDeviceTimezoneWithName": "Tijdzone van apparaat volgen ({zone})",
-
-  "supportAstraea": "Astraea ondersteunen",
+  "supportAstraea": "Echoes Calendar ondersteunen",
   "noLightningWalletFound": "Geen Lightning-wallet gevonden — adres gekopieerd: {address}",
-
-  "desktopServiceUnreachableTitle": "Astraea-achtergrondservice niet beschikbaar",
+  "desktopServiceUnreachableTitle": "Echoes Calendar-achtergrondservice niet beschikbaar",
   "desktopServiceUnreachableBody": "De desktop-app communiceert via D-Bus met astraea-service voor opslag, synchronisatie en meldingen, en kon niet worden bereikt. Als je vanuit de broncode draait, installeer het dan met:\n\n./scripts/install-dev.sh",
   "retry": "Opnieuw proberen",
   "calendarsLabel": "Agenda's",
@@ -196,7 +177,6 @@
   "localOnlyMode": "Alleen-lokale modus (geen Nostr-identiteit)",
   "syncStarted": "Synchronisatie gestart",
   "syncUnavailable": "Synchronisatie niet beschikbaar: {error}",
-
   "notSignedIn": "Niet ingelogd",
   "signInWithBrowserSubtitle": "Log in met je browser (NIP-07) om deze agenda via Nostr te synchroniseren.",
   "signedInBackgroundSigning": "Ingelogd — ondertekening op de achtergrond via een gedelegeerde sleutel",
@@ -208,20 +188,16 @@
   "loginSessionExpired": "Deze inlogsessie is verlopen. Probeer het opnieuw.",
   "loginWaitingBody": "Er is een browsertabblad geopend om je Nostr-identiteit te bevestigen (NIP-07). Keur dit daar goed — dit venster sluit automatisch. Je privésleutel wordt nooit opgevraagd.",
   "openAgain": "Opnieuw openen",
-
   "offlineWillRetry": "Offline — probeert automatisch opnieuw.",
   "upToDate": "Up-to-date",
   "operationsFailingCount": "{count, plural, one{1 mislukte bewerking} other{{count} mislukte bewerkingen}}",
   "pendingCount": "{count, plural, one{1 in behandeling} other{{count} in behandeling}}",
   "pendingFailingCount": "{pending}, {failing}",
   "relayStatus": "Relaystatus",
-
   "relaysLabel": "Relays",
   "relaysConfiguredLabel": "{count, plural, one{1 geconfigureerd} other{{count} geconfigureerd}}",
   "unencryptedTransport": "Onversleuteld transport",
-
   "couldNotReachService": "Kon astraea-service niet bereiken: {error}",
-
   "inviteSectionTitle": "Deelnemers",
   "inviteButtonLabel": "Uitnodigen",
   "noAttendeesYet": "Nog niemand uitgenodigd",
@@ -243,7 +219,6 @@
   "respondToInvitationFailed": "Kon niet reageren: {error}",
   "invitationAccepted": "Uitnodiging geaccepteerd",
   "invitationDeclined": "Uitnodiging geweigerd",
-
   "accentColorLabel": "Accentkleur",
   "accentNavy": "Marineblauw",
   "accentBitcoin": "Bitcoin-oranje",

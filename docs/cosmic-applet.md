@@ -40,7 +40,7 @@ fictitious code presented as complete".
 3. Popup layout: date selector row (‹ today ›), agenda list from
    `AppletState::items` (`time_label()` + title + location), quick-add
    form (title, start, end, all-day → `CreateEvent` draft JSON), footer
-   buttons "Open Astraea" (`OpenDesktop("day", "", date)`) and the
+   buttons "Open Echoes Calendar" (`OpenDesktop("day", "", date)`) and the
    status line (`indicator_label()`).
 4. Refresh on `EventsChanged` / `SyncStatusChanged` signals — no polling
    (the signal streams are already exposed by the proxy).

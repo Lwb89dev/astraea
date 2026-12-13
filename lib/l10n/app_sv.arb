@@ -1,8 +1,6 @@
 {
   "@@locale": "sv",
-
-  "appTitle": "Astraea",
-
+  "appTitle": "Echoes Calendar",
   "cancel": "Avbryt",
   "save": "Spara",
   "delete": "Ta bort",
@@ -10,7 +8,6 @@
   "next": "Nästa",
   "back": "Tillbaka",
   "loading": "Laddar…",
-
   "settingsTooltip": "Inställningar",
   "newEventButton": "Ny händelse",
   "couldNotLoadEvents": "Det gick inte att läsa in händelser:\n{error}",
@@ -24,9 +21,7 @@
   "allDay": "Hela dagen",
   "addAccountToSyncTooltip": "Lägg till ett Nostr-konto för att synkronisera",
   "syncNowTooltip": "Synkronisera nu",
-
   "addNostrAccountTitle": "Lägg till ett Nostr-konto",
-
   "eventNotFound": "Händelsen hittades inte.",
   "eventAppBarTitle": "Händelse",
   "editTooltip": "Redigera",
@@ -37,7 +32,6 @@
   "notYetSynced": "Ännu inte synkroniserad",
   "deleteEventTitle": "Ta bort händelsen?",
   "deleteEventBody": "Detta tar bort händelsen från den här enheten och begär borttagning från reläerna.",
-
   "editEventTitle": "Redigera händelse",
   "newEventTitle": "Ny händelse",
   "fieldTitle": "Titel",
@@ -54,7 +48,6 @@
   "locationLabel": "Plats",
   "descriptionLabel": "Beskrivning",
   "couldNotSaveEvent": "Det gick inte att spara händelsen: {error}",
-
   "recurrenceNone": "Upprepas inte",
   "recurrenceDaily": "Dagligen",
   "recurrenceWeekly": "Varje vecka",
@@ -64,10 +57,9 @@
   "reminderMinutesBefore": "{count} min innan",
   "reminderHoursBefore": "{count, plural, one{1 timme innan} other{{count} timmar innan}}",
   "reminderDaysBefore": "{count, plural, one{1 dag innan} other{{count} dagar innan}}",
-
   "getStarted": "Kom igång",
   "useOffline": "Använd offline",
-  "welcomeTitle": "Välkommen till Astraea",
+  "welcomeTitle": "Välkommen till Echoes Calendar",
   "welcomeSubtitle": "En privat kalender, offline-först, som ger dig kontrollen.",
   "featureLocalTitle": "Din kalender stannar på din enhet",
   "featureLocalBody": "Skapa händelser, upprepningar och påminnelser utan konto eller internetanslutning.",
@@ -76,11 +68,11 @@
   "featureEncryptedTitle": "Alltid krypterad före uppladdning",
   "featureEncryptedBody": "Kalenderinnehåll krypteras end-to-end innan det lämnar den här enheten. Reläoperatörer kan inte läsa det.",
   "featureAmberTitle": "Förvara din nyckel i Amber",
-  "featureAmberBody": "På Android kan en extern signerare godkänna åtkomst utan att exponera din privata nyckel för Astraea.",
+  "featureAmberBody": "På Android kan en extern signerare godkänna åtkomst utan att exponera din privata nyckel för Echoes Calendar.",
   "featureRemindersTitle": "Privata lokala påminnelser",
   "featureRemindersBody": "Aviseringar schemaläggs av din enhet och är inte beroende av en molnkalendertjänst.",
   "connectNostrAccountTitle": "Anslut ett Nostr-konto",
-  "connectNostrAccountBody": "Detta behövs bara för krypterad synkronisering. Du kan även använda Astraea helt offline.",
+  "connectNostrAccountBody": "Detta behövs bara för krypterad synkronisering. Du kan även använda Echoes Calendar helt offline.",
   "chooseRelaysTitle": "Välj reläer för synkronisering",
   "chooseRelaysBody": "Reläer lagrar din krypterade kalender och gör den tillgänglig på dina andra enheter. Lägg till en eller flera, eller lämna listan tom och konfigurera det senare.",
   "couldNotLoadRelaySettings": "Det gick inte att läsa in reläinställningar: {error}",
@@ -92,7 +84,6 @@
   "removeRelayTooltip": "Ta bort relä",
   "invalidRelayUrl": "Ange en giltig wss://-URL (eller ws:// för ett privat relä).",
   "insecureRelayWarning": "ws:// är okrypterat under överföring — använd det bara för ett relä du litar på.",
-
   "nostrAccountConnected": "Nostr-konto anslutet",
   "invalidPrivateKey": "Den privata nyckeln är inte giltig. Kontrollera den och försök igen.",
   "couldNotSignIn": "Det gick inte att logga in: {error}",
@@ -102,11 +93,9 @@
   "importExistingKey": "Importera en befintlig nyckel",
   "privateKeyFieldLabel": "nsec eller hexadecimal privat nyckel",
   "importButton": "Importera",
-
   "followDeviceTimezone": "Följ enhetens tidszon",
   "searchCityRegion": "Sök efter en stad eller region",
   "noMatchingTimezone": "Ingen matchande tidszon.",
-
   "settingsTitle": "Inställningar",
   "couldNotLoadSettings": "Det gick inte att läsa in inställningar:\n{error}",
   "sectionAccount": "Konto",
@@ -116,7 +105,6 @@
   "sectionData": "Data",
   "sectionRemindersTimezone": "Påminnelser och tidszon",
   "sectionSupport": "Support",
-
   "somethingWentWrong": "Något gick fel: {error}",
   "offlineNoAccount": "Offline — inget konto",
   "signInToSyncAcrossDevices": "Logga in för att synkronisera din krypterade kalender mellan enheter.",
@@ -133,7 +121,6 @@
   "nsecWarning": "Alla som har den här nyckeln har kontroll över ditt konto. Dela den aldrig; förvara den i en lösenordshanterare.",
   "copy": "Kopiera",
   "done": "Klar",
-
   "syncNowTitle": "Synkronisera nu",
   "signInToSyncSubtitle": "Logga in för att synkronisera din krypterade kalender.",
   "addRelayToSyncSubtitle": "Lägg till minst ett relä för att synkronisera.",
@@ -142,7 +129,6 @@
   "lastSyncedLabel": "Senast synkroniserad {when}",
   "lastSyncFailedLabel": "Senaste synkroniseringen misslyckades: {error}",
   "pullMergePublish": "Hämtar, sammanfogar och publicerar dina händelser",
-
   "publicRelays": "Offentliga reläer",
   "relaysConfiguredCount": "{count, plural, one{1 konfigurerat} other{{count} konfigurerade}}",
   "addRelay": "Lägg till relä",
@@ -151,18 +137,16 @@
   "homeRelayBackup": "Personligt relä (säkerhetskopia)",
   "homeRelayNotConfigured": "Inte konfigurerat — ett extra personligt relä för att säkerhetskopiera dina händelser",
   "homeRelayDialogTitle": "Personligt relä",
-
   "lightTheme": "Ljust tema",
-  "darkThemeDefault": "Astraea använder mörkt tema som standard",
+  "darkThemeDefault": "Echoes Calendar använder mörkt tema som standard",
   "languageLabel": "Språk",
   "systemLanguage": "Systemspråk",
-
   "exportEvents": "Exportera händelser",
   "exportEventsSubtitle": "Spara en .ics-fil — valfritt lösenordsskyddad",
   "importEvents": "Importera händelser",
-  "importEventsSubtitle": "Från en .ics-fil eller en krypterad Astraea-export",
+  "importEventsSubtitle": "Från en .ics-fil eller en krypterad Echoes Calendar-export",
   "encryptExportTitle": "Kryptera denna export?",
-  "encryptExportBody": "En vanlig .ics-fil kan öppnas av vilken kalenderapp som helst — och av alla som får tag i filen. Ange ett lösenord för att kryptera den (endast Astraea kan importera den igen).",
+  "encryptExportBody": "En vanlig .ics-fil kan öppnas av vilken kalenderapp som helst — och av alla som får tag i filen. Ange ett lösenord för att kryptera den (endast Echoes Calendar kan importera den igen).",
   "exportPasswordLabel": "Lösenord (lämna tomt för en vanlig .ics-fil)",
   "export": "Exportera",
   "encryptedExportSaved": "Krypterad export sparad.",
@@ -176,16 +160,13 @@
   "passwordLabel": "Lösenord",
   "wrongPassword": "Fel lösenord.",
   "invalidEncryptedExport": "Den här krypterade exporten är inte giltig.",
-
   "reminders": "Påminnelser",
   "scheduleLocalNotifications": "Schemalägg lokala aviseringar för händelsepåminnelser",
   "timezone": "Tidszon",
   "followDeviceTimezoneWithName": "Följ enhetens tidszon ({zone})",
-
-  "supportAstraea": "Stöd Astraea",
+  "supportAstraea": "Stöd Echoes Calendar",
   "noLightningWalletFound": "Ingen Lightning-plånbok hittades — adress kopierad: {address}",
-
-  "desktopServiceUnreachableTitle": "Astraeas bakgrundstjänst är inte tillgänglig",
+  "desktopServiceUnreachableTitle": "Echoes Calendars bakgrundstjänst är inte tillgänglig",
   "desktopServiceUnreachableBody": "Skrivbordsappen kommunicerar med astraea-service via D-Bus för lagring, synkronisering och aviseringar, och den gick inte att nå. Om du kör från källkoden installerar du den med:\n\n./scripts/install-dev.sh",
   "retry": "Försök igen",
   "calendarsLabel": "Kalendrar",
@@ -196,7 +177,6 @@
   "localOnlyMode": "Endast lokalt läge (ingen Nostr-identitet)",
   "syncStarted": "Synkronisering startad",
   "syncUnavailable": "Synkronisering inte tillgänglig: {error}",
-
   "notSignedIn": "Inte inloggad",
   "signInWithBrowserSubtitle": "Logga in med din webbläsare (NIP-07) för att synkronisera den här kalendern via Nostr.",
   "signedInBackgroundSigning": "Inloggad — bakgrundssignering via en delegerad nyckel",
@@ -208,20 +188,16 @@
   "loginSessionExpired": "Den här inloggningssessionen har gått ut. Försök igen.",
   "loginWaitingBody": "En webbläsarflik öppnades för att bekräfta din Nostr-identitet (NIP-07). Godkänn den där — dialogrutan stängs automatiskt. Din privata nyckel efterfrågas aldrig.",
   "openAgain": "Öppna igen",
-
   "offlineWillRetry": "Offline — försöker igen automatiskt.",
   "upToDate": "Uppdaterad",
   "operationsFailingCount": "{count, plural, one{1 misslyckad åtgärd} other{{count} misslyckade åtgärder}}",
   "pendingCount": "{count, plural, one{1 väntande} other{{count} väntande}}",
   "pendingFailingCount": "{pending}, {failing}",
   "relayStatus": "Relästatus",
-
   "relaysLabel": "Reläer",
   "relaysConfiguredLabel": "{count, plural, one{1 konfigurerat} other{{count} konfigurerade}}",
   "unencryptedTransport": "Okrypterad överföring",
-
   "couldNotReachService": "Det gick inte att nå astraea-service: {error}",
-
   "inviteSectionTitle": "Deltagare",
   "inviteButtonLabel": "Bjud in",
   "noAttendeesYet": "Ingen har bjudits in ännu",
@@ -243,7 +219,6 @@
   "respondToInvitationFailed": "Kunde inte svara: {error}",
   "invitationAccepted": "Inbjudan accepterad",
   "invitationDeclined": "Inbjudan avböjd",
-
   "accentColorLabel": "Accentfärg",
   "accentNavy": "Marinblå",
   "accentBitcoin": "Bitcoin-orange",

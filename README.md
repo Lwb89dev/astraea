@@ -1,11 +1,11 @@
 <p align="center">
-  <img src="assets/icon/icon.png" width="128" alt="Astraea logo">
+  <img src="assets/icon/icon.png" width="128" alt="Echoes Calendar logo">
 </p>
 
-<h1 align="center">Astraea</h1>
+<h1 align="center">Echoes Calendar</h1>
 
 <p align="center">
-  A private, offline-first calendar with optional end-to-end encrypted sync over Nostr.
+  A private, offline-first calendar with optional end-to-end encrypted sync over Nostr — part of the <strong>Echoes</strong> suite.
 </p>
 
 <p align="center">
@@ -16,7 +16,7 @@
 
 ## About
 
-Astraea keeps the network optional. Events, recurrences, reminders, calendar
+Echoes Calendar (formerly *Astraea*) keeps the network optional. Events, recurrences, reminders, calendar
 views, widgets, imports and exports work locally without an account. Users who
 want multi-device synchronization can connect a Nostr identity and explicitly
 choose the relays that will store their encrypted calendar.
@@ -25,6 +25,14 @@ Calendar contents are NIP-44 self-encrypted before publication. Relay operators
 can observe protocol metadata such as the public key, IP address, timestamps and
 event sizes, but cannot read event titles, descriptions, locations or reminder
 details.
+
+## The Echoes Suite
+
+| App | Role | Repository |
+| --- | --- | --- |
+| **Echoes Notes** | Encrypted notes, checklists, diary & voice memos | [`Lwb89dev/echoes`](https://github.com/Lwb89dev/echoes) |
+| **Echoes Calendar** | Offline-first private calendar & event invites | [`Lwb89dev/astraea`](https://github.com/Lwb89dev/astraea) |
+| **Echoes Tasks** | Focused task manager with calendar integration | [`Lwb89dev/kairos`](https://github.com/Lwb89dev/kairos) |
 
 ## Features
 
@@ -50,7 +58,7 @@ details.
   any `.ics` file your old calendar app exports. Times land at the right
   instant (including `TZID` and Windows zone names), importing twice never
   duplicates, and what you edited or deleted here is never overwritten. Repeat
-  rules Astraea cannot show yet are imported as a single event and reported.
+  rules Echoes Calendar cannot show yet are imported as a single event and reported.
 - **Invites only from your web of trust** (Linux): an event invite is processed
   only when its sender is someone you follow or someone they follow, so the
   open invite inbox cannot be used for spam. Everyone else is discarded
@@ -65,7 +73,7 @@ details.
 1. Every mutation is written to the local Hive store first.
 2. When sync is enabled, the event JSON is encrypted to the user's own Nostr
    identity with NIP-44.
-3. Astraea signs and publishes a kind `30078` event under a stable `d` tag.
+3. Echoes Calendar signs and publishes a kind `30078` event under a stable `d` tag.
 4. Each configured relay must acknowledge the publication before the local
    version is marked as synchronized.
 5. Pulls verify the NIP-01 event ID and Schnorr signature, decrypt valid events,
@@ -73,12 +81,12 @@ details.
 6. Deletions publish both an encrypted tombstone and a NIP-09 request so other
    devices can learn the deletion even when a relay ignores retractions.
 
-No Astraea server, account service or analytics backend sits in this path.
+No Echoes Calendar server, account service or analytics backend sits in this path.
 
 ## Signing without holding a key (NIP-46)
 
 A remote signer keeps the account private key on hardware you control and
-answers signing requests over a relay. Astraea stores only a throwaway client
+answers signing requests over a relay. Echoes Calendar stores only a throwaway client
 key, which the signer authorizes by public key and can revoke at any time.
 
 ```bash
@@ -92,7 +100,7 @@ On Android, and in the Linux app's Settings, the same flow is a
 "Sign in with a remote signer" field that takes the `bunker://` string.
 Every reply from the signer is checked before it is trusted: kind, author,
 NIP-01 event id and Schnorr signature, and — for a signed event — that every
-field still matches what Astraea asked to have signed.
+field still matches what Echoes Calendar asked to have signed.
 
 ## Platform status
 
@@ -126,7 +134,7 @@ frontends. Start from [docs/linux-architecture.md](docs/linux-architecture.md),
 - Android SDK 36 for Android builds
 - A configured device or emulator
 
-Check the local toolchain, install locked dependencies and run Astraea:
+Check the local toolchain, install locked dependencies and run Echoes Calendar:
 
 ```bash
 flutter doctor
@@ -206,11 +214,11 @@ process in [SECURITY.md](SECURITY.md), not a public issue.
 
 ## Acknowledgements
 
-Astraea is part of the Echoes ecosystem and is built on open protocols and
+Echoes Calendar is part of the Echoes suite (alongside Echoes Notes and Echoes Tasks) and is built on open protocols and
 open-source projects including Flutter, Nostr, Riverpod, Hive, Amber and
 `dart_nostr`.
 
 ## License
 
-Copyright holders license Astraea under the
+Copyright holders license Echoes Calendar under the
 [GNU General Public License v3.0 or later](LICENSE).

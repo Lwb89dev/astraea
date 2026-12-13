@@ -12,7 +12,7 @@ use tracing_subscriber::EnvFilter;
 #[command(
     name = "astraea-service",
     version,
-    about = "Astraea calendar background service"
+    about = "Echoes Calendar background service"
 )]
 struct Cli {
     #[command(subcommand)]
@@ -411,7 +411,7 @@ async fn cli_doctor() -> anyhow::Result<()> {
             }
         }
         Err(e) => suggestions.push(format!(
-            "No session D-Bus connection ({e}). Astraea requires a desktop session bus."
+            "No session D-Bus connection ({e}). Echoes Calendar requires a desktop session bus."
         )),
     }
 
