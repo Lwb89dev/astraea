@@ -84,6 +84,20 @@ class Event {
   /// switch.
   final String? syncOwnerPubkey;
 
+  /// Optional Formstr Calendar (`calendar.formstr.app`) per-event `nsec1...`
+  /// view key used to NIP-44 encrypt/decrypt the mirrored kind-32678 event.
+  /// Stored only locally and inside the NIP-44 self-encrypted kind-30078
+  /// payload — never in cleartext Nostr tags.
+  final String? formstrViewKey;
+
+  /// Concrete Nostr event id of the last published/fetched kind-32678 (or
+  /// NIP-52) Formstr mirror for this event, used for NIP-09 deletion requests.
+  final String? formstrEventId;
+
+  /// `d` tag of the Formstr kind-32123 calendar list that holds this event,
+  /// so subsequent edits keep the event inside the user's chosen calendar.
+  final String? formstrCalendarId;
+
   /// Local deletion tombstone: kept so a NIP-09 deletion the relays ignore
   /// doesn't resurrect on the next sync (the local flag wins).
   final bool deleted;
@@ -108,6 +122,9 @@ class Event {
     this.synced = false,
     this.nostrEventId,
     this.syncOwnerPubkey,
+    this.formstrViewKey,
+    this.formstrEventId,
+    this.formstrCalendarId,
     this.deleted = false,
     required this.createdAt,
     required this.updatedAt,
@@ -133,6 +150,9 @@ class Event {
     bool? synced,
     String? nostrEventId,
     String? syncOwnerPubkey,
+    String? formstrViewKey,
+    String? formstrEventId,
+    String? formstrCalendarId,
     bool? deleted,
     DateTime? updatedAt,
   }) {
@@ -155,6 +175,9 @@ class Event {
       synced: synced ?? this.synced,
       nostrEventId: nostrEventId ?? this.nostrEventId,
       syncOwnerPubkey: syncOwnerPubkey ?? this.syncOwnerPubkey,
+      formstrViewKey: formstrViewKey ?? this.formstrViewKey,
+      formstrEventId: formstrEventId ?? this.formstrEventId,
+      formstrCalendarId: formstrCalendarId ?? this.formstrCalendarId,
       deleted: deleted ?? this.deleted,
       createdAt: createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
@@ -185,6 +208,9 @@ class Event {
     'synced': synced,
     'nostrEventId': nostrEventId,
     'syncOwnerPubkey': syncOwnerPubkey,
+    if (formstrViewKey != null) 'formstrViewKey': formstrViewKey,
+    if (formstrEventId != null) 'formstrEventId': formstrEventId,
+    if (formstrCalendarId != null) 'formstrCalendarId': formstrCalendarId,
     'deleted': deleted,
     'createdAt': createdAt.millisecondsSinceEpoch,
     'updatedAt': updatedAt.millisecondsSinceEpoch,
@@ -217,6 +243,9 @@ class Event {
       synced: json['synced'] as bool? ?? false,
       nostrEventId: json['nostrEventId'] as String?,
       syncOwnerPubkey: json['syncOwnerPubkey'] as String?,
+      formstrViewKey: json['formstrViewKey'] as String?,
+      formstrEventId: json['formstrEventId'] as String?,
+      formstrCalendarId: json['formstrCalendarId'] as String?,
       deleted: json['deleted'] as bool? ?? false,
       createdAt: _parseTimestamp(json['createdAt']),
       updatedAt: _parseTimestamp(json['updatedAt']),

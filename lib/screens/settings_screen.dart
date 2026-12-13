@@ -10,9 +10,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:timezone/timezone.dart' as tz;
 import 'package:url_launcher/url_launcher.dart';
 
-import '../desktop/desktop_settings_sections_stub.dart'
-    if (dart.library.io) '../desktop/desktop_settings_sections.dart'
-    as desktop_settings;
 import '../l10n/app_localizations.dart';
 import '../models/app_settings.dart';
 import '../models/user_model.dart';
@@ -99,23 +96,11 @@ class SettingsScreen extends ConsumerWidget {
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
           children: [
             _SectionHeader(l10n.sectionAccount),
-            _SettingsSurface(
-              child:
-                  desktop_settings.desktopAccountSection() ??
-                  const _AccountSection(),
-            ),
+            const _SettingsSurface(child: _AccountSection()),
             _SectionHeader(l10n.sectionSync),
-            _SettingsSurface(
-              child:
-                  desktop_settings.desktopSyncSection() ??
-                  _SyncSection(settings: settings),
-            ),
+            _SettingsSurface(child: _SyncSection(settings: settings)),
             _SectionHeader(l10n.sectionRelays),
-            _SettingsSurface(
-              child:
-                  desktop_settings.desktopRelaySection() ??
-                  _RelaySection(settings: settings),
-            ),
+            _SettingsSurface(child: _RelaySection(settings: settings)),
             _SectionHeader(l10n.sectionAppearance),
             _SettingsSurface(child: _AppearanceSection(settings: settings)),
             _SectionHeader(l10n.sectionData),

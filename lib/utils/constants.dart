@@ -16,6 +16,20 @@ class AppConstants {
   /// being placed in `content`.
   static const int calendarEventKind = 30078;
 
+  /// Formstr Calendar (calendar.formstr.app) private calendar list kind
+  /// (parameterized replaceable, NIP-44 self-encrypted tag list holding
+  /// `["a", "<kind>:<pubkey>:<dTag>", "<relayUrl>", "<viewKeyNsec>"]` refs).
+  static const int formstrCalendarListKind = 32123;
+
+  /// Formstr Calendar private calendar event kind (parameterized replaceable,
+  /// NIP-44 self-encrypted with the per-event `viewKey` carried in kind 32123).
+  static const int formstrPrivateEventKind = 32678;
+
+  /// Standard NIP-52 public calendar event kinds (date-based and time-based).
+  /// Read-only on pull so Echoes Calendar never leaks private events in clear.
+  static const int nip52DateEventKind = 31922;
+  static const int nip52TimeEventKind = 31923;
+
   /// NIP-09 event deletion request kind, used to retract a calendar event
   /// from the relays. Relays may ignore deletion requests, so deletion is
   /// also tracked with a local `deleted` flag (see [CalendarSyncService]).
@@ -49,6 +63,7 @@ class AppConstants {
   /// slow or temporarily unreachable.
   static const List<String> suggestedRelays = [
     ...defaultRelays,
+    'wss://relay.formstr.app',
     'wss://relay.primal.net',
     'wss://relay.nostr.band',
     'wss://nostr.mom',
@@ -76,7 +91,7 @@ class AppConstants {
 
   /// Identifying agent required by the public Nominatim usage policy.
   static const String geocoderUserAgent =
-      'EchoesCalendar/1.2.0 (+https://github.com/Lwb89dev/astraea)';
+      'EchoesCalendar/1.2.1 (+https://github.com/Lwb89dev/astraea)';
 
   // ---------------------------------------------------------------------
   // SharedPreferences keys (non-sensitive settings)

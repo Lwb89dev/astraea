@@ -11,6 +11,20 @@ All notable changes to **Echoes Calendar** (formerly *Astraea*) are documented h
 - Final Android application ID and production signing setup.
 - Dedicated production hardening for additional platforms.
 
+## [1.2.1] - 2026-12-13
+
+### Added
+
+- **Bidirectional encrypted sync with Calendar by Formstr (`calendar.formstr.app`)**:
+  - Reads and decrypts Formstr private calendar lists (`kind: 32123`, NIP-44 self-encrypted) and private calendar events (`kind: 32678`, per-event NIP-44 `viewKey`), plus read-only pull of public NIP-52 calendar events (`kind: 31922` / `31923`).
+  - Mirrors Echoes Calendar events (including backfilling existing synced events) as end-to-end encrypted Formstr `kind: 32678` events and updates `kind: 32123` calendar lists in batches, preserving existing Formstr calendars and metadata.
+  - Propagates deletions in both directions (`kind: 32123` removal + NIP-09 `kind: 5`).
+  - Added `wss://relay.formstr.app` to the opt-in suggested relays list in Settings.
+
+### Changed
+
+- **Android-only focus**: Removed the Linux desktop client, Rust background service, GNOME Shell extension, COSMIC applet, Linux packaging, and Web shell so Echoes Calendar stays lean and focused on Android.
+
 ## [1.2.0] - 2026-12-13
 
 ### Changed

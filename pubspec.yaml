@@ -2,7 +2,7 @@ name: astraea
 description: "Echoes Calendar - offline-first, privacy-first calendar on the Nostr protocol. Part of the Echoes suite."
 publish_to: 'none'
 
-version: 1.2.0+10
+version: 1.2.1+11
 
 environment:
   sdk: ^3.12.2
@@ -109,7 +109,6 @@ dependencies:
   # Android home-screen widgets (daily/weekly/monthly agenda): shares data
   # with the native AppWidgetProviders and triggers their redraw.
   home_widget: ^0.7.0
-  dbus: ^0.7.14
 
 dev_dependencies:
   flutter_test:
@@ -137,10 +136,6 @@ flutter_launcher_icons:
   adaptive_icon_background: "#FCF8F0"
   adaptive_icon_foreground: "assets/icon/android_adaptive_foreground.png"
   adaptive_icon_foreground_inset: 0
-  web:
-    generate: true
-    background_color: "#FCF8F0"
-    theme_color: "#FCF8F0"
 
 # Splash screen matching Echoes Notes and the shared Echoes desk palette.
 flutter_native_splash:

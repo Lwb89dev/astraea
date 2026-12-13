@@ -9,12 +9,6 @@ import 'package:intl/intl.dart' as intl;
 import 'package:timezone/data/latest_all.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
-import 'desktop/desktop_bootstrap_stub.dart'
-    if (dart.library.io) 'desktop/desktop_bootstrap.dart'
-    as desktop;
-import 'desktop/kairos_local_socket_server_stub.dart'
-    if (dart.library.io) 'desktop/kairos_local_socket_server.dart'
-    as kairos_socket;
 import 'l10n/app_localizations.dart';
 import 'providers/app_entry_provider.dart';
 import 'providers/events_provider.dart';
@@ -29,7 +23,7 @@ import 'utils/app_accent.dart';
 import 'utils/constants.dart';
 import 'widgets/astraea_ui.dart';
 
-Future<void> main(List<String> args) async {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
   // Initialize the IANA timezone database and set the device's local zone,
@@ -46,54 +40,17 @@ Future<void> main(List<String> args) async {
   final container = ProviderContainer(
     overrides: [
       themeModeProvider.overrideWith(() => ThemeModeNotifier(initialThemeMode)),
-      // On Linux desktop the events backend is the astraea-service D-Bus API
-      // (ADR-003); everywhere else this adds nothing.
-      ...desktop.platformOverrides(),
     ],
   );
   await container.read(localStorageServiceProvider).init();
-  if (!desktop.isLinuxDesktop) {
-    // Mobile-only: on Linux, reminders/notifications belong to the
-    // background service, not to the UI process.
-    await container.read(notificationServiceProvider).init();
-  }
+  await container.read(notificationServiceProvider).init();
 
   runApp(
-    UncontrolledProviderScope(
-      container: container,
-      child: AstraeaApp(launchArgs: args),
-    ),
+    UncontrolledProviderScope(container: container, child: const AstraeaApp()),
   );
 
-  if (desktop.isLinuxDesktop) {
-    final socketServer = await kairos_socket.KairosLocalSocketServer.start((
-      raw,
-    ) async {
-      try {
-        await container.read(eventsProvider.notifier).importKairosTask(raw);
-      } catch (error, stackTrace) {
-        developer.log(
-          'Local Kairos socket payload rejected: $error',
-          name: 'main',
-          error: error,
-          stackTrace: stackTrace,
-        );
-      }
-    });
-    if (socketServer != null) {
-      // The server is owned by the process lifetime. Dart keeps the socket
-      // subscription alive; the exact pathname is useful in diagnostics.
-      developer.log(
-        'Kairos local socket listening at ${socketServer.path}',
-        name: 'main',
-      );
-    }
-  }
-
   // Deliberately not awaited: neither of these needs to block the first frame.
-  if (!desktop.isLinuxDesktop) {
-    unawaited(_refreshBackgroundState(container));
-  }
+  unawaited(_refreshBackgroundState(container));
 }
 
 /// Startup housekeeping that has no UI of its own.
@@ -136,11 +93,7 @@ Future<void> _initTimezones() async {
 }
 
 class AstraeaApp extends ConsumerWidget {
-  const AstraeaApp({super.key, this.launchArgs = const []});
-
-  /// Process arguments, used on Linux desktop to receive the initial
-  /// astraea:// deep link from the GTK runner.
-  final List<String> launchArgs;
+  const AstraeaApp({super.key});
 
   /// Lets [WidgetLaunchHandler] push a screen for a home-widget tap, which can
   /// arrive before any screen's context exists.
@@ -186,18 +139,10 @@ class AstraeaApp extends ConsumerWidget {
           children: [const AstraeaBackdrop(), ?child],
         );
       },
-      home: desktop.isLinuxDesktop
-          // Desktop: astraea:// deep links + desktop chrome. The Android
-          // home-widget launch handler stays out of this path entirely.
-          ? desktop.wrapHome(
-              navigatorKey: _navigatorKey,
-              launchArgs: launchArgs,
-              child: const KairosTaskHandler(child: _AppRoot()),
-            )
-          : WidgetLaunchHandler(
-              navigatorKey: _navigatorKey,
-              child: const KairosTaskHandler(child: _AppRoot()),
-            ),
+      home: WidgetLaunchHandler(
+        navigatorKey: _navigatorKey,
+        child: const KairosTaskHandler(child: _AppRoot()),
+      ),
     );
   }
 }

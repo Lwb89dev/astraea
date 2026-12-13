@@ -12,9 +12,42 @@ import '../models/user_model.dart';
 import '../utils/calendar_tags.dart';
 import '../utils/constants.dart';
 import '../utils/crypto.dart';
+import '../utils/formstr_calendar_codec.dart';
 import '../utils/nostr_event_check.dart';
 import '../utils/relay_url.dart';
 import 'nip46_client.dart';
+
+/// Complete pull snapshot returned by [NostrService.fetchSyncSnapshot],
+/// containing both Echoes Calendar's native kind-30078 events and Formstr
+/// Calendar (`calendar.formstr.app`) private/NIP-52 calendar data.
+class NostrSyncSnapshot {
+  const NostrSyncSnapshot({
+    required this.echoesEvents,
+    this.formstrEvents = const [],
+    this.formstrCalendars = const [],
+    this.deletedEventIds = const {},
+    this.deletedCoordinates = const {},
+  });
+
+  final List<Event> echoesEvents;
+  final List<Event> formstrEvents;
+  final List<FormstrCalendarList> formstrCalendars;
+  final Map<String, DateTime> deletedEventIds;
+  final Map<String, DateTime> deletedCoordinates;
+}
+
+/// Result of publishing one Formstr Calendar `kind: 32678` private event.
+class FormstrPublishResult {
+  const FormstrPublishResult({
+    required this.eventId,
+    required this.relayHint,
+    required this.createdAt,
+  });
+
+  final String eventId;
+  final String relayHint;
+  final DateTime createdAt;
+}
 
 /// Wraps all interaction with the Nostr protocol: key generation/import,
 /// npub/nsec conversion (NIP-19 bech32), login, event signing + NIP-44
@@ -428,28 +461,39 @@ class NostrService {
     return signed.id!;
   }
 
-  /// Fetches every Astraea calendar event (kind 30078, legacy `d` tag prefixed
-  /// `epochs:`) authored by [author] from [relayUrls], decrypts each and
-  /// returns them as [Event]s (marked synced). Events that fail to decrypt or
-  /// parse are skipped rather than failing the whole fetch.
-  ///
-  /// Relays can only match exact `#d` values, not a prefix, so we request all
-  /// of the author's kind-30078 events and filter to `epochs:` client-side.
-  Future<List<Event>> fetchEvents({
+  /// Fetches both native Echoes Calendar events (`kind: 30078`, `d` prefix
+  /// `epochs:`) and Formstr Calendar (`calendar.formstr.app`) encrypted lists
+  /// (`kind: 32123`), encrypted events (`kind: 32678`), public NIP-52 events
+  /// (`kind: 31922`/`31923`), and NIP-09 deletions (`kind: 5`) from
+  /// [relayUrls].
+  Future<NostrSyncSnapshot> fetchSyncSnapshot({
     required User author,
     required List<String> relayUrls,
+    String defaultTimezone = 'UTC',
     DateTime? since,
   }) async {
-    developer.log('NostrService.fetchEvents called', name: 'NostrService');
-    if (relayUrls.isEmpty) return const [];
+    developer.log(
+      'NostrService.fetchSyncSnapshot called',
+      name: 'NostrService',
+    );
+    if (relayUrls.isEmpty) {
+      return const NostrSyncSnapshot(echoesEvents: []);
+    }
     await connectToRelays(relayUrls);
 
-    final events = await _fetchFromRelays(
+    final rawEvents = await _fetchFromRelays(
       request: NostrRequest(
         filters: [
           NostrFilter(
             authors: [author.publicKeyHex],
-            kinds: const [AppConstants.calendarEventKind],
+            kinds: const [
+              AppConstants.calendarEventKind,
+              AppConstants.formstrCalendarListKind,
+              AppConstants.formstrPrivateEventKind,
+              AppConstants.nip52DateEventKind,
+              AppConstants.nip52TimeEventKind,
+              AppConstants.deletionEventKind,
+            ],
             since: since,
           ),
         ],
@@ -457,24 +501,466 @@ class NostrService {
       relayUrls: relayUrls,
     );
 
-    final result = <Event>[];
-    for (final raw in events) {
+    final deletedEventIds = <String, DateTime>{};
+    final deletedCoordinates = <String, DateTime>{};
+    final newestEchoesRaw = <String, NostrEvent>{};
+    final newestCalendarListsRaw = <String, NostrEvent>{};
+    final newestFormstrRawByCoord = <String, NostrEvent>{};
+
+    for (final raw in rawEvents) {
+      final kind = raw.kind;
+      if (kind == null) continue;
       if (!isAuthenticNostrEvent(
         raw,
         expectedAuthor: author.publicKeyHex,
-        expectedKind: AppConstants.calendarEventKind,
+        expectedKind: kind,
       )) {
         continue;
       }
+      final createdAt = raw.createdAt?.toUtc();
+      if (createdAt == null) continue;
+
+      if (kind == AppConstants.deletionEventKind) {
+        _collectDeletionTargets(
+          raw,
+          createdAt,
+          deletedEventIds: deletedEventIds,
+          deletedCoordinates: deletedCoordinates,
+        );
+        continue;
+      }
+
+      final dTag = _dTagOf(raw);
+      if (dTag == null || dTag.isEmpty) continue;
+
+      if (kind == AppConstants.calendarEventKind) {
+        if (!dTag.startsWith(AppConstants.dTagPrefix)) continue;
+        _keepNewest(newestEchoesRaw, dTag, raw);
+      } else if (kind == AppConstants.formstrCalendarListKind) {
+        _keepNewest(newestCalendarListsRaw, dTag, raw);
+      } else if (kind == AppConstants.formstrPrivateEventKind ||
+          kind == AppConstants.nip52DateEventKind ||
+          kind == AppConstants.nip52TimeEventKind) {
+        final coord = '$kind:${author.publicKeyHex}:$dTag';
+        _keepNewest(newestFormstrRawByCoord, coord, raw);
+      }
+    }
+
+    // 1. Decrypt native Echoes Calendar kind-30078 events.
+    final echoesEvents = <Event>[];
+    for (final entry in newestEchoesRaw.entries) {
+      final raw = entry.value;
       final content = raw.content;
       final id = raw.id;
       if (content == null || content.isEmpty || id == null) continue;
-      final dTag = _dTagOf(raw);
-      if (dTag == null || !dTag.startsWith(AppConstants.dTagPrefix)) continue;
       final event = await _decryptEvent(author, content, id);
-      if (event != null && event.dTag == dTag) result.add(event);
+      if (event != null && event.dTag == entry.key) {
+        echoesEvents.add(event);
+      }
     }
-    return result;
+
+    // 2. Decrypt Formstr kind-32123 private calendar lists.
+    final formstrCalendars = <FormstrCalendarList>[];
+    for (final entry in newestCalendarListsRaw.entries) {
+      final dTag = entry.key;
+      final raw = entry.value;
+      final content = raw.content;
+      final createdAt = raw.createdAt?.toUtc();
+      if (content == null || content.isEmpty || createdAt == null) continue;
+      final listCoord =
+          '${AppConstants.formstrCalendarListKind}:${author.publicKeyHex}:$dTag';
+      if (_isDeletedByNip09(
+        eventId: raw.id,
+        coordinate: listCoord,
+        createdAt: createdAt,
+        deletedEventIds: deletedEventIds,
+        deletedCoordinates: deletedCoordinates,
+      )) {
+        continue;
+      }
+      try {
+        final plaintext = await _decrypt(author, content);
+        final parsed = FormstrCalendarList.tryParseDecrypted(
+          id: dTag,
+          decryptedJson: plaintext,
+          createdAt: createdAt,
+          eventId: raw.id,
+        );
+        if (parsed != null) {
+          formstrCalendars.add(parsed);
+        }
+      } catch (_) {
+        developer.log(
+          'Could not decrypt/parse Formstr calendar list $dTag',
+          name: 'NostrService',
+        );
+      }
+    }
+
+    // 3. Collect any referenced Formstr events (e.g. shared events authored by
+    //    someone else) that weren't in the user's own author REQ.
+    final missingDTags = <String>{};
+    final missingAuthors = <String>{};
+    final refByCoord =
+        <String, ({FormstrEventRef ref, FormstrCalendarList cal})>{};
+    for (final cal in formstrCalendars) {
+      for (final ref in cal.eventRefs) {
+        if (ref.kind != AppConstants.formstrPrivateEventKind &&
+            ref.kind != AppConstants.nip52TimeEventKind &&
+            ref.kind != AppConstants.nip52DateEventKind) {
+          continue;
+        }
+        refByCoord.putIfAbsent(ref.coordinate, () => (ref: ref, cal: cal));
+        if (!newestFormstrRawByCoord.containsKey(ref.coordinate)) {
+          missingDTags.add(ref.eventDTag);
+          missingAuthors.add(ref.authorPubkey);
+        }
+      }
+    }
+
+    if (missingDTags.isNotEmpty) {
+      final dTagList = missingDTags.toList();
+      final authorList = missingAuthors.toList();
+      for (var i = 0; i < dTagList.length; i += 100) {
+        final chunk = dTagList.sublist(
+          i,
+          i + 100 > dTagList.length ? dTagList.length : i + 100,
+        );
+        final extraRaw = await _fetchFromRelays(
+          request: NostrRequest(
+            filters: [
+              NostrFilter(
+                authors: authorList,
+                kinds: const [
+                  AppConstants.formstrPrivateEventKind,
+                  AppConstants.nip52DateEventKind,
+                  AppConstants.nip52TimeEventKind,
+                ],
+                additionalFilters: {'#d': chunk},
+              ),
+            ],
+          ),
+          relayUrls: relayUrls,
+        );
+        for (final raw in extraRaw) {
+          final kind = raw.kind;
+          final dTag = _dTagOf(raw);
+          if (kind == null || dTag == null || dTag.isEmpty) continue;
+          final coord = '$kind:${raw.pubkey.toLowerCase()}:$dTag';
+          final expected = refByCoord[coord];
+          if (expected == null) continue;
+          if (!isAuthenticNostrEvent(
+            raw,
+            expectedAuthor: expected.ref.authorPubkey,
+            expectedKind: expected.ref.kind,
+          )) {
+            continue;
+          }
+          _keepNewest(newestFormstrRawByCoord, coord, raw);
+        }
+      }
+    }
+
+    // 4. Decode Formstr private (kind 32678) and public NIP-52 (31922/31923)
+    //    events.
+    final formstrEvents = <Event>[];
+    final decodedCoords = <String>{};
+
+    for (final entry in refByCoord.entries) {
+      final coord = entry.key;
+      final ref = entry.value.ref;
+      final cal = entry.value.cal;
+      final raw = newestFormstrRawByCoord[coord];
+      if (raw == null) continue;
+      final createdAt = raw.createdAt?.toUtc();
+      if (createdAt == null) continue;
+      if (_isDeletedByNip09(
+        eventId: raw.id,
+        coordinate: coord,
+        createdAt: createdAt,
+        deletedEventIds: deletedEventIds,
+        deletedCoordinates: deletedCoordinates,
+      )) {
+        continue;
+      }
+
+      Event? decoded;
+      if (ref.kind == AppConstants.formstrPrivateEventKind &&
+          ref.viewKey.isNotEmpty) {
+        decoded = FormstrCalendarCodec.tryDecodePrivateEvent(
+          raw: raw,
+          dTag: ref.eventDTag,
+          viewKeyNsec: ref.viewKey,
+          syncOwnerPubkey: author.publicKeyHex,
+          defaultTimezone: defaultTimezone,
+          calendarId: cal.id,
+          calendarColorHex: cal.color,
+        );
+      } else if (ref.kind == AppConstants.nip52TimeEventKind ||
+          ref.kind == AppConstants.nip52DateEventKind) {
+        decoded = FormstrCalendarCodec.tryDecodePublicNip52Event(
+          raw: raw,
+          dTag: ref.eventDTag,
+          syncOwnerPubkey: author.publicKeyHex,
+          defaultTimezone: defaultTimezone,
+          calendarId: cal.id,
+          calendarColorHex: cal.color,
+        );
+      }
+      if (decoded != null) {
+        formstrEvents.add(decoded);
+        decodedCoords.add(coord);
+      }
+    }
+
+    // Also include author's own public NIP-52 events (31922/31923) even if
+    // not listed inside a Formstr kind-32123 calendar list.
+    for (final entry in newestFormstrRawByCoord.entries) {
+      if (decodedCoords.contains(entry.key)) continue;
+      final raw = entry.value;
+      if (raw.kind != AppConstants.nip52TimeEventKind &&
+          raw.kind != AppConstants.nip52DateEventKind) {
+        continue;
+      }
+      final createdAt = raw.createdAt?.toUtc();
+      final dTag = _dTagOf(raw);
+      if (createdAt == null || dTag == null || dTag.isEmpty) continue;
+      if (_isDeletedByNip09(
+        eventId: raw.id,
+        coordinate: entry.key,
+        createdAt: createdAt,
+        deletedEventIds: deletedEventIds,
+        deletedCoordinates: deletedCoordinates,
+      )) {
+        continue;
+      }
+      final decoded = FormstrCalendarCodec.tryDecodePublicNip52Event(
+        raw: raw,
+        dTag: dTag,
+        syncOwnerPubkey: author.publicKeyHex,
+        defaultTimezone: defaultTimezone,
+      );
+      if (decoded != null) {
+        formstrEvents.add(decoded);
+      }
+    }
+
+    return NostrSyncSnapshot(
+      echoesEvents: echoesEvents,
+      formstrEvents: formstrEvents,
+      formstrCalendars: formstrCalendars,
+      deletedEventIds: deletedEventIds,
+      deletedCoordinates: deletedCoordinates,
+    );
+  }
+
+  /// Fetches every Echoes Calendar event (kind 30078, legacy `d` tag prefixed
+  /// `epochs:`) authored by [author] from [relayUrls]. Kept for callers that
+  /// only need the flat event list.
+  Future<List<Event>> fetchEvents({
+    required User author,
+    required List<String> relayUrls,
+    DateTime? since,
+  }) async {
+    final snapshot = await fetchSyncSnapshot(
+      author: author,
+      relayUrls: relayUrls,
+      since: since,
+    );
+    return [...snapshot.echoesEvents, ...snapshot.formstrEvents];
+  }
+
+  /// Encrypts [event] with [viewKeyNsec] and publishes it as a Formstr
+  /// Calendar private event (`kind: 32678`, `tags: [["d", event.id]]`).
+  Future<FormstrPublishResult> publishFormstrPrivateEvent({
+    required User author,
+    required Event event,
+    required String viewKeyNsec,
+    required List<String> relayUrls,
+    DateTime? previousCreatedAt,
+  }) async {
+    developer.log(
+      'NostrService.publishFormstrPrivateEvent called: d=${event.id}',
+      name: 'NostrService',
+    );
+    if (relayUrls.isEmpty) throw StateError('No relay configured.');
+    await connectToRelays(relayUrls);
+
+    final content = FormstrCalendarCodec.encryptPrivateEvent(
+      event: event,
+      authorPubkeyHex: author.publicKeyHex,
+      viewKeyNsec: viewKeyNsec,
+    );
+    final createdAt = _monotonicSecond(event.updatedAt, previousCreatedAt);
+    final signed = await _signEvent(
+      author: author,
+      kind: AppConstants.formstrPrivateEventKind,
+      tags: [
+        ['d', event.id],
+      ],
+      content: content,
+      createdAt: createdAt,
+    );
+    final acceptedRelay = await _sendToAtLeastOneRelay(signed, relayUrls);
+    return FormstrPublishResult(
+      eventId: signed.id!,
+      relayHint: acceptedRelay,
+      createdAt: createdAt,
+    );
+  }
+
+  /// Encrypts and publishes a Formstr Calendar private calendar list
+  /// (`kind: 32123`, `tags: [["d", calendarList.id]]`).
+  Future<FormstrCalendarList> publishFormstrCalendarList({
+    required User author,
+    required FormstrCalendarList calendarList,
+    required List<String> relayUrls,
+  }) async {
+    developer.log(
+      'NostrService.publishFormstrCalendarList called: d=${calendarList.id}',
+      name: 'NostrService',
+    );
+    if (relayUrls.isEmpty) throw StateError('No relay configured.');
+    await connectToRelays(relayUrls);
+
+    final content = await _encrypt(
+      author,
+      jsonEncode(calendarList.toContentTags()),
+    );
+    final createdAt = _monotonicSecond(
+      DateTime.now().toUtc(),
+      calendarList.createdAt,
+    );
+    final signed = await _signEvent(
+      author: author,
+      kind: AppConstants.formstrCalendarListKind,
+      tags: [
+        ['d', calendarList.id],
+      ],
+      content: content,
+      createdAt: createdAt,
+    );
+    await _sendToAtLeastOneRelay(signed, relayUrls);
+    return FormstrCalendarList(
+      id: calendarList.id,
+      title: calendarList.title,
+      description: calendarList.description,
+      color: calendarList.color,
+      eventRefs: calendarList.eventRefs,
+      extraTags: calendarList.extraTags,
+      eventId: signed.id,
+      createdAt: createdAt,
+    );
+  }
+
+  /// Fetches only the user's Formstr `kind: 32123` private calendar lists.
+  Future<List<FormstrCalendarList>> fetchFormstrCalendarLists({
+    required User author,
+    required List<String> relayUrls,
+  }) async {
+    if (relayUrls.isEmpty) return const [];
+    await connectToRelays(relayUrls);
+    final rawEvents = await _fetchFromRelays(
+      request: NostrRequest(
+        filters: [
+          NostrFilter(
+            authors: [author.publicKeyHex],
+            kinds: const [
+              AppConstants.formstrCalendarListKind,
+              AppConstants.deletionEventKind,
+            ],
+          ),
+        ],
+      ),
+      relayUrls: relayUrls,
+    );
+    final deletedEventIds = <String, DateTime>{};
+    final deletedCoordinates = <String, DateTime>{};
+    final newest = <String, NostrEvent>{};
+    for (final raw in rawEvents) {
+      final kind = raw.kind;
+      if (kind == null) continue;
+      if (!isAuthenticNostrEvent(
+        raw,
+        expectedAuthor: author.publicKeyHex,
+        expectedKind: kind,
+      )) {
+        continue;
+      }
+      final createdAt = raw.createdAt?.toUtc();
+      if (createdAt == null) continue;
+      if (kind == AppConstants.deletionEventKind) {
+        _collectDeletionTargets(
+          raw,
+          createdAt,
+          deletedEventIds: deletedEventIds,
+          deletedCoordinates: deletedCoordinates,
+        );
+      } else if (kind == AppConstants.formstrCalendarListKind) {
+        final dTag = _dTagOf(raw);
+        if (dTag != null && dTag.isNotEmpty) {
+          _keepNewest(newest, dTag, raw);
+        }
+      }
+    }
+    final lists = <FormstrCalendarList>[];
+    for (final entry in newest.entries) {
+      final raw = entry.value;
+      final content = raw.content;
+      final createdAt = raw.createdAt?.toUtc();
+      if (content == null || content.isEmpty || createdAt == null) continue;
+      final coord =
+          '${AppConstants.formstrCalendarListKind}:${author.publicKeyHex}:${entry.key}';
+      if (_isDeletedByNip09(
+        eventId: raw.id,
+        coordinate: coord,
+        createdAt: createdAt,
+        deletedEventIds: deletedEventIds,
+        deletedCoordinates: deletedCoordinates,
+      )) {
+        continue;
+      }
+      try {
+        final plaintext = await _decrypt(author, content);
+        final parsed = FormstrCalendarList.tryParseDecrypted(
+          id: entry.key,
+          decryptedJson: plaintext,
+          createdAt: createdAt,
+          eventId: raw.id,
+        );
+        if (parsed != null) lists.add(parsed);
+      } catch (_) {}
+    }
+    return lists;
+  }
+
+  /// Publishes a NIP-09 deletion request for a Formstr `kind: 32678` event,
+  /// matching Formstr's `publishDeletionEvent` (`a`, `k`, and optional `e` tags).
+  Future<void> publishFormstrDeletion({
+    required User author,
+    required String eventDTag,
+    String? formstrEventId,
+    required List<String> relayUrls,
+  }) async {
+    if (relayUrls.isEmpty) return;
+    await connectToRelays(relayUrls);
+    final tags = <List<String>>[
+      if (formstrEventId != null && formstrEventId.isNotEmpty)
+        ['e', formstrEventId],
+      [
+        'a',
+        '${AppConstants.formstrPrivateEventKind}:${author.publicKeyHex}:$eventDTag',
+      ],
+      ['k', AppConstants.formstrPrivateEventKind.toString()],
+    ];
+    final signed = await _signEvent(
+      author: author,
+      kind: AppConstants.deletionEventKind,
+      tags: tags,
+      content: '',
+      createdAt: DateTime.now().toUtc(),
+    );
+    await _sendToAtLeastOneRelay(signed, relayUrls);
   }
 
   /// Publishes a NIP-09 deletion request (kind 5) retracting one previous
@@ -809,6 +1295,96 @@ class NostrService {
       final reason = rejected.first.message ?? 'unknown reason';
       throw StateError('A configured relay rejected the event: $reason');
     }
+  }
+
+  /// Sends [event] to every configured relay and succeeds as soon as at least
+  /// one accepts it, returning that relay's URL (used as Formstr's relay hint).
+  /// Used for Formstr compatibility kinds (`32123`/`32678`) so one restrictive
+  /// relay cannot block cross-client sync while other configured relays accept
+  /// the event.
+  Future<String> _sendToAtLeastOneRelay(
+    NostrEvent event,
+    List<String> relayUrls,
+  ) async {
+    final unique = relayUrls.toSet().toList();
+    final results = await Future.wait([
+      for (final relayUrl in unique)
+        _nostr.services.relays
+            .sendEventToRelaysAsync(
+              event,
+              timeout: AppConstants.syncEoseTimeout,
+              relays: [relayUrl],
+            )
+            .then((ok) => (url: relayUrl, ok: ok.isEventAccepted == true))
+            .catchError((_) => (url: relayUrl, ok: false)),
+    ]);
+    for (final r in results) {
+      if (r.ok) return r.url;
+    }
+    throw StateError('No configured relay accepted the event.');
+  }
+
+  void _keepNewest(Map<String, NostrEvent> map, String key, NostrEvent raw) {
+    final current = map[key];
+    final rawTime = raw.createdAt;
+    if (current == null) {
+      map[key] = raw;
+      return;
+    }
+    final currentTime = current.createdAt;
+    if (rawTime != null &&
+        (currentTime == null || rawTime.isAfter(currentTime))) {
+      map[key] = raw;
+    }
+  }
+
+  void _collectDeletionTargets(
+    NostrEvent raw,
+    DateTime createdAt, {
+    required Map<String, DateTime> deletedEventIds,
+    required Map<String, DateTime> deletedCoordinates,
+  }) {
+    final tags = raw.tags;
+    if (tags == null) return;
+    for (final tag in tags) {
+      if (tag.length < 2) continue;
+      if (tag[0] == 'e' && tag[1].isNotEmpty) {
+        final prev = deletedEventIds[tag[1]];
+        if (prev == null || createdAt.isAfter(prev)) {
+          deletedEventIds[tag[1]] = createdAt;
+        }
+      } else if (tag[0] == 'a' && tag[1].isNotEmpty) {
+        final prev = deletedCoordinates[tag[1]];
+        if (prev == null || createdAt.isAfter(prev)) {
+          deletedCoordinates[tag[1]] = createdAt;
+        }
+      }
+    }
+  }
+
+  bool _isDeletedByNip09({
+    required String? eventId,
+    required String coordinate,
+    required DateTime createdAt,
+    required Map<String, DateTime> deletedEventIds,
+    required Map<String, DateTime> deletedCoordinates,
+  }) {
+    if (eventId != null) {
+      final delTime = deletedEventIds[eventId];
+      if (delTime != null && !delTime.isBefore(createdAt)) return true;
+    }
+    final coordDelTime = deletedCoordinates[coordinate];
+    if (coordDelTime != null && !coordDelTime.isBefore(createdAt)) return true;
+    return false;
+  }
+
+  DateTime _monotonicSecond(DateTime candidate, DateTime? previous) {
+    final candSec = candidate.toUtc().millisecondsSinceEpoch ~/ 1000;
+    final prevSec = previous == null
+        ? 0
+        : previous.toUtc().millisecondsSinceEpoch ~/ 1000;
+    final nextSec = candSec > prevSec ? candSec : prevSec + 1;
+    return DateTime.fromMillisecondsSinceEpoch(nextSec * 1000, isUtc: true);
   }
 
   /// Delegates to [normalizeRelayUrl] — the same check Settings/onboarding

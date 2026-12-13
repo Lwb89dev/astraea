@@ -31,8 +31,9 @@ details.
 | App | Role | Repository |
 | --- | --- | --- |
 | **Echoes Notes** | Encrypted notes, checklists, diary & voice memos | [`Lwb89dev/echoes`](https://github.com/Lwb89dev/echoes) |
-| **Echoes Calendar** | Offline-first private calendar & event invites | [`Lwb89dev/astraea`](https://github.com/Lwb89dev/astraea) |
+| **Echoes Calendar** | Offline-first private calendar (Formstr & NIP-52 sync) | [`Lwb89dev/astraea`](https://github.com/Lwb89dev/astraea) |
 | **Echoes Tasks** | Focused task manager with calendar integration | [`Lwb89dev/kairos`](https://github.com/Lwb89dev/kairos) |
+| **Echoes Gallery** | Private, offline-first photo & video gallery | [`Lwb89dev/eikon-gallery`](https://github.com/Lwb89dev/eikon-gallery) |
 
 ## Features
 
@@ -41,15 +42,18 @@ details.
 - **Local reminders** scheduled by the operating system, including recurring
   occurrences and reboot restoration on Android.
 - **Optional Nostr sync** using encrypted kind `30078` parameterized-replaceable
-  events and NIP-09 deletion requests.
+  events and NIP-09 deletion requests, plus **bidirectional encrypted sync with
+  [Calendar by Formstr](https://calendar.formstr.app/)** (`kind: 32123` private
+  calendar lists, `kind: 32678` per-event encrypted events, and read-only pull
+  of public NIP-52 `31922`/`31923` events).
 - **Flexible identity** through an imported key, a locally generated account,
   the Amber NIP-55 external signer on Android, or a **NIP-46 remote signer
-  ("bunker") on both Android and Linux** — the account private key never
-  reaches the device at all.
+  ("bunker")** — the account private key never reaches the device at all.
 - **Sync on launch**: every start reconciles with the relays before you touch
-  anything, on mobile and on the Linux service alike.
-- **Explicit relay choice** during onboarding and in Settings. `nos.lol` and
-  `relay.damus.io` are suggestions, not mandatory infrastructure.
+  anything.
+- **Explicit relay choice** during onboarding and in Settings. `nos.lol`,
+  `relay.damus.io`, and `relay.formstr.app` are suggestions, not mandatory
+  infrastructure.
 - **Personal relay support** as an additional backup destination.
 - **Encrypted exports** using PBKDF2-HMAC-SHA256 and AES-256-GCM, alongside
   standard unencrypted iCalendar (`.ics`) import/export.
@@ -59,10 +63,6 @@ details.
   instant (including `TZID` and Windows zone names), importing twice never
   duplicates, and what you edited or deleted here is never overwritten. Repeat
   rules Echoes Calendar cannot show yet are imported as a single event and reported.
-- **Invites only from your web of trust** (Linux): an event invite is processed
-  only when its sender is someone you follow or someone they follow, so the
-  open invite inbox cannot be used for spam. Everyone else is discarded
-  silently, before decryption.
 - **Android home-screen widgets** for daily, weekly and monthly agendas.
 - **Timezone-aware storage**: instants are stored in UTC and rendered in the
   selected or device timezone.
@@ -89,41 +89,16 @@ A remote signer keeps the account private key on hardware you control and
 answers signing requests over a relay. Echoes Calendar stores only a throwaway client
 key, which the signer authorizes by public key and can revoke at any time.
 
-```bash
-# Linux: connect a bunker (this also logs you in, and enables background
-# signing without any key material on the machine).
-astraea-service auth connect-bunker      # paste bunker://… on stdin
-astraea-service auth status              # signer: remote_nip46, state: ready
-```
-
-On Android, and in the Linux app's Settings, the same flow is a
-"Sign in with a remote signer" field that takes the `bunker://` string.
-Every reply from the signer is checked before it is trusted: kind, author,
-NIP-01 event id and Schnorr signature, and — for a signed event — that every
-field still matches what Echoes Calendar asked to have signed.
+In Settings, use the "Sign in with a remote signer" field with a `bunker://`
+connection string. Every reply from the signer is checked before it is trusted:
+kind, author, NIP-01 event id and Schnorr signature, and — for a signed event —
+that every field still matches what Echoes Calendar asked to have signed.
 
 ## Platform status
 
 | Platform | Status | Notes |
 | --- | --- | --- |
-| Android | Supported | Primary audited target; Amber (NIP-55), NIP-46 bunker login and home-screen widgets available. |
-| Linux desktop | Supported | Flutter app + `astraea-service` daemon (D-Bus, encrypted Nostr sync, browser NIP-07 login, NIP-46 bunker login with background signing), GNOME Shell extension, modular packaging (deb/rpm/PKGBUILD/Flatpak/tarball). |
-| Web | Experimental | Builds are scaffolded, but sensitive production use needs a browser/CSP review. |
-| iOS | Not configured | Platform project and release hardening are not included yet. |
-
-### Linux in short
-
-```bash
-./scripts/install-dev.sh        # user-session dev install (no root)
-flutter run -d linux            # the desktop UI (talks to the service over D-Bus)
-astraea-service diagnostics     # paths, D-Bus, database, relays — no secrets
-```
-
-The background service owns storage, sync, auth and notifications; the
-Flutter app, the GNOME extension and the COSMIC applet are thin D-Bus
-frontends. Start from [docs/linux-architecture.md](docs/linux-architecture.md),
-[docs/packaging.md](docs/packaging.md) and
-[docs/troubleshooting.md](docs/troubleshooting.md).
+| Android | Supported | Primary audited target; Amber (NIP-55), NIP-46 bunker login, Formstr Calendar sync, and home-screen widgets available. |
 
 ## Getting started
 
@@ -153,9 +128,9 @@ flutter build apk --debug
 ```
 
 The test suite covers NIP-44 official vectors, NIP-46 connection-string and
-stored-session validation, iCalendar round trips, recurrence expansion, relay
-settings and the first-launch onboarding flow. The Rust service adds its own
-`cargo test --all-targets` suite (sync engine, login bridge, wire compat).
+stored-session validation, Formstr Calendar / NIP-52 bidirectional sync,
+iCalendar round trips, recurrence expansion, relay settings and the first-launch
+onboarding flow.
 
 ## Project structure
 
@@ -165,16 +140,10 @@ lib/
   providers/    Riverpod state and application orchestration
   screens/      Calendar, editor, onboarding and settings UI
   services/     Storage, Nostr, sync, notifications, widgets and exports
-  utils/        NIP-44, recurrence, iCalendar, formatting and validation
+  utils/        NIP-44, Formstr/NIP-52 codec, recurrence, iCalendar and validation
 android/        Android host app and native home-screen widgets
-linux/          Flutter Linux runner (single-instance, astraea:// deep links)
-native/         astraea-service Rust daemon, D-Bus XML, COSMIC applet
-extensions/     GNOME Shell extension (thin D-Bus frontend)
-packaging/      deb, rpm, Arch, Flatpak, tarball definitions
-scripts/        Linux build/install/packaging/version scripts
-test/           Unit, crypto-vector, wire-compat and widget tests
-web/            Experimental Flutter web shell
-docs/           Architecture, wire contract, threat model, packaging, releases
+test/           Unit, crypto-vector, Formstr sync, wire-compat and widget tests
+docs/           Architecture, wire contract, security audit, releases
 ```
 
 ## Release builds
@@ -191,14 +160,10 @@ staged change.
 ## Documentation
 
 - [Architecture](docs/ARCHITECTURE.md)
-- [Linux architecture](docs/linux-architecture.md) ·
-  [D-Bus API](docs/dbus-api.md) ·
-  [Authentication](docs/authentication.md) ·
-  [Nostr wire contract](docs/nostr-sync.md)
-- [Packaging](docs/packaging.md) ·
-  [Threat model](docs/threat-model.md) ·
-  [Troubleshooting](docs/troubleshooting.md) ·
-  [Release process](docs/release-process.md)
+- [Nostr wire contract](docs/nostr-sync.md)
+- [Place integration](docs/PLACE_INTEGRATION.md)
+- [Echoes Tasks local handoff](docs/kairos-local.md)
+- [Releasing](docs/RELEASING.md)
 - [Privacy policy](PRIVACY.md)
 - [Security policy](SECURITY.md)
 - [Security audit](docs/SECURITY_AUDIT.md)
