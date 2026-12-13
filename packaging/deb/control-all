@@ -7,7 +7,7 @@ Priority: optional
 Depends: astraea-service (= @VERSION@), astraea-desktop (= @VERSION@)
 Recommends: astraea-gnome-shell-extension (= @VERSION@)
 Homepage: https://github.com/Lwb89dev/astraea
-Description: Astraea — full desktop install (metapackage)
+Description: Echoes Calendar — full desktop install (metapackage)
  Convenience metapackage: pulls in the background service and the desktop
  app, and recommends the GNOME Shell extension. Carries no files of its
  own — apt/dpkg installs the three real packages in dependency order from

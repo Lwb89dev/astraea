@@ -1,8 +1,6 @@
 {
   "@@locale": "es",
-
-  "appTitle": "Astraea",
-
+  "appTitle": "Echoes Calendar",
   "cancel": "Cancelar",
   "save": "Guardar",
   "delete": "Eliminar",
@@ -10,7 +8,6 @@
   "next": "Siguiente",
   "back": "Atrás",
   "loading": "Cargando…",
-
   "settingsTooltip": "Ajustes",
   "newEventButton": "Nuevo evento",
   "couldNotLoadEvents": "No se pudieron cargar los eventos:\n{error}",
@@ -24,9 +21,7 @@
   "allDay": "Todo el día",
   "addAccountToSyncTooltip": "Añadir una cuenta Nostr para sincronizar",
   "syncNowTooltip": "Sincronizar ahora",
-
   "addNostrAccountTitle": "Añadir una cuenta Nostr",
-
   "eventNotFound": "Evento no encontrado.",
   "eventAppBarTitle": "Evento",
   "editTooltip": "Editar",
@@ -37,7 +32,6 @@
   "notYetSynced": "Aún no sincronizado",
   "deleteEventTitle": "¿Eliminar el evento?",
   "deleteEventBody": "Esto elimina el evento de este dispositivo y solicita su eliminación en los relés.",
-
   "editEventTitle": "Editar evento",
   "newEventTitle": "Nuevo evento",
   "fieldTitle": "Título",
@@ -54,7 +48,6 @@
   "locationLabel": "Ubicación",
   "descriptionLabel": "Descripción",
   "couldNotSaveEvent": "No se pudo guardar el evento: {error}",
-
   "recurrenceNone": "No se repite",
   "recurrenceDaily": "A diario",
   "recurrenceWeekly": "Cada semana",
@@ -64,10 +57,9 @@
   "reminderMinutesBefore": "{count} min antes",
   "reminderHoursBefore": "{count, plural, one{1 hora antes} other{{count} horas antes}}",
   "reminderDaysBefore": "{count, plural, one{1 día antes} other{{count} días antes}}",
-
   "getStarted": "Empezar",
   "useOffline": "Usar sin conexión",
-  "welcomeTitle": "Bienvenido a Astraea",
+  "welcomeTitle": "Bienvenido a Echoes Calendar",
   "welcomeSubtitle": "Un calendario privado y sin conexión por defecto que te deja el control.",
   "featureLocalTitle": "Tu calendario permanece en tu dispositivo",
   "featureLocalBody": "Crea eventos, repeticiones y recordatorios sin cuenta ni conexión a internet.",
@@ -76,11 +68,11 @@
   "featureEncryptedTitle": "Siempre cifrado antes de subirlo",
   "featureEncryptedBody": "El contenido del calendario se cifra de extremo a extremo antes de salir de este dispositivo. Los operadores de los relés no pueden leerlo.",
   "featureAmberTitle": "Guarda tu clave en Amber",
-  "featureAmberBody": "En Android, un firmante externo puede aprobar el acceso sin exponer tu clave privada a Astraea.",
+  "featureAmberBody": "En Android, un firmante externo puede aprobar el acceso sin exponer tu clave privada a Echoes Calendar.",
   "featureRemindersTitle": "Recordatorios locales privados",
   "featureRemindersBody": "Las notificaciones son programadas por tu dispositivo y no dependen de un servicio de calendario en la nube.",
   "connectNostrAccountTitle": "Conectar una cuenta Nostr",
-  "connectNostrAccountBody": "Esto solo es necesario para la sincronización cifrada. También puedes usar Astraea completamente sin conexión.",
+  "connectNostrAccountBody": "Esto solo es necesario para la sincronización cifrada. También puedes usar Echoes Calendar completamente sin conexión.",
   "chooseRelaysTitle": "Elige relés para la sincronización",
   "chooseRelaysBody": "Los relés almacenan tu calendario cifrado y lo ponen a disposición en tus otros dispositivos. Añade uno o más, o deja la lista vacía y configúrala más tarde.",
   "couldNotLoadRelaySettings": "No se pudieron cargar los ajustes de los relés: {error}",
@@ -92,7 +84,6 @@
   "removeRelayTooltip": "Quitar relé",
   "invalidRelayUrl": "Introduce una URL wss:// válida (o ws:// para un relé privado).",
   "insecureRelayWarning": "ws:// no está cifrado en tránsito — úsalo solo para un relé de confianza.",
-
   "nostrAccountConnected": "Cuenta Nostr conectada",
   "invalidPrivateKey": "Esa clave privada no es válida. Compruébala e inténtalo de nuevo.",
   "couldNotSignIn": "No se pudo iniciar sesión: {error}",
@@ -102,11 +93,9 @@
   "importExistingKey": "Importar una clave existente",
   "privateKeyFieldLabel": "nsec o clave privada hexadecimal",
   "importButton": "Importar",
-
   "followDeviceTimezone": "Seguir la zona horaria del dispositivo",
   "searchCityRegion": "Buscar una ciudad o región",
   "noMatchingTimezone": "No hay ninguna zona horaria coincidente.",
-
   "settingsTitle": "Ajustes",
   "couldNotLoadSettings": "No se pudieron cargar los ajustes:\n{error}",
   "sectionAccount": "Cuenta",
@@ -116,7 +105,6 @@
   "sectionData": "Datos",
   "sectionRemindersTimezone": "Recordatorios y zona horaria",
   "sectionSupport": "Apoyo",
-
   "somethingWentWrong": "Algo salió mal: {error}",
   "offlineNoAccount": "Sin conexión — sin cuenta",
   "signInToSyncAcrossDevices": "Inicia sesión para sincronizar tu calendario cifrado entre dispositivos.",
@@ -133,7 +121,6 @@
   "nsecWarning": "Cualquiera que tenga esta clave controla tu cuenta. Nunca la compartas; guárdala en un gestor de contraseñas.",
   "copy": "Copiar",
   "done": "Hecho",
-
   "syncNowTitle": "Sincronizar ahora",
   "signInToSyncSubtitle": "Inicia sesión para sincronizar tu calendario cifrado.",
   "addRelayToSyncSubtitle": "Añade al menos un relé para sincronizar.",
@@ -142,7 +129,6 @@
   "lastSyncedLabel": "Última sincronización {when}",
   "lastSyncFailedLabel": "Falló la última sincronización: {error}",
   "pullMergePublish": "Descarga, combina y publica tus eventos",
-
   "publicRelays": "Relés públicos",
   "relaysConfiguredCount": "{count, plural, one{1 configurado} other{{count} configurados}}",
   "addRelay": "Añadir relé",
@@ -151,18 +137,16 @@
   "homeRelayBackup": "Relé personal (copia de seguridad)",
   "homeRelayNotConfigured": "No configurado — un relé personal adicional para hacer copia de seguridad de tus eventos",
   "homeRelayDialogTitle": "Relé personal",
-
   "lightTheme": "Tema claro",
-  "darkThemeDefault": "Astraea usa el tema oscuro de forma predeterminada",
+  "darkThemeDefault": "Echoes Calendar usa el tema oscuro de forma predeterminada",
   "languageLabel": "Idioma",
   "systemLanguage": "Idioma del sistema",
-
   "exportEvents": "Exportar eventos",
   "exportEventsSubtitle": "Guardar un archivo .ics — opcionalmente protegido con contraseña",
   "importEvents": "Importar eventos",
-  "importEventsSubtitle": "Desde un archivo .ics o una exportación cifrada de Astraea",
+  "importEventsSubtitle": "Desde un archivo .ics o una exportación cifrada de Echoes Calendar",
   "encryptExportTitle": "¿Cifrar esta exportación?",
-  "encryptExportBody": "Un archivo .ics simple puede abrirse con cualquier aplicación de calendario — y por cualquiera que lo obtenga. Establece una contraseña para cifrarlo (solo Astraea podrá volver a importarlo).",
+  "encryptExportBody": "Un archivo .ics simple puede abrirse con cualquier aplicación de calendario — y por cualquiera que lo obtenga. Establece una contraseña para cifrarlo (solo Echoes Calendar podrá volver a importarlo).",
   "exportPasswordLabel": "Contraseña (déjalo vacío para un .ics simple)",
   "export": "Exportar",
   "encryptedExportSaved": "Exportación cifrada guardada.",
@@ -176,16 +160,13 @@
   "passwordLabel": "Contraseña",
   "wrongPassword": "Contraseña incorrecta.",
   "invalidEncryptedExport": "Esta exportación cifrada no es válida.",
-
   "reminders": "Recordatorios",
   "scheduleLocalNotifications": "Programar notificaciones locales para recordatorios de eventos",
   "timezone": "Zona horaria",
   "followDeviceTimezoneWithName": "Seguir la zona horaria del dispositivo ({zone})",
-
-  "supportAstraea": "Apoyar a Astraea",
+  "supportAstraea": "Apoyar a Echoes Calendar",
   "noLightningWalletFound": "No se encontró ninguna cartera Lightning — dirección copiada: {address}",
-
-  "desktopServiceUnreachableTitle": "Servicio en segundo plano de Astraea no disponible",
+  "desktopServiceUnreachableTitle": "Servicio en segundo plano de Echoes Calendar no disponible",
   "desktopServiceUnreachableBody": "La aplicación de escritorio se comunica con astraea-service a través de D-Bus para el almacenamiento, la sincronización y las notificaciones, y no se pudo contactar. Si lo estás ejecutando desde el código fuente, instálalo con:\n\n./scripts/install-dev.sh",
   "retry": "Reintentar",
   "calendarsLabel": "Calendarios",
@@ -196,7 +177,6 @@
   "localOnlyMode": "Modo solo local (sin identidad Nostr)",
   "syncStarted": "Sincronización iniciada",
   "syncUnavailable": "Sincronización no disponible: {error}",
-
   "notSignedIn": "Sesión no iniciada",
   "signInWithBrowserSubtitle": "Inicia sesión con tu navegador (NIP-07) para sincronizar este calendario a través de Nostr.",
   "signedInBackgroundSigning": "Sesión iniciada — firma en segundo plano mediante una clave delegada",
@@ -208,20 +188,16 @@
   "loginSessionExpired": "Esta sesión de acceso ha caducado. Inténtalo de nuevo.",
   "loginWaitingBody": "Se abrió una pestaña del navegador para confirmar tu identidad Nostr (NIP-07). Apruébala allí — este diálogo se cierra automáticamente. Nunca se solicita tu clave privada.",
   "openAgain": "Abrir de nuevo",
-
   "offlineWillRetry": "Sin conexión — se reintentará automáticamente.",
   "upToDate": "Actualizado",
   "operationsFailingCount": "{count, plural, one{1 operación fallida} other{{count} operaciones fallidas}}",
   "pendingCount": "{count, plural, one{1 pendiente} other{{count} pendientes}}",
   "pendingFailingCount": "{pending}, {failing}",
   "relayStatus": "Estado de los relés",
-
   "relaysLabel": "Relés",
   "relaysConfiguredLabel": "{count, plural, one{1 configurado} other{{count} configurados}}",
   "unencryptedTransport": "Transporte sin cifrar",
-
   "couldNotReachService": "No se pudo contactar con astraea-service: {error}",
-
   "inviteSectionTitle": "Asistentes",
   "inviteButtonLabel": "Invitar",
   "noAttendeesYet": "Aún no se ha invitado a nadie",
@@ -243,7 +219,6 @@
   "respondToInvitationFailed": "No se pudo responder: {error}",
   "invitationAccepted": "Invitación aceptada",
   "invitationDeclined": "Invitación rechazada",
-
   "accentColorLabel": "Color de acento",
   "accentNavy": "Azul marino",
   "accentBitcoin": "Naranja Bitcoin",

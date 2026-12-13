@@ -2,7 +2,7 @@
 
 ## Design goals
 
-Astraea is organized around four invariants:
+Echoes Calendar is organized around four invariants:
 
 1. Calendar operations remain usable without a network or Nostr account.
 2. Local persistence completes before any best-effort network publication.

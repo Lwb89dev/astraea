@@ -1,8 +1,6 @@
 {
   "@@locale": "lv",
-
-  "appTitle": "Astraea",
-
+  "appTitle": "Echoes Calendar",
   "cancel": "Atcelt",
   "save": "Saglabāt",
   "delete": "Dzēst",
@@ -10,7 +8,6 @@
   "next": "Tālāk",
   "back": "Atpakaļ",
   "loading": "Notiek ielāde…",
-
   "settingsTooltip": "Iestatījumi",
   "newEventButton": "Jauns notikums",
   "couldNotLoadEvents": "Neizdevās ielādēt notikumus:\n{error}",
@@ -24,9 +21,7 @@
   "allDay": "Visu dienu",
   "addAccountToSyncTooltip": "Pievienot Nostr kontu sinhronizācijai",
   "syncNowTooltip": "Sinhronizēt tagad",
-
   "addNostrAccountTitle": "Pievienot Nostr kontu",
-
   "eventNotFound": "Notikums nav atrasts.",
   "eventAppBarTitle": "Notikums",
   "editTooltip": "Rediģēt",
@@ -37,7 +32,6 @@
   "notYetSynced": "Vēl nav sinhronizēts",
   "deleteEventTitle": "Dzēst notikumu?",
   "deleteEventBody": "Tas noņem notikumu no šīs ierīces un pieprasa tā dzēšanu no relejiem.",
-
   "editEventTitle": "Rediģēt notikumu",
   "newEventTitle": "Jauns notikums",
   "fieldTitle": "Nosaukums",
@@ -54,7 +48,6 @@
   "locationLabel": "Vieta",
   "descriptionLabel": "Apraksts",
   "couldNotSaveEvent": "Neizdevās saglabāt notikumu: {error}",
-
   "recurrenceNone": "Neatkārtojas",
   "recurrenceDaily": "Katru dienu",
   "recurrenceWeekly": "Katru nedēļu",
@@ -64,10 +57,9 @@
   "reminderMinutesBefore": "{count} min iepriekš",
   "reminderHoursBefore": "{count, plural, zero{{count} stundas iepriekš} one{1 stundu iepriekš} other{{count} stundas iepriekš}}",
   "reminderDaysBefore": "{count, plural, zero{{count} dienas iepriekš} one{1 dienu iepriekš} other{{count} dienas iepriekš}}",
-
   "getStarted": "Sākt",
   "useOffline": "Lietot bezsaistē",
-  "welcomeTitle": "Laipni lūdzam Astraea",
+  "welcomeTitle": "Laipni lūdzam Echoes Calendar",
   "welcomeSubtitle": "Privāts, vispirms bezsaistes kalendārs, kas atstāj kontroli tavās rokās.",
   "featureLocalTitle": "Tavs kalendārs paliek tavā ierīcē",
   "featureLocalBody": "Izveido notikumus, atkārtojumus un atgādinājumus bez konta vai interneta pieslēguma.",
@@ -76,11 +68,11 @@
   "featureEncryptedTitle": "Vienmēr šifrēts pirms augšupielādes",
   "featureEncryptedBody": "Kalendāra saturs tiek šifrēts no gala līdz galam, pirms tas atstāj šo ierīci. Releju operatori to nevar lasīt.",
   "featureAmberTitle": "Glabā savu atslēgu Amber",
-  "featureAmberBody": "Android sistēmā ārējs parakstītājs var apstiprināt piekļuvi, neatklājot tavu privāto atslēgu Astraea.",
+  "featureAmberBody": "Android sistēmā ārējs parakstītājs var apstiprināt piekļuvi, neatklājot tavu privāto atslēgu Echoes Calendar.",
   "featureRemindersTitle": "Privāti lokāli atgādinājumi",
   "featureRemindersBody": "Paziņojumus plāno tava ierīce, un tie nav atkarīgi no mākoņa kalendāra pakalpojuma.",
   "connectNostrAccountTitle": "Pievienot Nostr kontu",
-  "connectNostrAccountBody": "Tas nepieciešams tikai šifrētai sinhronizācijai. Astraea var izmantot arī pilnīgi bezsaistē.",
+  "connectNostrAccountBody": "Tas nepieciešams tikai šifrētai sinhronizācijai. Echoes Calendar var izmantot arī pilnīgi bezsaistē.",
   "chooseRelaysTitle": "Izvēlies relejus sinhronizācijai",
   "chooseRelaysBody": "Releji glabā tavu šifrēto kalendāru un padara to pieejamu citās tavās ierīcēs. Pievieno vienu vai vairākus, vai atstāj sarakstu tukšu un konfigurē to vēlāk.",
   "couldNotLoadRelaySettings": "Neizdevās ielādēt releju iestatījumus: {error}",
@@ -92,7 +84,6 @@
   "removeRelayTooltip": "Noņemt releju",
   "invalidRelayUrl": "Ievadi derīgu wss:// adresi (vai ws:// privātam relejam).",
   "insecureRelayWarning": "ws:// pārraides laikā nav šifrēts — izmanto to tikai relejam, kuram uzticies.",
-
   "nostrAccountConnected": "Nostr konts pievienots",
   "invalidPrivateKey": "Šī privātā atslēga nav derīga. Pārbaudi to un mēģini vēlreiz.",
   "couldNotSignIn": "Neizdevās pieteikties: {error}",
@@ -102,11 +93,9 @@
   "importExistingKey": "Importēt esošu atslēgu",
   "privateKeyFieldLabel": "nsec vai heksadecimāla privātā atslēga",
   "importButton": "Importēt",
-
   "followDeviceTimezone": "Izmantot ierīces laika joslu",
   "searchCityRegion": "Meklēt pilsētu vai reģionu",
   "noMatchingTimezone": "Nav atbilstošas laika joslas.",
-
   "settingsTitle": "Iestatījumi",
   "couldNotLoadSettings": "Neizdevās ielādēt iestatījumus:\n{error}",
   "sectionAccount": "Konts",
@@ -116,7 +105,6 @@
   "sectionData": "Dati",
   "sectionRemindersTimezone": "Atgādinājumi un laika josla",
   "sectionSupport": "Atbalsts",
-
   "somethingWentWrong": "Kaut kas nogāja greizi: {error}",
   "offlineNoAccount": "Bezsaistē — nav konta",
   "signInToSyncAcrossDevices": "Piesakies, lai sinhronizētu savu šifrēto kalendāru starp ierīcēm.",
@@ -133,7 +121,6 @@
   "nsecWarning": "Ikviens, kam ir šī atslēga, kontrolē tavu kontu. Nekad to nekopīgo; glabā to paroļu pārvaldniekā.",
   "copy": "Kopēt",
   "done": "Gatavs",
-
   "syncNowTitle": "Sinhronizēt tagad",
   "signInToSyncSubtitle": "Piesakies, lai sinhronizētu savu šifrēto kalendāru.",
   "addRelayToSyncSubtitle": "Pievieno vismaz vienu releju, lai sinhronizētu.",
@@ -142,7 +129,6 @@
   "lastSyncedLabel": "Pēdējoreiz sinhronizēts {when}",
   "lastSyncFailedLabel": "Pēdējā sinhronizācija neizdevās: {error}",
   "pullMergePublish": "Iegūst, apvieno un publicē tavus notikumus",
-
   "publicRelays": "Publiskie releji",
   "relaysConfiguredCount": "{count, plural, zero{{count} konfigurēti} one{1 konfigurēts} other{{count} konfigurēti}}",
   "addRelay": "Pievienot releju",
@@ -151,18 +137,16 @@
   "homeRelayBackup": "Personīgais relejs (dublējums)",
   "homeRelayNotConfigured": "Nav konfigurēts — papildu personīgs relejs tavu notikumu dublēšanai",
   "homeRelayDialogTitle": "Personīgais relejs",
-
   "lightTheme": "Gaišā tēma",
-  "darkThemeDefault": "Astraea pēc noklusējuma izmanto tumšo tēmu",
+  "darkThemeDefault": "Echoes Calendar pēc noklusējuma izmanto tumšo tēmu",
   "languageLabel": "Valoda",
   "systemLanguage": "Sistēmas valoda",
-
   "exportEvents": "Eksportēt notikumus",
   "exportEventsSubtitle": "Saglabāt .ics failu — pēc izvēles ar paroles aizsardzību",
   "importEvents": "Importēt notikumus",
-  "importEventsSubtitle": "No .ics faila vai šifrēta Astraea eksporta",
+  "importEventsSubtitle": "No .ics faila vai šifrēta Echoes Calendar eksporta",
   "encryptExportTitle": "Vai šifrēt šo eksportu?",
-  "encryptExportBody": "Vienkāršu .ics failu var atvērt jebkura kalendāra lietotne — un ikviens, kas to iegūst. Iestati paroli, lai to šifrētu (to varēs atkārtoti importēt tikai Astraea).",
+  "encryptExportBody": "Vienkāršu .ics failu var atvērt jebkura kalendāra lietotne — un ikviens, kas to iegūst. Iestati paroli, lai to šifrētu (to varēs atkārtoti importēt tikai Echoes Calendar).",
   "exportPasswordLabel": "Parole (atstāj tukšu vienkāršam .ics failam)",
   "export": "Eksportēt",
   "encryptedExportSaved": "Šifrēts eksports saglabāts.",
@@ -176,16 +160,13 @@
   "passwordLabel": "Parole",
   "wrongPassword": "Nepareiza parole.",
   "invalidEncryptedExport": "Šis šifrētais eksports nav derīgs.",
-
   "reminders": "Atgādinājumi",
   "scheduleLocalNotifications": "Ieplānot lokālus paziņojumus notikumu atgādinājumiem",
   "timezone": "Laika josla",
   "followDeviceTimezoneWithName": "Izmantot ierīces laika joslu ({zone})",
-
-  "supportAstraea": "Atbalstīt Astraea",
+  "supportAstraea": "Atbalstīt Echoes Calendar",
   "noLightningWalletFound": "Lightning maks netika atrasts — adrese nokopēta: {address}",
-
-  "desktopServiceUnreachableTitle": "Astraea fona pakalpojums nav pieejams",
+  "desktopServiceUnreachableTitle": "Echoes Calendar fona pakalpojums nav pieejams",
   "desktopServiceUnreachableBody": "Darbvirsmas lietotne sazinās ar astraea-service, izmantojot D-Bus, glabāšanai, sinhronizācijai un paziņojumiem, taču to nebija iespējams sasniegt. Ja to palaid no pirmkoda, instalē to ar:\n\n./scripts/install-dev.sh",
   "retry": "Mēģināt vēlreiz",
   "calendarsLabel": "Kalendāri",
@@ -196,7 +177,6 @@
   "localOnlyMode": "Tikai lokālais režīms (nav Nostr identitātes)",
   "syncStarted": "Sinhronizācija sākta",
   "syncUnavailable": "Sinhronizācija nav pieejama: {error}",
-
   "notSignedIn": "Nav pieteicies",
   "signInWithBrowserSubtitle": "Piesakies ar savu pārlūkprogrammu (NIP-07), lai sinhronizētu šo kalendāru, izmantojot Nostr.",
   "signedInBackgroundSigning": "Pieteicies — fona parakstīšana ar deleģētu atslēgu",
@@ -208,20 +188,16 @@
   "loginSessionExpired": "Šī pieteikšanās sesija ir beigusies. Mēģini vēlreiz.",
   "loginWaitingBody": "Tika atvērta pārlūkprogrammas cilne, lai apstiprinātu tavu Nostr identitāti (NIP-07). Apstiprini to tur — šis dialoglodziņš aizvērsies automātiski. Tava privātā atslēga netiek pieprasīta nekad.",
   "openAgain": "Atvērt vēlreiz",
-
   "offlineWillRetry": "Bezsaistē — automātiski mēģinās vēlreiz.",
   "upToDate": "Aktuāls",
   "operationsFailingCount": "{count, plural, zero{{count} neveiksmīgas darbības} one{1 neveiksmīga darbība} other{{count} neveiksmīgas darbības}}",
   "pendingCount": "{count, plural, zero{{count} gaida} one{1 gaida} other{{count} gaida}}",
   "pendingFailingCount": "{pending}, {failing}",
   "relayStatus": "Releju statuss",
-
   "relaysLabel": "Releji",
   "relaysConfiguredLabel": "{count, plural, zero{{count} konfigurēti} one{1 konfigurēts} other{{count} konfigurēti}}",
   "unencryptedTransport": "Nešifrēta pārraide",
-
   "couldNotReachService": "Neizdevās sasniegt astraea-service: {error}",
-
   "inviteSectionTitle": "Dalībnieki",
   "inviteButtonLabel": "Uzaicināt",
   "noAttendeesYet": "Pagaidām neviens nav uzaicināts",
@@ -243,7 +219,6 @@
   "respondToInvitationFailed": "Neizdevās atbildēt: {error}",
   "invitationAccepted": "Uzaicinājums pieņemts",
   "invitationDeclined": "Uzaicinājums noraidīts",
-
   "accentColorLabel": "Akcenta krāsa",
   "accentNavy": "Tumši zils",
   "accentBitcoin": "Bitcoin oranžs",

@@ -1,4 +1,4 @@
-# Astraea Linux desktop architecture
+# Echoes Calendar Linux desktop architecture
 
 Status: implementation in progress on `feature/linux-desktop-integration`.
 Audience: contributors working on the Linux desktop integration.
@@ -35,12 +35,12 @@ Audience: contributors working on the Linux desktop integration.
 
 Responsibilities:
 
-- **Astraea Service** (`native/service`, binary `astraea-service`) is the
+- **Echoes Calendar Service** (`native/service`, binary `astraea-service`) is the
   single owner of the Linux-side database, the Nostr connections, the sync
   queue, authentication sessions and desktop notifications. It exposes a
   versioned D-Bus API on the session bus and is started on demand via D-Bus
   activation / systemd user service.
-- **Astraea Desktop** (the existing Flutter app with a `linux/` runner) is a
+- **Echoes Calendar Desktop** (the existing Flutter app with a `linux/` runner) is a
   full-featured client of the service. On Linux it does **not** open Hive or
   relay connections itself; it talks D-Bus. On Android nothing changes.
 - **GNOME Shell extension** (`extensions/gnome`) and **COSMIC applet**
@@ -170,7 +170,7 @@ Requirement: a user adds a person to an event (by npub, NIP-05, or a search
 against their own contact list); that person must explicitly accept or
 decline; the inviter is notified of the outcome. Researched the sibling
 project Echoes (`/home/antona89/Documenti/vscode/echoes`) first, since its
-own docs name Astraea as *its* architectural reference and it ships the only
+own docs name Echoes Calendar as *its* architectural reference and it ships the only
 existing person-to-person Nostr flow in the family. Finding: **Echoes has no
 accept/decline step** — sharing a note is a unilateral push (the recipient
 gets the full decrypted content immediately; their only lever is a
@@ -233,7 +233,7 @@ New, because nothing to port exists:
 
 Unlike Echoes' ADR-E-005 (which keeps its note-sharing protocol Dart-only,
 citing the risk of a second implementation before a wire-fixture suite
-exists), Astraea already carries that risk for the *whole* calendar-sync
+exists), Echoes Calendar already carries that risk for the *whole* calendar-sync
 wire format (ADR-001) and already has the guardrail Echoes doesn't: shared
 JSON fixtures asserted by both `test/` and `native/service/tests/`
 (docs/nostr-sync.md). The invite protocol is specified in

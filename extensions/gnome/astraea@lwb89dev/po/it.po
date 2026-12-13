@@ -18,8 +18,8 @@ msgstr "Oggi"
 msgid "New event…"
 msgstr "Nuovo evento…"
 
-msgid "Open Astraea"
-msgstr "Apri Astraea"
+msgid "Open Echoes Calendar"
+msgstr "Apri Echoes Calendar"
 
 msgid "Title"
 msgstr "Titolo"
@@ -51,11 +51,11 @@ msgstr "L'orario di fine precede quello di inizio."
 msgid "No events"
 msgstr "Nessun evento"
 
-msgid "%d more — open Astraea"
-msgstr "Altri %d — apri Astraea"
+msgid "%d more — open Echoes Calendar"
+msgstr "Altri %d — apri Echoes Calendar"
 
-msgid "Astraea service unavailable — install astraea-service, then reopen this menu."
-msgstr "Servizio Astraea non disponibile — installa astraea-service e riapri questo menu."
+msgid "Echoes Calendar service unavailable — install astraea-service, then reopen this menu."
+msgstr "Servizio Echoes Calendar non disponibile — installa astraea-service e riapri questo menu."
 
 msgid "signed in"
 msgstr "autenticato"

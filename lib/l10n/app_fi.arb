@@ -1,8 +1,6 @@
 {
   "@@locale": "fi",
-
-  "appTitle": "Astraea",
-
+  "appTitle": "Echoes Calendar",
   "cancel": "Peruuta",
   "save": "Tallenna",
   "delete": "Poista",
@@ -10,7 +8,6 @@
   "next": "Seuraava",
   "back": "Takaisin",
   "loading": "Ladataan…",
-
   "settingsTooltip": "Asetukset",
   "newEventButton": "Uusi tapahtuma",
   "couldNotLoadEvents": "Tapahtumia ei voitu ladata:\n{error}",
@@ -24,9 +21,7 @@
   "allDay": "Koko päivä",
   "addAccountToSyncTooltip": "Lisää Nostr-tili synkronointia varten",
   "syncNowTooltip": "Synkronoi nyt",
-
   "addNostrAccountTitle": "Lisää Nostr-tili",
-
   "eventNotFound": "Tapahtumaa ei löytynyt.",
   "eventAppBarTitle": "Tapahtuma",
   "editTooltip": "Muokkaa",
@@ -37,7 +32,6 @@
   "notYetSynced": "Ei vielä synkronoitu",
   "deleteEventTitle": "Poistetaanko tapahtuma?",
   "deleteEventBody": "Tämä poistaa tapahtuman tästä laitteesta ja pyytää poistoa releiltä.",
-
   "editEventTitle": "Muokkaa tapahtumaa",
   "newEventTitle": "Uusi tapahtuma",
   "fieldTitle": "Otsikko",
@@ -54,7 +48,6 @@
   "locationLabel": "Sijainti",
   "descriptionLabel": "Kuvaus",
   "couldNotSaveEvent": "Tapahtumaa ei voitu tallentaa: {error}",
-
   "recurrenceNone": "Ei toistu",
   "recurrenceDaily": "Päivittäin",
   "recurrenceWeekly": "Viikoittain",
@@ -64,10 +57,9 @@
   "reminderMinutesBefore": "{count} min ennen",
   "reminderHoursBefore": "{count, plural, one{1 tunti ennen} other{{count} tuntia ennen}}",
   "reminderDaysBefore": "{count, plural, one{1 päivä ennen} other{{count} päivää ennen}}",
-
   "getStarted": "Aloita",
   "useOffline": "Käytä offline-tilassa",
-  "welcomeTitle": "Tervetuloa Astraeaan",
+  "welcomeTitle": "Tervetuloa Echoes Calendariin",
   "welcomeSubtitle": "Yksityinen, offline-ensin-kalenteri, joka jättää hallinnan sinulle.",
   "featureLocalTitle": "Kalenterisi pysyy laitteellasi",
   "featureLocalBody": "Luo tapahtumia, toistoja ja muistutuksia ilman tiliä tai internet-yhteyttä.",
@@ -76,11 +68,11 @@
   "featureEncryptedTitle": "Aina salattu ennen lähetystä",
   "featureEncryptedBody": "Kalenterin sisältö salataan päästä päähän ennen kuin se poistuu tästä laitteesta. Releiden ylläpitäjät eivät voi lukea sitä.",
   "featureAmberTitle": "Säilytä avaimesi Amberissa",
-  "featureAmberBody": "Androidissa ulkoinen allekirjoittaja voi hyväksyä pääsyn paljastamatta yksityistä avaintasi Astraealle.",
+  "featureAmberBody": "Androidissa ulkoinen allekirjoittaja voi hyväksyä pääsyn paljastamatta yksityistä avaintasi Echoes Calendarille.",
   "featureRemindersTitle": "Yksityiset paikalliset muistutukset",
   "featureRemindersBody": "Ilmoitukset ajastaa laitteesi, eivätkä ne riipu pilvikalenteripalvelusta.",
   "connectNostrAccountTitle": "Yhdistä Nostr-tili",
-  "connectNostrAccountBody": "Tätä tarvitaan vain salattua synkronointia varten. Voit myös käyttää Astraeaa täysin offline-tilassa.",
+  "connectNostrAccountBody": "Tätä tarvitaan vain salattua synkronointia varten. Voit myös käyttää Echoes Calendaria täysin offline-tilassa.",
   "chooseRelaysTitle": "Valitse releet synkronointia varten",
   "chooseRelaysBody": "Releet tallentavat salatun kalenterisi ja tekevät sen saataville muilla laitteillasi. Lisää yksi tai useampi, tai jätä lista tyhjäksi ja määritä se myöhemmin.",
   "couldNotLoadRelaySettings": "Releasetuksia ei voitu ladata: {error}",
@@ -92,7 +84,6 @@
   "removeRelayTooltip": "Poista rele",
   "invalidRelayUrl": "Anna kelvollinen wss://-osoite (tai ws:// yksityiselle releelle).",
   "insecureRelayWarning": "ws:// ei ole salattu siirron aikana — käytä sitä vain releelle, johon luotat.",
-
   "nostrAccountConnected": "Nostr-tili yhdistetty",
   "invalidPrivateKey": "Tuo yksityinen avain ei ole kelvollinen. Tarkista se ja yritä uudelleen.",
   "couldNotSignIn": "Kirjautuminen epäonnistui: {error}",
@@ -102,11 +93,9 @@
   "importExistingKey": "Tuo olemassa oleva avain",
   "privateKeyFieldLabel": "nsec tai heksadesimaalinen yksityinen avain",
   "importButton": "Tuo",
-
   "followDeviceTimezone": "Seuraa laitteen aikavyöhykettä",
   "searchCityRegion": "Hae kaupunkia tai aluetta",
   "noMatchingTimezone": "Ei vastaavaa aikavyöhykettä.",
-
   "settingsTitle": "Asetukset",
   "couldNotLoadSettings": "Asetuksia ei voitu ladata:\n{error}",
   "sectionAccount": "Tili",
@@ -116,7 +105,6 @@
   "sectionData": "Tiedot",
   "sectionRemindersTimezone": "Muistutukset ja aikavyöhyke",
   "sectionSupport": "Tuki",
-
   "somethingWentWrong": "Jotain meni pieleen: {error}",
   "offlineNoAccount": "Offline — ei tiliä",
   "signInToSyncAcrossDevices": "Kirjaudu sisään synkronoidaksesi salatun kalenterisi laitteiden välillä.",
@@ -133,7 +121,6 @@
   "nsecWarning": "Kuka tahansa, jolla on tämä avain, hallitsee tiliäsi. Älä koskaan jaa sitä; säilytä se salasananhallinnassa.",
   "copy": "Kopioi",
   "done": "Valmis",
-
   "syncNowTitle": "Synkronoi nyt",
   "signInToSyncSubtitle": "Kirjaudu sisään synkronoidaksesi salatun kalenterisi.",
   "addRelayToSyncSubtitle": "Lisää vähintään yksi rele synkronoidaksesi.",
@@ -142,7 +129,6 @@
   "lastSyncedLabel": "Viimeksi synkronoitu {when}",
   "lastSyncFailedLabel": "Viimeisin synkronointi epäonnistui: {error}",
   "pullMergePublish": "Hakee, yhdistää ja julkaisee tapahtumasi",
-
   "publicRelays": "Julkiset releet",
   "relaysConfiguredCount": "{count, plural, one{1 määritetty} other{{count} määritetty}}",
   "addRelay": "Lisää rele",
@@ -151,18 +137,16 @@
   "homeRelayBackup": "Henkilökohtainen rele (varmuuskopio)",
   "homeRelayNotConfigured": "Ei määritetty — ylimääräinen henkilökohtainen rele tapahtumiesi varmuuskopiointiin",
   "homeRelayDialogTitle": "Henkilökohtainen rele",
-
   "lightTheme": "Vaalea teema",
-  "darkThemeDefault": "Astraea käyttää oletuksena tummaa teemaa",
+  "darkThemeDefault": "Echoes Calendar käyttää oletuksena tummaa teemaa",
   "languageLabel": "Kieli",
   "systemLanguage": "Järjestelmän kieli",
-
   "exportEvents": "Vie tapahtumat",
   "exportEventsSubtitle": "Tallenna .ics-tiedosto — valinnaisesti salasanalla suojattuna",
   "importEvents": "Tuo tapahtumia",
-  "importEventsSubtitle": ".ics-tiedostosta tai salatusta Astraea-viennistä",
+  "importEventsSubtitle": ".ics-tiedostosta tai salatusta Echoes Calendar-viennistä",
   "encryptExportTitle": "Salataanko tämä vienti?",
-  "encryptExportBody": "Tavallisen .ics-tiedoston voi avata mikä tahansa kalenterisovellus — ja kuka tahansa, joka saa tiedoston. Aseta salasana salataksesi sen (vain Astraea voi tuoda sen takaisin).",
+  "encryptExportBody": "Tavallisen .ics-tiedoston voi avata mikä tahansa kalenterisovellus — ja kuka tahansa, joka saa tiedoston. Aseta salasana salataksesi sen (vain Echoes Calendar voi tuoda sen takaisin).",
   "exportPasswordLabel": "Salasana (jätä tyhjäksi tavallista .ics-tiedostoa varten)",
   "export": "Vie",
   "encryptedExportSaved": "Salattu vienti tallennettu.",
@@ -176,16 +160,13 @@
   "passwordLabel": "Salasana",
   "wrongPassword": "Väärä salasana.",
   "invalidEncryptedExport": "Tämä salattu vienti ei ole kelvollinen.",
-
   "reminders": "Muistutukset",
   "scheduleLocalNotifications": "Ajasta paikallisia ilmoituksia tapahtumamuistutuksille",
   "timezone": "Aikavyöhyke",
   "followDeviceTimezoneWithName": "Seuraa laitteen aikavyöhykettä ({zone})",
-
-  "supportAstraea": "Tue Astraeaa",
+  "supportAstraea": "Tue Echoes Calendaria",
   "noLightningWalletFound": "Lightning-lompakkoa ei löytynyt — osoite kopioitu: {address}",
-
-  "desktopServiceUnreachableTitle": "Astraean taustapalvelu ei ole käytettävissä",
+  "desktopServiceUnreachableTitle": "Echoes Calendarin taustapalvelu ei ole käytettävissä",
   "desktopServiceUnreachableBody": "Työpöytäsovellus kommunikoi astraea-servicen kanssa D-Busin kautta tallennusta, synkronointia ja ilmoituksia varten, eikä siihen saatu yhteyttä. Jos ajat sitä lähdekoodista, asenna se komennolla:\n\n./scripts/install-dev.sh",
   "retry": "Yritä uudelleen",
   "calendarsLabel": "Kalenterit",
@@ -196,7 +177,6 @@
   "localOnlyMode": "Vain paikallinen tila (ei Nostr-identiteettiä)",
   "syncStarted": "Synkronointi aloitettu",
   "syncUnavailable": "Synkronointi ei ole käytettävissä: {error}",
-
   "notSignedIn": "Ei kirjautunut sisään",
   "signInWithBrowserSubtitle": "Kirjaudu sisään selaimellasi (NIP-07) synkronoidaksesi tämän kalenterin Nostrin kautta.",
   "signedInBackgroundSigning": "Kirjautunut sisään — taustalla tapahtuva allekirjoitus delegoidulla avaimella",
@@ -208,20 +188,16 @@
   "loginSessionExpired": "Tämä kirjautumisistunto on vanhentunut. Yritä uudelleen.",
   "loginWaitingBody": "Selainvälilehti avattiin vahvistamaan Nostr-identiteettisi (NIP-07). Hyväksy se siellä — tämä ikkuna sulkeutuu automaattisesti. Yksityistä avaintasi ei koskaan pyydetä.",
   "openAgain": "Avaa uudelleen",
-
   "offlineWillRetry": "Offline — yrittää uudelleen automaattisesti.",
   "upToDate": "Ajan tasalla",
   "operationsFailingCount": "{count, plural, one{1 epäonnistunut toimenpide} other{{count} epäonnistunutta toimenpidettä}}",
   "pendingCount": "{count, plural, one{1 odottaa} other{{count} odottaa}}",
   "pendingFailingCount": "{pending}, {failing}",
   "relayStatus": "Releiden tila",
-
   "relaysLabel": "Releet",
   "relaysConfiguredLabel": "{count, plural, one{1 määritetty} other{{count} määritetty}}",
   "unencryptedTransport": "Salaamaton siirto",
-
   "couldNotReachService": "astraea-serviceen ei saatu yhteyttä: {error}",
-
   "inviteSectionTitle": "Osallistujat",
   "inviteButtonLabel": "Kutsu",
   "noAttendeesYet": "Ketään ei ole vielä kutsuttu",
@@ -243,7 +219,6 @@
   "respondToInvitationFailed": "Vastausta ei voitu lähettää: {error}",
   "invitationAccepted": "Kutsu hyväksytty",
   "invitationDeclined": "Kutsu hylätty",
-
   "accentColorLabel": "Korostusväri",
   "accentNavy": "Laivastonsininen",
   "accentBitcoin": "Bitcoin-oranssi",

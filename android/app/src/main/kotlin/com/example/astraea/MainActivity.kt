@@ -409,7 +409,7 @@ class MainActivity : FlutterActivity() {
 
     private fun copySensitive(value: String) {
         val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-        val clip = ClipData.newPlainText("Astraea private key", value)
+        val clip = ClipData.newPlainText("Echoes Calendar private key", value)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
             clip.description.extras = PersistableBundle().apply {
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {

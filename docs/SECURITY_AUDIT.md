@@ -1,4 +1,4 @@
-# Astraea — audit sicurezza e privacy
+# Echoes Calendar — audit sicurezza e privacy
 
 Data: 19 luglio 2026
 
@@ -22,7 +22,7 @@ e fornita la relativa configurazione di firma.
 - **REQ inviate a relay fuori scope.** In `dart_nostr 10.0.1`, il convenience
   method async usato dall'app perdeva il filtro `relays` quando creava la
   subscription e terminava al primo EOSE. Dopo una lettura metadata, una query
-  calendario poteva raggiungere anche relay non scelti. Astraea ora usa la API
+  calendario poteva raggiungere anche relay non scelti. Echoes Calendar ora usa la API
   stream con lista esplicita, attende tutti gli EOSE, applica timeout/cap e
   chiude sempre subscription e listener.
 - **Eventi relay non autenticati.** Le risposte kind 0 e kind 30078 ora devono

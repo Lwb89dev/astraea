@@ -1,8 +1,6 @@
 {
   "@@locale": "ga",
-
-  "appTitle": "Astraea",
-
+  "appTitle": "Echoes Calendar",
   "cancel": "Cealaigh",
   "save": "Sábháil",
   "delete": "Scrios",
@@ -10,7 +8,6 @@
   "next": "Ar aghaidh",
   "back": "Siar",
   "loading": "Á lódáil…",
-
   "settingsTooltip": "Socruithe",
   "newEventButton": "Ócáid nua",
   "couldNotLoadEvents": "Níorbh fhéidir ócáidí a lódáil:\n{error}",
@@ -24,9 +21,7 @@
   "allDay": "An lá ar fad",
   "addAccountToSyncTooltip": "Cuir cuntas Nostr leis chun sioncrónú",
   "syncNowTooltip": "Sioncrónaigh anois",
-
   "addNostrAccountTitle": "Cuir cuntas Nostr leis",
-
   "eventNotFound": "Níor aimsíodh an ócáid.",
   "eventAppBarTitle": "Ócáid",
   "editTooltip": "Cuir in eagar",
@@ -37,7 +32,6 @@
   "notYetSynced": "Nach bhfuil sioncrónaithe fós",
   "deleteEventTitle": "An ócáid a scriosadh?",
   "deleteEventBody": "Baintear an ócáid seo den ghléas seo agus iarrtar go scriosfar í ó na sealaithe.",
-
   "editEventTitle": "Cuir an ócáid in eagar",
   "newEventTitle": "Ócáid nua",
   "fieldTitle": "Teideal",
@@ -54,7 +48,6 @@
   "locationLabel": "Suíomh",
   "descriptionLabel": "Cur síos",
   "couldNotSaveEvent": "Níorbh fhéidir an ócáid a shábháil: {error}",
-
   "recurrenceNone": "Ní athdhéantar í",
   "recurrenceDaily": "Laethúil",
   "recurrenceWeekly": "Seachtainiúil",
@@ -64,10 +57,9 @@
   "reminderMinutesBefore": "{count} nóiméad roimh ré",
   "reminderHoursBefore": "{count, plural, one{1 uair roimh ré} two{{count} uair roimh ré} few{{count} huaire roimh ré} other{{count} uair roimh ré}}",
   "reminderDaysBefore": "{count, plural, one{1 lá roimh ré} two{{count} lá roimh ré} few{{count} lá roimh ré} other{{count} lá roimh ré}}",
-
   "getStarted": "Tosaigh",
   "useOffline": "Úsáid as líne",
-  "welcomeTitle": "Fáilte go Astraea",
+  "welcomeTitle": "Fáilte go Echoes Calendar",
   "welcomeSubtitle": "Féilire príobháideach, as líne ar dtús, a fhágann an smacht agatsa.",
   "featureLocalTitle": "Fanann d'fhéilire ar do ghléas",
   "featureLocalBody": "Cruthaigh ócáidí, athráite agus meabhrúcháin gan cuntas ná ceangal idirlín.",
@@ -76,11 +68,11 @@
   "featureEncryptedTitle": "Criptithe i gcónaí roimh uaslódáil",
   "featureEncryptedBody": "Criptítear ábhar an fhéilire ó cheann go ceann sula bhfágann sé an gléas seo. Ní féidir le hoibreoirí sealaithe é a léamh.",
   "featureAmberTitle": "Coinnigh d'eochair in Amber",
-  "featureAmberBody": "Ar Android, is féidir le sínitheoir seachtrach rochtain a cheadú gan d'eochair phríobháideach a nochtadh d'Astraea.",
+  "featureAmberBody": "Ar Android, is féidir le sínitheoir seachtrach rochtain a cheadú gan d'eochair phríobháideach a nochtadh d'Echoes Calendar.",
   "featureRemindersTitle": "Meabhrúcháin áitiúla phríobháideacha",
   "featureRemindersBody": "Sceidealaítear fógraí ag do ghléas agus níl siad ag brath ar sheirbhís féilire scamaill.",
   "connectNostrAccountTitle": "Ceangail cuntas Nostr",
-  "connectNostrAccountBody": "Níl gá leis seo ach amháin le haghaidh sioncrónú criptithe. Is féidir leat Astraea a úsáid go hiomlán as líne freisin.",
+  "connectNostrAccountBody": "Níl gá leis seo ach amháin le haghaidh sioncrónú criptithe. Is féidir leat Echoes Calendar a úsáid go hiomlán as líne freisin.",
   "chooseRelaysTitle": "Roghnaigh sealaithe le haghaidh sioncrónaithe",
   "chooseRelaysBody": "Stórálann sealaithe d'fhéilire criptithe agus déanann siad é ar fáil ar do ghléasanna eile. Cuir ceann amháin nó níos mó leis, nó fág an liosta folamh agus cumraigh é seo níos déanaí.",
   "couldNotLoadRelaySettings": "Níorbh fhéidir socruithe na sealaithe a lódáil: {error}",
@@ -92,7 +84,6 @@
   "removeRelayTooltip": "Bain sealaí",
   "invalidRelayUrl": "Cuir isteach URL wss:// bailí (nó ws:// le haghaidh sealaí príobháideach).",
   "insecureRelayWarning": "Níl ws:// criptithe le linn iompair — ná húsáid é ach amháin do shealaí a bhfuil muinín agat as.",
-
   "nostrAccountConnected": "Cuntas Nostr ceangailte",
   "invalidPrivateKey": "Níl an eochair phríobháideach sin bailí. Seiceáil í agus bain triail eile as.",
   "couldNotSignIn": "Níorbh fhéidir logáil isteach: {error}",
@@ -102,11 +93,9 @@
   "importExistingKey": "Iompórtáil eochair atá ann cheana",
   "privateKeyFieldLabel": "nsec nó eochair phríobháideach heicsidheachúlach",
   "importButton": "Iompórtáil",
-
   "followDeviceTimezone": "Lean crios ama an ghléis",
   "searchCityRegion": "Cuardaigh cathair nó réigiún",
   "noMatchingTimezone": "Níl aon chrios ama a mheaitseálann.",
-
   "settingsTitle": "Socruithe",
   "couldNotLoadSettings": "Níorbh fhéidir socruithe a lódáil:\n{error}",
   "sectionAccount": "Cuntas",
@@ -116,7 +105,6 @@
   "sectionData": "Sonraí",
   "sectionRemindersTimezone": "Meabhrúcháin agus crios ama",
   "sectionSupport": "Tacaíocht",
-
   "somethingWentWrong": "Chuaigh rud éigin cearr: {error}",
   "offlineNoAccount": "As líne — gan chuntas",
   "signInToSyncAcrossDevices": "Logáil isteach chun d'fhéilire criptithe a shioncrónú idir ghléasanna.",
@@ -133,7 +121,6 @@
   "nsecWarning": "Rialaíonn duine ar bith a bhfuil an eochair seo aige do chuntas. Ná roinn í riamh; coinnigh í i mbainisteoir pasfhocal.",
   "copy": "Cóipeáil",
   "done": "Críochnaithe",
-
   "syncNowTitle": "Sioncrónaigh anois",
   "signInToSyncSubtitle": "Logáil isteach chun d'fhéilire criptithe a shioncrónú.",
   "addRelayToSyncSubtitle": "Cuir sealaí amháin ar a laghad leis chun sioncrónú.",
@@ -142,7 +129,6 @@
   "lastSyncedLabel": "Sioncrónaithe don uair dheireanach {when}",
   "lastSyncFailedLabel": "Theip ar an sioncrónú deireanach: {error}",
   "pullMergePublish": "Faigheann, cumascann agus foilsíonn sé d'ócáidí",
-
   "publicRelays": "Sealaithe poiblí",
   "relaysConfiguredCount": "{count, plural, one{1 cumraithe} two{{count} chumraithe} few{{count} chumraithe} other{{count} cumraithe}}",
   "addRelay": "Cuir sealaí leis",
@@ -151,18 +137,16 @@
   "homeRelayBackup": "Sealaí pearsanta (cúltaca)",
   "homeRelayNotConfigured": "Gan chumrú — sealaí pearsanta breise chun cúltaca a dhéanamh ar d'ócáidí",
   "homeRelayDialogTitle": "Sealaí pearsanta",
-
   "lightTheme": "Téama éadrom",
-  "darkThemeDefault": "Úsáideann Astraea an téama dorcha mar réamhshocrú",
+  "darkThemeDefault": "Úsáideann Echoes Calendar an téama dorcha mar réamhshocrú",
   "languageLabel": "Teanga",
   "systemLanguage": "Teanga an chórais",
-
   "exportEvents": "Easpórtáil ócáidí",
   "exportEventsSubtitle": "Sábháil comhad .ics — cosanta le pasfhocal go roghnach",
   "importEvents": "Iompórtáil ócáidí",
-  "importEventsSubtitle": "Ó chomhad .ics nó ó easpórtáil chriptithe Astraea",
+  "importEventsSubtitle": "Ó chomhad .ics nó ó easpórtáil chriptithe Echoes Calendar",
   "encryptExportTitle": "An easpórtáil seo a chriptiú?",
-  "encryptExportBody": "Is féidir le haon aip féilire comhad .ics simplí a oscailt — agus le duine ar bith a fhaigheann é. Socraigh pasfhocal chun é a chriptiú (ní bheidh ach Astraea in ann é a iompórtáil ar ais).",
+  "encryptExportBody": "Is féidir le haon aip féilire comhad .ics simplí a oscailt — agus le duine ar bith a fhaigheann é. Socraigh pasfhocal chun é a chriptiú (ní bheidh ach Echoes Calendar in ann é a iompórtáil ar ais).",
   "exportPasswordLabel": "Pasfhocal (fág folamh do .ics simplí)",
   "export": "Easpórtáil",
   "encryptedExportSaved": "Sábháladh an easpórtáil chriptithe.",
@@ -176,16 +160,13 @@
   "passwordLabel": "Pasfhocal",
   "wrongPassword": "Pasfhocal mícheart.",
   "invalidEncryptedExport": "Níl an easpórtáil chriptithe seo bailí.",
-
   "reminders": "Meabhrúcháin",
   "scheduleLocalNotifications": "Sceideal fógraí áitiúla do mheabhrúcháin ócáide",
   "timezone": "Crios ama",
   "followDeviceTimezoneWithName": "Lean crios ama an ghléis ({zone})",
-
-  "supportAstraea": "Tacaigh le Astraea",
+  "supportAstraea": "Tacaigh le Echoes Calendar",
   "noLightningWalletFound": "Níor aimsíodh sparán Lightning — cóipeáladh an seoladh: {address}",
-
-  "desktopServiceUnreachableTitle": "Níl seirbhís chúlra Astraea ar fáil",
+  "desktopServiceUnreachableTitle": "Níl seirbhís chúlra Echoes Calendar ar fáil",
   "desktopServiceUnreachableBody": "Labhraíonn an aip deisce le astraea-service trí D-Bus le haghaidh stórála, sioncrónaithe agus fógraí, agus níorbh fhéidir teacht uirthi. Má tá tú á rith ón bhfoinse, suiteáil í le:\n\n./scripts/install-dev.sh",
   "retry": "Bain triail eile as",
   "calendarsLabel": "Féilirí",
@@ -196,7 +177,6 @@
   "localOnlyMode": "Mód áitiúil amháin (gan aon aitheantas Nostr)",
   "syncStarted": "Tosaíodh an sioncrónú",
   "syncUnavailable": "Níl an sioncrónú ar fáil: {error}",
-
   "notSignedIn": "Nach bhfuil logáilte isteach",
   "signInWithBrowserSubtitle": "Logáil isteach le do bhrabhsálaí (NIP-07) chun an féilire seo a shioncrónú trí Nostr.",
   "signedInBackgroundSigning": "Logáilte isteach — síniú sa chúlra trí eochair tharmligthe",
@@ -208,20 +188,16 @@
   "loginSessionExpired": "Tá an seisiún logála isteach seo imithe in éag. Bain triail eile as.",
   "loginWaitingBody": "Osclaíodh cluaisín brabhsálaí chun d'aitheantas Nostr a dhearbhú (NIP-07). Ceadaigh ansin é — dúnann an dialóg seo go huathoibríoch. Ní iarrtar d'eochair phríobháideach riamh.",
   "openAgain": "Oscail arís",
-
   "offlineWillRetry": "As líne — déanfaidh sé iarracht eile go huathoibríoch.",
   "upToDate": "Cothrom le dáta",
   "operationsFailingCount": "{count, plural, one{1 oibríocht theip} other{{count} oibríocht theip}}",
   "pendingCount": "{count, plural, one{1 ar feitheamh} other{{count} ar feitheamh}}",
   "pendingFailingCount": "{pending}, {failing}",
   "relayStatus": "Stádas na sealaithe",
-
   "relaysLabel": "Sealaithe",
   "relaysConfiguredLabel": "{count, plural, one{1 cumraithe} two{{count} chumraithe} few{{count} chumraithe} other{{count} cumraithe}}",
   "unencryptedTransport": "Iompar neamhchriptithe",
-
   "couldNotReachService": "Níorbh fhéidir teacht ar astraea-service: {error}",
-
   "inviteSectionTitle": "Rannpháirtithe",
   "inviteButtonLabel": "Tabhair cuireadh",
   "noAttendeesYet": "Níor tugadh cuireadh d'aon duine fós",
@@ -243,7 +219,6 @@
   "respondToInvitationFailed": "Níorbh fhéidir freagra a sheoladh: {error}",
   "invitationAccepted": "Glacadh leis an gcuireadh",
   "invitationDeclined": "Diúltaíodh don chuireadh",
-
   "accentColorLabel": "Dath aiceanta",
   "accentNavy": "Gorm airm",
   "accentBitcoin": "Oráiste Bitcoin",

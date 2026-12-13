@@ -45,7 +45,7 @@ function parseTime(text) {
 export const AstraeaIndicator = GObject.registerClass(
 class AstraeaIndicator extends PanelMenu.Button {
     _init(extension) {
-        super._init(0.5, 'Astraea Calendar');
+        super._init(0.5, 'Echoes Calendar');
         this._extension = extension;
         this._gettext = extension.gettext.bind(extension);
         this._client = new AstraeaClient();
@@ -116,7 +116,7 @@ class AstraeaIndicator extends PanelMenu.Button {
         this.menu.addMenuItem(this._quickAdd);
 
         // --- open app + status ---------------------------------------
-        const openItem = new PopupMenu.PopupMenuItem(_('Open Astraea'));
+        const openItem = new PopupMenu.PopupMenuItem(_('Open Echoes Calendar'));
         openItem.connect('activate', () => {
             this._client.openDesktop('day', '', isoDate(this._selected))
                 .catch(e => this._showError(e));
@@ -208,7 +208,7 @@ class AstraeaIndicator extends PanelMenu.Button {
         const _ = this._gettext;
         const title = this._titleEntry.get_text().trim();
         if (title === '') {
-            Main.notify('Astraea', _('The event needs a title.'));
+            Main.notify('Echoes Calendar', _('The event needs a title.'));
             return;
         }
 
@@ -221,13 +221,13 @@ class AstraeaIndicator extends PanelMenu.Button {
             const start = parseTime(this._startEntry.get_text() || '09:00');
             const end = parseTime(this._endEntry.get_text() || '10:00');
             if (!start || !end) {
-                Main.notify('Astraea', _('Times must be HH:MM.'));
+                Main.notify('Echoes Calendar', _('Times must be HH:MM.'));
                 return;
             }
             startLocal = this._atTime(start[0], start[1]);
             endLocal = this._atTime(end[0], end[1]);
             if (endLocal.compare(startLocal) < 0) {
-                Main.notify('Astraea', _('The end time is before the start.'));
+                Main.notify('Echoes Calendar', _('The end time is before the start.'));
                 return;
             }
         }
@@ -276,7 +276,7 @@ class AstraeaIndicator extends PanelMenu.Button {
             if (this._destroyed)
                 return;
             this._agendaSection.removeAll();
-            this._setStatus(_('Astraea service unavailable — install astraea-service, then reopen this menu.'));
+            this._setStatus(_('Echoes Calendar service unavailable — install astraea-service, then reopen this menu.'));
             console.warn(`astraea: GetDay failed: ${e}`);
             return;
         }
@@ -305,7 +305,7 @@ class AstraeaIndicator extends PanelMenu.Button {
         }
         if (occurrences.length > 12) {
             const more = new PopupMenu.PopupMenuItem(
-                _('%d more — open Astraea').format(occurrences.length - 12));
+                _('%d more — open Echoes Calendar').format(occurrences.length - 12));
             more.connect('activate', () => {
                 this._client.openDesktop('day', '', isoDate(this._selected))
                     .catch(e => this._showError(e));
@@ -343,7 +343,7 @@ class AstraeaIndicator extends PanelMenu.Button {
 
     _showError(e) {
         const _ = this._gettext;
-        Main.notify('Astraea', _('Operation failed: %s').format(String(e)));
+        Main.notify('Echoes Calendar', _('Operation failed: %s').format(String(e)));
     }
 
     destroy() {

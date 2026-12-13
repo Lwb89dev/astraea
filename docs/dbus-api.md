@@ -1,4 +1,4 @@
-# Astraea D-Bus API
+# Echoes Calendar D-Bus API
 
 Bus: **session**. Well-known name: `com.lwb89dev.Astraea.Service`
 (the plain `com.lwb89dev.Astraea` name is the GApplication id of the desktop

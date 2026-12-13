@@ -21,7 +21,7 @@ Layout (defined once, in that script):
 
 ## Modular packages
 
-Traditional distros get three real packages so a KDE user installs Astraea
+Traditional distros get three real packages so a KDE user installs Echoes Calendar
 without the GNOME extension (and a headless box can run the service alone):
 
 - **astraea-service** — everything else depends on it.

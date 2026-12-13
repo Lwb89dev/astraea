@@ -1,8 +1,6 @@
 {
   "@@locale": "el",
-
-  "appTitle": "Astraea",
-
+  "appTitle": "Echoes Calendar",
   "cancel": "Άκυρο",
   "save": "Αποθήκευση",
   "delete": "Διαγραφή",
@@ -10,7 +8,6 @@
   "next": "Επόμενο",
   "back": "Πίσω",
   "loading": "Φόρτωση…",
-
   "settingsTooltip": "Ρυθμίσεις",
   "newEventButton": "Νέο συμβάν",
   "couldNotLoadEvents": "Δεν ήταν δυνατή η φόρτωση συμβάντων:\n{error}",
@@ -24,9 +21,7 @@
   "allDay": "Όλη την ημέρα",
   "addAccountToSyncTooltip": "Προσθήκη λογαριασμού Nostr για συγχρονισμό",
   "syncNowTooltip": "Συγχρονισμός τώρα",
-
   "addNostrAccountTitle": "Προσθήκη λογαριασμού Nostr",
-
   "eventNotFound": "Το συμβάν δεν βρέθηκε.",
   "eventAppBarTitle": "Συμβάν",
   "editTooltip": "Επεξεργασία",
@@ -37,7 +32,6 @@
   "notYetSynced": "Δεν έχει συγχρονιστεί ακόμη",
   "deleteEventTitle": "Διαγραφή συμβάντος;",
   "deleteEventBody": "Αυτό αφαιρεί το συμβάν από αυτή τη συσκευή και ζητά τη διαγραφή του από τους relay.",
-
   "editEventTitle": "Επεξεργασία συμβάντος",
   "newEventTitle": "Νέο συμβάν",
   "fieldTitle": "Τίτλος",
@@ -54,7 +48,6 @@
   "locationLabel": "Τοποθεσία",
   "descriptionLabel": "Περιγραφή",
   "couldNotSaveEvent": "Δεν ήταν δυνατή η αποθήκευση του συμβάντος: {error}",
-
   "recurrenceNone": "Δεν επαναλαμβάνεται",
   "recurrenceDaily": "Καθημερινά",
   "recurrenceWeekly": "Εβδομαδιαία",
@@ -64,10 +57,9 @@
   "reminderMinutesBefore": "{count} λεπτά πριν",
   "reminderHoursBefore": "{count, plural, one{1 ώρα πριν} other{{count} ώρες πριν}}",
   "reminderDaysBefore": "{count, plural, one{1 ημέρα πριν} other{{count} ημέρες πριν}}",
-
   "getStarted": "Ξεκινήστε",
   "useOffline": "Χρήση εκτός σύνδεσης",
-  "welcomeTitle": "Καλώς ήρθατε στο Astraea",
+  "welcomeTitle": "Καλώς ήρθατε στο Echoes Calendar",
   "welcomeSubtitle": "Ένα ιδιωτικό ημερολόγιο, εκτός σύνδεσης πρωτίστως, που σας αφήνει τον έλεγχο.",
   "featureLocalTitle": "Το ημερολόγιό σας παραμένει στη συσκευή σας",
   "featureLocalBody": "Δημιουργήστε συμβάντα, επαναλήψεις και υπενθυμίσεις χωρίς λογαριασμό ή σύνδεση στο διαδίκτυο.",
@@ -76,11 +68,11 @@
   "featureEncryptedTitle": "Πάντα κρυπτογραφημένο πριν από τη μεταφόρτωση",
   "featureEncryptedBody": "Το περιεχόμενο του ημερολογίου κρυπτογραφείται από άκρο σε άκρο πριν φύγει από αυτή τη συσκευή. Οι διαχειριστές relay δεν μπορούν να το διαβάσουν.",
   "featureAmberTitle": "Κρατήστε το κλειδί σας στο Amber",
-  "featureAmberBody": "Στο Android, ένας εξωτερικός υπογράφων μπορεί να εγκρίνει την πρόσβαση χωρίς να εκθέτει το ιδιωτικό σας κλειδί στο Astraea.",
+  "featureAmberBody": "Στο Android, ένας εξωτερικός υπογράφων μπορεί να εγκρίνει την πρόσβαση χωρίς να εκθέτει το ιδιωτικό σας κλειδί στο Echoes Calendar.",
   "featureRemindersTitle": "Ιδιωτικές τοπικές υπενθυμίσεις",
   "featureRemindersBody": "Οι ειδοποιήσεις προγραμματίζονται από τη συσκευή σας και δεν εξαρτώνται από υπηρεσία ημερολογίου στο cloud.",
   "connectNostrAccountTitle": "Σύνδεση λογαριασμού Nostr",
-  "connectNostrAccountBody": "Αυτό απαιτείται μόνο για κρυπτογραφημένο συγχρονισμό. Μπορείτε επίσης να χρησιμοποιήσετε το Astraea εντελώς εκτός σύνδεσης.",
+  "connectNostrAccountBody": "Αυτό απαιτείται μόνο για κρυπτογραφημένο συγχρονισμό. Μπορείτε επίσης να χρησιμοποιήσετε το Echoes Calendar εντελώς εκτός σύνδεσης.",
   "chooseRelaysTitle": "Επιλέξτε relay για συγχρονισμό",
   "chooseRelaysBody": "Οι relay αποθηκεύουν το κρυπτογραφημένο ημερολόγιό σας και το καθιστούν διαθέσιμο στις άλλες συσκευές σας. Προσθέστε έναν ή περισσότερους, ή αφήστε τη λίστα κενή και ρυθμίστε το αργότερα.",
   "couldNotLoadRelaySettings": "Δεν ήταν δυνατή η φόρτωση των ρυθμίσεων relay: {error}",
@@ -92,7 +84,6 @@
   "removeRelayTooltip": "Αφαίρεση relay",
   "invalidRelayUrl": "Εισαγάγετε μια έγκυρη διεύθυνση wss:// (ή ws:// για ιδιωτικό relay).",
   "insecureRelayWarning": "Το ws:// δεν είναι κρυπτογραφημένο κατά τη μεταφορά — χρησιμοποιήστε το μόνο για relay που εμπιστεύεστε.",
-
   "nostrAccountConnected": "Ο λογαριασμός Nostr συνδέθηκε",
   "invalidPrivateKey": "Αυτό το ιδιωτικό κλειδί δεν είναι έγκυρο. Ελέγξτε το και δοκιμάστε ξανά.",
   "couldNotSignIn": "Δεν ήταν δυνατή η σύνδεση: {error}",
@@ -102,11 +93,9 @@
   "importExistingKey": "Εισαγωγή υπάρχοντος κλειδιού",
   "privateKeyFieldLabel": "nsec ή δεκαεξαδικό ιδιωτικό κλειδί",
   "importButton": "Εισαγωγή",
-
   "followDeviceTimezone": "Ακολούθηση ζώνης ώρας συσκευής",
   "searchCityRegion": "Αναζήτηση πόλης ή περιοχής",
   "noMatchingTimezone": "Δεν υπάρχει αντίστοιχη ζώνη ώρας.",
-
   "settingsTitle": "Ρυθμίσεις",
   "couldNotLoadSettings": "Δεν ήταν δυνατή η φόρτωση των ρυθμίσεων:\n{error}",
   "sectionAccount": "Λογαριασμός",
@@ -116,7 +105,6 @@
   "sectionData": "Δεδομένα",
   "sectionRemindersTimezone": "Υπενθυμίσεις και ζώνη ώρας",
   "sectionSupport": "Υποστήριξη",
-
   "somethingWentWrong": "Κάτι πήγε στραβά: {error}",
   "offlineNoAccount": "Εκτός σύνδεσης — χωρίς λογαριασμό",
   "signInToSyncAcrossDevices": "Συνδεθείτε για να συγχρονίσετε το κρυπτογραφημένο ημερολόγιό σας μεταξύ συσκευών.",
@@ -133,7 +121,6 @@
   "nsecWarning": "Όποιος έχει αυτό το κλειδί ελέγχει τον λογαριασμό σας. Μην το μοιράζεστε ποτέ· αποθηκεύστε το σε διαχειριστή κωδικών πρόσβασης.",
   "copy": "Αντιγραφή",
   "done": "Τέλος",
-
   "syncNowTitle": "Συγχρονισμός τώρα",
   "signInToSyncSubtitle": "Συνδεθείτε για να συγχρονίσετε το κρυπτογραφημένο ημερολόγιό σας.",
   "addRelayToSyncSubtitle": "Προσθέστε τουλάχιστον έναν relay για συγχρονισμό.",
@@ -142,7 +129,6 @@
   "lastSyncedLabel": "Τελευταίος συγχρονισμός {when}",
   "lastSyncFailedLabel": "Ο τελευταίος συγχρονισμός απέτυχε: {error}",
   "pullMergePublish": "Λαμβάνει, συγχωνεύει και δημοσιεύει τα συμβάντα σας",
-
   "publicRelays": "Δημόσιοι relay",
   "relaysConfiguredCount": "{count, plural, one{1 ρυθμισμένος} other{{count} ρυθμισμένοι}}",
   "addRelay": "Προσθήκη relay",
@@ -151,18 +137,16 @@
   "homeRelayBackup": "Προσωπικός relay (αντίγραφο ασφαλείας)",
   "homeRelayNotConfigured": "Δεν έχει ρυθμιστεί — ένας επιπλέον προσωπικός relay για αντίγραφο ασφαλείας των συμβάντων σας",
   "homeRelayDialogTitle": "Προσωπικός relay",
-
   "lightTheme": "Ανοιχτόχρωμο θέμα",
-  "darkThemeDefault": "Το Astraea χρησιμοποιεί το σκούρο θέμα ως προεπιλογή",
+  "darkThemeDefault": "Το Echoes Calendar χρησιμοποιεί το σκούρο θέμα ως προεπιλογή",
   "languageLabel": "Γλώσσα",
   "systemLanguage": "Γλώσσα συστήματος",
-
   "exportEvents": "Εξαγωγή συμβάντων",
   "exportEventsSubtitle": "Αποθήκευση αρχείου .ics — προαιρετικά προστατευμένο με κωδικό πρόσβασης",
   "importEvents": "Εισαγωγή συμβάντων",
-  "importEventsSubtitle": "Από αρχείο .ics ή κρυπτογραφημένη εξαγωγή Astraea",
+  "importEventsSubtitle": "Από αρχείο .ics ή κρυπτογραφημένη εξαγωγή Echoes Calendar",
   "encryptExportTitle": "Κρυπτογράφηση αυτής της εξαγωγής;",
-  "encryptExportBody": "Ένα απλό αρχείο .ics μπορεί να ανοιχθεί από οποιαδήποτε εφαρμογή ημερολογίου — και από όποιον το αποκτήσει. Ορίστε έναν κωδικό πρόσβασης για να το κρυπτογραφήσετε (μόνο το Astraea θα μπορεί να το επανεισαγάγει).",
+  "encryptExportBody": "Ένα απλό αρχείο .ics μπορεί να ανοιχθεί από οποιαδήποτε εφαρμογή ημερολογίου — και από όποιον το αποκτήσει. Ορίστε έναν κωδικό πρόσβασης για να το κρυπτογραφήσετε (μόνο το Echoes Calendar θα μπορεί να το επανεισαγάγει).",
   "exportPasswordLabel": "Κωδικός πρόσβασης (αφήστε κενό για απλό .ics)",
   "export": "Εξαγωγή",
   "encryptedExportSaved": "Η κρυπτογραφημένη εξαγωγή αποθηκεύτηκε.",
@@ -176,16 +160,13 @@
   "passwordLabel": "Κωδικός πρόσβασης",
   "wrongPassword": "Λανθασμένος κωδικός πρόσβασης.",
   "invalidEncryptedExport": "Αυτή η κρυπτογραφημένη εξαγωγή δεν είναι έγκυρη.",
-
   "reminders": "Υπενθυμίσεις",
   "scheduleLocalNotifications": "Προγραμματισμός τοπικών ειδοποιήσεων για υπενθυμίσεις συμβάντων",
   "timezone": "Ζώνη ώρας",
   "followDeviceTimezoneWithName": "Ακολούθηση ζώνης ώρας συσκευής ({zone})",
-
-  "supportAstraea": "Υποστηρίξτε το Astraea",
+  "supportAstraea": "Υποστηρίξτε το Echoes Calendar",
   "noLightningWalletFound": "Δεν βρέθηκε πορτοφόλι Lightning — η διεύθυνση αντιγράφηκε: {address}",
-
-  "desktopServiceUnreachableTitle": "Η υπηρεσία παρασκηνίου του Astraea δεν είναι διαθέσιμη",
+  "desktopServiceUnreachableTitle": "Η υπηρεσία παρασκηνίου του Echoes Calendar δεν είναι διαθέσιμη",
   "desktopServiceUnreachableBody": "Η εφαρμογή επιτραπέζιου υπολογιστή επικοινωνεί με το astraea-service μέσω D-Bus για αποθήκευση, συγχρονισμό και ειδοποιήσεις, αλλά δεν ήταν δυνατή η επικοινωνία. Αν το εκτελείτε από τον πηγαίο κώδικα, εγκαταστήστε το με:\n\n./scripts/install-dev.sh",
   "retry": "Επανάληψη",
   "calendarsLabel": "Ημερολόγια",
@@ -196,7 +177,6 @@
   "localOnlyMode": "Λειτουργία μόνο τοπικά (χωρίς ταυτότητα Nostr)",
   "syncStarted": "Ο συγχρονισμός ξεκίνησε",
   "syncUnavailable": "Ο συγχρονισμός δεν είναι διαθέσιμος: {error}",
-
   "notSignedIn": "Δεν είστε συνδεδεμένοι",
   "signInWithBrowserSubtitle": "Συνδεθείτε με το πρόγραμμα περιήγησής σας (NIP-07) για να συγχρονίσετε αυτό το ημερολόγιο μέσω Nostr.",
   "signedInBackgroundSigning": "Συνδεδεμένος — υπογραφή στο παρασκήνιο μέσω εξουσιοδοτημένου κλειδιού",
@@ -208,20 +188,16 @@
   "loginSessionExpired": "Αυτή η συνεδρία σύνδεσης έληξε. Δοκιμάστε ξανά.",
   "loginWaitingBody": "Ανοίχθηκε μια καρτέλα προγράμματος περιήγησης για την επιβεβαίωση της ταυτότητάς σας Nostr (NIP-07). Εγκρίνετέ την εκεί — αυτός ο διάλογος κλείνει αυτόματα. Το ιδιωτικό σας κλειδί δεν ζητείται ποτέ.",
   "openAgain": "Άνοιγμα ξανά",
-
   "offlineWillRetry": "Εκτός σύνδεσης — θα επαναληφθεί αυτόματα.",
   "upToDate": "Ενημερωμένο",
   "operationsFailingCount": "{count, plural, one{1 αποτυχημένη λειτουργία} other{{count} αποτυχημένες λειτουργίες}}",
   "pendingCount": "{count, plural, one{1 σε εκκρεμότητα} other{{count} σε εκκρεμότητα}}",
   "pendingFailingCount": "{pending}, {failing}",
   "relayStatus": "Κατάσταση relay",
-
   "relaysLabel": "Relay",
   "relaysConfiguredLabel": "{count, plural, one{1 ρυθμισμένος} other{{count} ρυθμισμένοι}}",
   "unencryptedTransport": "Μη κρυπτογραφημένη μεταφορά",
-
   "couldNotReachService": "Δεν ήταν δυνατή η επικοινωνία με το astraea-service: {error}",
-
   "inviteSectionTitle": "Συμμετέχοντες",
   "inviteButtonLabel": "Πρόσκληση",
   "noAttendeesYet": "Δεν έχει προσκληθεί κανείς ακόμη",
@@ -243,7 +219,6 @@
   "respondToInvitationFailed": "Δεν ήταν δυνατή η αποστολή απάντησης: {error}",
   "invitationAccepted": "Η πρόσκληση έγινε αποδεκτή",
   "invitationDeclined": "Η πρόσκληση απορρίφθηκε",
-
   "accentColorLabel": "Χρώμα έμφασης",
   "accentNavy": "Σκούρο μπλε",
   "accentBitcoin": "Πορτοκαλί Bitcoin",

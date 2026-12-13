@@ -1,8 +1,6 @@
 {
   "@@locale": "bg",
-
-  "appTitle": "Astraea",
-
+  "appTitle": "Echoes Calendar",
   "cancel": "Отказ",
   "save": "Запиши",
   "delete": "Изтрий",
@@ -10,7 +8,6 @@
   "next": "Напред",
   "back": "Назад",
   "loading": "Зареждане…",
-
   "settingsTooltip": "Настройки",
   "newEventButton": "Ново събитие",
   "couldNotLoadEvents": "Събитията не можаха да се заредят:\n{error}",
@@ -24,9 +21,7 @@
   "allDay": "Цял ден",
   "addAccountToSyncTooltip": "Добавяне на Nostr акаунт за синхронизиране",
   "syncNowTooltip": "Синхронизирай сега",
-
   "addNostrAccountTitle": "Добавяне на Nostr акаунт",
-
   "eventNotFound": "Събитието не е намерено.",
   "eventAppBarTitle": "Събитие",
   "editTooltip": "Редактирай",
@@ -37,7 +32,6 @@
   "notYetSynced": "Все още не е синхронизирано",
   "deleteEventTitle": "Да се изтрие ли събитието?",
   "deleteEventBody": "Това премахва събитието от това устройство и заявява изтриване от релетата.",
-
   "editEventTitle": "Редактиране на събитие",
   "newEventTitle": "Ново събитие",
   "fieldTitle": "Заглавие",
@@ -54,7 +48,6 @@
   "locationLabel": "Местоположение",
   "descriptionLabel": "Описание",
   "couldNotSaveEvent": "Събитието не можа да се запази: {error}",
-
   "recurrenceNone": "Не се повтаря",
   "recurrenceDaily": "Всеки ден",
   "recurrenceWeekly": "Всяка седмица",
@@ -64,10 +57,9 @@
   "reminderMinutesBefore": "{count} мин. преди",
   "reminderHoursBefore": "{count, plural, one{1 час преди} other{{count} часа преди}}",
   "reminderDaysBefore": "{count, plural, one{1 ден преди} other{{count} дни преди}}",
-
   "getStarted": "Начало",
   "useOffline": "Използвай офлайн",
-  "welcomeTitle": "Добре дошли в Astraea",
+  "welcomeTitle": "Добре дошли в Echoes Calendar",
   "welcomeSubtitle": "Личен, офлайн-първо календар, който оставя контрола на вас.",
   "featureLocalTitle": "Календарът ви остава на устройството ви",
   "featureLocalBody": "Създавайте събития, повторения и напомняния без акаунт или интернет връзка.",
@@ -76,11 +68,11 @@
   "featureEncryptedTitle": "Винаги криптирано преди качване",
   "featureEncryptedBody": "Съдържанието на календара се криптира от край до край, преди да напусне това устройство. Операторите на релета не могат да го четат.",
   "featureAmberTitle": "Пазете ключа си в Amber",
-  "featureAmberBody": "На Android външен подписващ може да одобри достъп, без да разкрива личния ви ключ пред Astraea.",
+  "featureAmberBody": "На Android външен подписващ може да одобри достъп, без да разкрива личния ви ключ пред Echoes Calendar.",
   "featureRemindersTitle": "Лични локални напомняния",
   "featureRemindersBody": "Известията се планират от устройството ви и не зависят от облачна услуга за календар.",
   "connectNostrAccountTitle": "Свързване на Nostr акаунт",
-  "connectNostrAccountBody": "Това е необходимо само за криптирана синхронизация. Можете да използвате Astraea и напълно офлайн.",
+  "connectNostrAccountBody": "Това е необходимо само за криптирана синхронизация. Можете да използвате Echoes Calendar и напълно офлайн.",
   "chooseRelaysTitle": "Изберете релета за синхронизация",
   "chooseRelaysBody": "Релетата съхраняват криптирания ви календар и го правят достъпен на другите ви устройства. Добавете едно или повече или оставете списъка празен и го конфигурирайте по-късно.",
   "couldNotLoadRelaySettings": "Настройките на релетата не можаха да се заредят: {error}",
@@ -92,7 +84,6 @@
   "removeRelayTooltip": "Премахни реле",
   "invalidRelayUrl": "Въведете валиден адрес wss:// (или ws:// за частно реле).",
   "insecureRelayWarning": "ws:// не е криптирано при пренос — използвайте го само за реле, на което имате доверие.",
-
   "nostrAccountConnected": "Nostr акаунтът е свързан",
   "invalidPrivateKey": "Този личен ключ не е валиден. Проверете го и опитайте отново.",
   "couldNotSignIn": "Влизането е неуспешно: {error}",
@@ -102,11 +93,9 @@
   "importExistingKey": "Импортирай съществуващ ключ",
   "privateKeyFieldLabel": "nsec или шестнадесетичен личен ключ",
   "importButton": "Импортирай",
-
   "followDeviceTimezone": "Следвай часовата зона на устройството",
   "searchCityRegion": "Търсене на град или регион",
   "noMatchingTimezone": "Няма съответстваща часова зона.",
-
   "settingsTitle": "Настройки",
   "couldNotLoadSettings": "Настройките не можаха да се заредят:\n{error}",
   "sectionAccount": "Акаунт",
@@ -116,7 +105,6 @@
   "sectionData": "Данни",
   "sectionRemindersTimezone": "Напомняния и часова зона",
   "sectionSupport": "Поддръжка",
-
   "somethingWentWrong": "Нещо се обърка: {error}",
   "offlineNoAccount": "Офлайн — без акаунт",
   "signInToSyncAcrossDevices": "Влезте, за да синхронизирате криптирания си календар между устройства.",
@@ -133,7 +121,6 @@
   "nsecWarning": "Всеки, който притежава този ключ, контролира акаунта ви. Никога не го споделяйте; съхранявайте го в мениджър на пароли.",
   "copy": "Копирай",
   "done": "Готово",
-
   "syncNowTitle": "Синхронизирай сега",
   "signInToSyncSubtitle": "Влезте, за да синхронизирате криптирания си календар.",
   "addRelayToSyncSubtitle": "Добавете поне едно реле, за да синхронизирате.",
@@ -142,7 +129,6 @@
   "lastSyncedLabel": "Последно синхронизиране {when}",
   "lastSyncFailedLabel": "Последната синхронизация е неуспешна: {error}",
   "pullMergePublish": "Извлича, обединява и публикува вашите събития",
-
   "publicRelays": "Публични релета",
   "relaysConfiguredCount": "{count, plural, one{1 конфигурирано} other{{count} конфигурирани}}",
   "addRelay": "Добави реле",
@@ -151,18 +137,16 @@
   "homeRelayBackup": "Лично реле (архив)",
   "homeRelayNotConfigured": "Не е конфигурирано — допълнително лично реле за архивиране на събитията ви",
   "homeRelayDialogTitle": "Лично реле",
-
   "lightTheme": "Светла тема",
-  "darkThemeDefault": "Astraea използва тъмна тема по подразбиране",
+  "darkThemeDefault": "Echoes Calendar използва тъмна тема по подразбиране",
   "languageLabel": "Език",
   "systemLanguage": "Системен език",
-
   "exportEvents": "Експортиране на събития",
   "exportEventsSubtitle": "Запазете файл .ics — по избор защитен с парола",
   "importEvents": "Импортиране на събития",
-  "importEventsSubtitle": "От файл .ics или криптиран експорт на Astraea",
+  "importEventsSubtitle": "От файл .ics или криптиран експорт на Echoes Calendar",
   "encryptExportTitle": "Да се криптира ли този експорт?",
-  "encryptExportBody": "Обикновен файл .ics може да бъде отворен от всяко приложение за календар — и от всеки, който го получи. Задайте парола, за да го криптирате (само Astraea ще може да го импортира отново).",
+  "encryptExportBody": "Обикновен файл .ics може да бъде отворен от всяко приложение за календар — и от всеки, който го получи. Задайте парола, за да го криптирате (само Echoes Calendar ще може да го импортира отново).",
   "exportPasswordLabel": "Парола (оставете празно за обикновен .ics файл)",
   "export": "Експортирай",
   "encryptedExportSaved": "Криптираният експорт е запазен.",
@@ -176,16 +160,13 @@
   "passwordLabel": "Парола",
   "wrongPassword": "Грешна парола.",
   "invalidEncryptedExport": "Този криптиран експорт не е валиден.",
-
   "reminders": "Напомняния",
   "scheduleLocalNotifications": "Планирайте локални известия за напомняния за събития",
   "timezone": "Часова зона",
   "followDeviceTimezoneWithName": "Следвай часовата зона на устройството ({zone})",
-
-  "supportAstraea": "Подкрепете Astraea",
+  "supportAstraea": "Подкрепете Echoes Calendar",
   "noLightningWalletFound": "Не е намерен Lightning портфейл — адресът е копиран: {address}",
-
-  "desktopServiceUnreachableTitle": "Фоновата услуга на Astraea не е налична",
+  "desktopServiceUnreachableTitle": "Фоновата услуга на Echoes Calendar не е налична",
   "desktopServiceUnreachableBody": "Настолното приложение комуникира с astraea-service чрез D-Bus за съхранение, синхронизация и известия, но не можа да бъде достигнато. Ако го стартирате от изходния код, инсталирайте го с:\n\n./scripts/install-dev.sh",
   "retry": "Опитай отново",
   "calendarsLabel": "Календари",
@@ -196,7 +177,6 @@
   "localOnlyMode": "Само локален режим (без Nostr идентичност)",
   "syncStarted": "Синхронизацията е стартирана",
   "syncUnavailable": "Синхронизацията не е налична: {error}",
-
   "notSignedIn": "Не сте влезли",
   "signInWithBrowserSubtitle": "Влезте с браузъра си (NIP-07), за да синхронизирате този календар чрез Nostr.",
   "signedInBackgroundSigning": "Влезли сте — фоново подписване чрез делегиран ключ",
@@ -208,20 +188,16 @@
   "loginSessionExpired": "Тази сесия за вход е изтекла. Опитайте отново.",
   "loginWaitingBody": "Отворен е раздел в браузъра за потвърждаване на вашата Nostr идентичност (NIP-07). Одобрете го там — този диалог се затваря автоматично. Личният ви ключ никога не се изисква.",
   "openAgain": "Отвори отново",
-
   "offlineWillRetry": "Офлайн — ще опита отново автоматично.",
   "upToDate": "Актуално",
   "operationsFailingCount": "{count, plural, one{1 неуспешна операция} other{{count} неуспешни операции}}",
   "pendingCount": "{count, plural, one{1 чакащо} other{{count} чакащи}}",
   "pendingFailingCount": "{pending}, {failing}",
   "relayStatus": "Състояние на релетата",
-
   "relaysLabel": "Релета",
   "relaysConfiguredLabel": "{count, plural, one{1 конфигурирано} other{{count} конфигурирани}}",
   "unencryptedTransport": "Некриптиран пренос",
-
   "couldNotReachService": "astraea-service не можа да бъде достигнат: {error}",
-
   "inviteSectionTitle": "Участници",
   "inviteButtonLabel": "Покани",
   "noAttendeesYet": "Все още никой не е поканен",
@@ -243,7 +219,6 @@
   "respondToInvitationFailed": "Отговорът не можа да бъде изпратен: {error}",
   "invitationAccepted": "Поканата е приета",
   "invitationDeclined": "Поканата е отказана",
-
   "accentColorLabel": "Акцентен цвят",
   "accentNavy": "Тъмносиньо",
   "accentBitcoin": "Биткойн оранжево",

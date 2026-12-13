@@ -1,8 +1,8 @@
 name: astraea
-description: "Astraea - offline-first, privacy-first calendar on the Nostr protocol. Part of the Echoes ecosystem."
+description: "Echoes Calendar - offline-first, privacy-first calendar on the Nostr protocol. Part of the Echoes suite."
 publish_to: 'none'
 
-version: 1.1.0+9
+version: 1.2.0+10
 
 environment:
   sdk: ^3.12.2
@@ -120,6 +120,7 @@ dev_dependencies:
   # assets/icon/. Regenerate after changing the source PNGs with:
   #   dart run flutter_launcher_icons
   flutter_launcher_icons: ^0.14.4
+  flutter_native_splash: ^2.4.8
 
 flutter:
   uses-material-design: true
@@ -127,14 +128,27 @@ flutter:
 
   assets:
     - assets/icon/
+    - assets/splash/
 
-# App launcher icon supplied in assets/icon/. It is already a complete artwork
-# with transparency, so Android must use it directly rather than placing it on
-# a second adaptive-icon background.
+# App launcher icon matching the Echoes suite visual identity.
 flutter_launcher_icons:
   android: true
   image_path: "assets/icon/icon.png"
+  adaptive_icon_background: "#FCF8F0"
+  adaptive_icon_foreground: "assets/icon/android_adaptive_foreground.png"
+  adaptive_icon_foreground_inset: 0
   web:
     generate: true
-    background_color: "#3F51B5"
-    theme_color: "#3F51B5"
+    background_color: "#FCF8F0"
+    theme_color: "#FCF8F0"
+
+# Splash screen matching Echoes Notes and the shared Echoes desk palette.
+flutter_native_splash:
+  color: "#F6EEFF"
+  color_dark: "#160C28"
+  image: assets/splash/splash_icon.png
+  android_12:
+    image: assets/splash/splash_icon_android12.png
+    color: "#F6EEFF"
+    color_dark: "#160C28"
+  web: false

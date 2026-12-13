@@ -1,8 +1,6 @@
 {
   "@@locale": "lt",
-
-  "appTitle": "Astraea",
-
+  "appTitle": "Echoes Calendar",
   "cancel": "Atšaukti",
   "save": "Išsaugoti",
   "delete": "Ištrinti",
@@ -10,7 +8,6 @@
   "next": "Kitas",
   "back": "Atgal",
   "loading": "Įkeliama…",
-
   "settingsTooltip": "Nustatymai",
   "newEventButton": "Naujas įvykis",
   "couldNotLoadEvents": "Nepavyko įkelti įvykių:\n{error}",
@@ -24,9 +21,7 @@
   "allDay": "Visą dieną",
   "addAccountToSyncTooltip": "Pridėti Nostr paskyrą sinchronizavimui",
   "syncNowTooltip": "Sinchronizuoti dabar",
-
   "addNostrAccountTitle": "Pridėti Nostr paskyrą",
-
   "eventNotFound": "Įvykis nerastas.",
   "eventAppBarTitle": "Įvykis",
   "editTooltip": "Redaguoti",
@@ -37,7 +32,6 @@
   "notYetSynced": "Dar nesinchronizuota",
   "deleteEventTitle": "Ištrinti įvykį?",
   "deleteEventBody": "Tai pašalins įvykį iš šio įrenginio ir paprašys jį ištrinti iš relių.",
-
   "editEventTitle": "Redaguoti įvykį",
   "newEventTitle": "Naujas įvykis",
   "fieldTitle": "Pavadinimas",
@@ -54,7 +48,6 @@
   "locationLabel": "Vieta",
   "descriptionLabel": "Aprašymas",
   "couldNotSaveEvent": "Nepavyko išsaugoti įvykio: {error}",
-
   "recurrenceNone": "Nesikartoja",
   "recurrenceDaily": "Kasdien",
   "recurrenceWeekly": "Kas savaitę",
@@ -64,10 +57,9 @@
   "reminderMinutesBefore": "{count} min. prieš",
   "reminderHoursBefore": "{count, plural, one{1 valandą prieš} few{{count} valandas prieš} other{{count} valandų prieš}}",
   "reminderDaysBefore": "{count, plural, one{1 dieną prieš} few{{count} dienas prieš} other{{count} dienų prieš}}",
-
   "getStarted": "Pradėti",
   "useOffline": "Naudoti neprisijungus",
-  "welcomeTitle": "Sveiki atvykę į Astraea",
+  "welcomeTitle": "Sveiki atvykę į Echoes Calendar",
   "welcomeSubtitle": "Privatus, pirmiausia neprisijungus veikiantis kalendorius, paliekantis kontrolę jums.",
   "featureLocalTitle": "Jūsų kalendorius lieka jūsų įrenginyje",
   "featureLocalBody": "Kurkite įvykius, pasikartojimus ir priminimus be paskyros ar interneto ryšio.",
@@ -76,11 +68,11 @@
   "featureEncryptedTitle": "Visada užšifruota prieš įkeliant",
   "featureEncryptedBody": "Kalendoriaus turinys šifruojamas ištisai prieš paliekant šį įrenginį. Relių operatoriai negali jo skaityti.",
   "featureAmberTitle": "Saugokite savo raktą Amber programoje",
-  "featureAmberBody": "Android sistemoje išorinis pasirašantysis gali patvirtinti prieigą neatskleisdamas jūsų privataus rakto Astraea.",
+  "featureAmberBody": "Android sistemoje išorinis pasirašantysis gali patvirtinti prieigą neatskleisdamas jūsų privataus rakto Echoes Calendar.",
   "featureRemindersTitle": "Privatūs vietiniai priminimai",
   "featureRemindersBody": "Pranešimus suplanuoja jūsų įrenginys, ir jie nepriklauso nuo debesijos kalendoriaus paslaugos.",
   "connectNostrAccountTitle": "Prijungti Nostr paskyrą",
-  "connectNostrAccountBody": "To reikia tik šifruotam sinchronizavimui. Astraea taip pat galite naudoti visiškai neprisijungę.",
+  "connectNostrAccountBody": "To reikia tik šifruotam sinchronizavimui. Echoes Calendar taip pat galite naudoti visiškai neprisijungę.",
   "chooseRelaysTitle": "Pasirinkite relius sinchronizavimui",
   "chooseRelaysBody": "Reliai saugo jūsų šifruotą kalendorių ir padaro jį prieinamą kituose jūsų įrenginiuose. Pridėkite vieną ar daugiau, arba palikite sąrašą tuščią ir sukonfigūruokite vėliau.",
   "couldNotLoadRelaySettings": "Nepavyko įkelti relių nustatymų: {error}",
@@ -92,7 +84,6 @@
   "removeRelayTooltip": "Pašalinti relę",
   "invalidRelayUrl": "Įveskite galiojantį wss:// adresą (arba ws:// privačiai relei).",
   "insecureRelayWarning": "ws:// perdavimo metu nešifruojamas — naudokite tik relei, kuria pasitikite.",
-
   "nostrAccountConnected": "Nostr paskyra prijungta",
   "invalidPrivateKey": "Šis privatus raktas negalioja. Patikrinkite jį ir bandykite dar kartą.",
   "couldNotSignIn": "Nepavyko prisijungti: {error}",
@@ -102,11 +93,9 @@
   "importExistingKey": "Importuoti esamą raktą",
   "privateKeyFieldLabel": "nsec arba šešioliktainis privatus raktas",
   "importButton": "Importuoti",
-
   "followDeviceTimezone": "Naudoti įrenginio laiko juostą",
   "searchCityRegion": "Ieškoti miesto ar regiono",
   "noMatchingTimezone": "Atitinkančios laiko juostos nėra.",
-
   "settingsTitle": "Nustatymai",
   "couldNotLoadSettings": "Nepavyko įkelti nustatymų:\n{error}",
   "sectionAccount": "Paskyra",
@@ -116,7 +105,6 @@
   "sectionData": "Duomenys",
   "sectionRemindersTimezone": "Priminimai ir laiko juosta",
   "sectionSupport": "Pagalba",
-
   "somethingWentWrong": "Kažkas nutiko ne taip: {error}",
   "offlineNoAccount": "Neprisijungęs — nėra paskyros",
   "signInToSyncAcrossDevices": "Prisijunkite, kad sinchronizuotumėte šifruotą kalendorių tarp įrenginių.",
@@ -133,7 +121,6 @@
   "nsecWarning": "Kiekvienas, turintis šį raktą, kontroliuoja jūsų paskyrą. Niekada juo nesidalykite; saugokite slaptažodžių tvarkyklėje.",
   "copy": "Kopijuoti",
   "done": "Atlikta",
-
   "syncNowTitle": "Sinchronizuoti dabar",
   "signInToSyncSubtitle": "Prisijunkite, kad sinchronizuotumėte šifruotą kalendorių.",
   "addRelayToSyncSubtitle": "Norėdami sinchronizuoti, pridėkite bent vieną relę.",
@@ -142,7 +129,6 @@
   "lastSyncedLabel": "Paskutinį kartą sinchronizuota {when}",
   "lastSyncFailedLabel": "Paskutinis sinchronizavimas nepavyko: {error}",
   "pullMergePublish": "Gauna, sujungia ir publikuoja jūsų įvykius",
-
   "publicRelays": "Vieši reliai",
   "relaysConfiguredCount": "{count, plural, one{1 sukonfigūruotas} few{{count} sukonfigūruoti} other{{count} sukonfigūruotų}}",
   "addRelay": "Pridėti relę",
@@ -151,18 +137,16 @@
   "homeRelayBackup": "Asmeninė relė (atsarginė kopija)",
   "homeRelayNotConfigured": "Nesukonfigūruota — papildoma asmeninė relė jūsų įvykių atsarginei kopijai",
   "homeRelayDialogTitle": "Asmeninė relė",
-
   "lightTheme": "Šviesi tema",
-  "darkThemeDefault": "Astraea pagal numatytuosius nustatymus naudoja tamsią temą",
+  "darkThemeDefault": "Echoes Calendar pagal numatytuosius nustatymus naudoja tamsią temą",
   "languageLabel": "Kalba",
   "systemLanguage": "Sistemos kalba",
-
   "exportEvents": "Eksportuoti įvykius",
   "exportEventsSubtitle": "Išsaugoti .ics failą — pasirinktinai apsaugotą slaptažodžiu",
   "importEvents": "Importuoti įvykius",
-  "importEventsSubtitle": "Iš .ics failo arba šifruoto Astraea eksporto",
+  "importEventsSubtitle": "Iš .ics failo arba šifruoto Echoes Calendar eksporto",
   "encryptExportTitle": "Šifruoti šį eksportą?",
-  "encryptExportBody": "Paprastą .ics failą gali atidaryti bet kuri kalendoriaus programa — ir bet kas, kas jį gauna. Nustatykite slaptažodį, kad jį užšifruotumėte (jį iš naujo importuoti galės tik Astraea).",
+  "encryptExportBody": "Paprastą .ics failą gali atidaryti bet kuri kalendoriaus programa — ir bet kas, kas jį gauna. Nustatykite slaptažodį, kad jį užšifruotumėte (jį iš naujo importuoti galės tik Echoes Calendar).",
   "exportPasswordLabel": "Slaptažodis (palikite tuščią paprastam .ics failui)",
   "export": "Eksportuoti",
   "encryptedExportSaved": "Šifruotas eksportas išsaugotas.",
@@ -176,16 +160,13 @@
   "passwordLabel": "Slaptažodis",
   "wrongPassword": "Neteisingas slaptažodis.",
   "invalidEncryptedExport": "Šis šifruotas eksportas negalioja.",
-
   "reminders": "Priminimai",
   "scheduleLocalNotifications": "Suplanuoti vietinius pranešimus įvykių priminimams",
   "timezone": "Laiko juosta",
   "followDeviceTimezoneWithName": "Naudoti įrenginio laiko juostą ({zone})",
-
-  "supportAstraea": "Paremti Astraea",
+  "supportAstraea": "Paremti Echoes Calendar",
   "noLightningWalletFound": "Lightning piniginė nerasta — adresas nukopijuotas: {address}",
-
-  "desktopServiceUnreachableTitle": "Astraea foninė paslauga nepasiekiama",
+  "desktopServiceUnreachableTitle": "Echoes Calendar foninė paslauga nepasiekiama",
   "desktopServiceUnreachableBody": "Darbalaukio programa bendrauja su astraea-service per D-Bus saugojimui, sinchronizavimui ir pranešimams, tačiau nepavyko su ja susisiekti. Jei paleidžiate iš šaltinio kodo, įdiekite ją naudodami:\n\n./scripts/install-dev.sh",
   "retry": "Bandyti dar kartą",
   "calendarsLabel": "Kalendoriai",
@@ -196,7 +177,6 @@
   "localOnlyMode": "Tik vietinis režimas (nėra Nostr tapatybės)",
   "syncStarted": "Sinchronizavimas pradėtas",
   "syncUnavailable": "Sinchronizavimas nepasiekiamas: {error}",
-
   "notSignedIn": "Neprisijungta",
   "signInWithBrowserSubtitle": "Prisijunkite naudodami naršyklę (NIP-07), kad sinchronizuotumėte šį kalendorių per Nostr.",
   "signedInBackgroundSigning": "Prisijungta — pasirašymas fone naudojant deleguotą raktą",
@@ -208,20 +188,16 @@
   "loginSessionExpired": "Ši prisijungimo sesija baigėsi. Bandykite dar kartą.",
   "loginWaitingBody": "Buvo atidarytas naršyklės skirtukas jūsų Nostr tapatybei patvirtinti (NIP-07). Patvirtinkite ten — šis dialogo langas užsidarys automatiškai. Jūsų privataus rakto niekada neprašoma.",
   "openAgain": "Atidaryti dar kartą",
-
   "offlineWillRetry": "Neprisijungęs — bandys dar kartą automatiškai.",
   "upToDate": "Atnaujinta",
   "operationsFailingCount": "{count, plural, one{1 nepavykusi operacija} few{{count} nepavykusios operacijos} other{{count} nepavykusių operacijų}}",
   "pendingCount": "{count, plural, one{1 laukiama} few{{count} laukiama} other{{count} laukiama}}",
   "pendingFailingCount": "{pending}, {failing}",
   "relayStatus": "Relių būsena",
-
   "relaysLabel": "Reliai",
   "relaysConfiguredLabel": "{count, plural, one{1 sukonfigūruotas} few{{count} sukonfigūruoti} other{{count} sukonfigūruotų}}",
   "unencryptedTransport": "Nešifruotas perdavimas",
-
   "couldNotReachService": "Nepavyko susisiekti su astraea-service: {error}",
-
   "inviteSectionTitle": "Dalyviai",
   "inviteButtonLabel": "Pakviesti",
   "noAttendeesYet": "Kol kas niekas nepakviestas",
@@ -243,7 +219,6 @@
   "respondToInvitationFailed": "Nepavyko atsakyti: {error}",
   "invitationAccepted": "Kvietimas priimtas",
   "invitationDeclined": "Kvietimas atmestas",
-
   "accentColorLabel": "Akcentinė spalva",
   "accentNavy": "Tamsiai mėlyna",
   "accentBitcoin": "Bitkoino oranžinė",

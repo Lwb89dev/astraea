@@ -20,7 +20,7 @@
          whole calendar in plaintext — to the user's Google account. Relay
          sync (end-to-end encrypted, user-controlled) is the backup story. -->
     <application
-        android:label="Astraea"
+        android:label="Calendar"
         android:name="${applicationName}"
         android:allowBackup="false"
         android:usesCleartextTraffic="false"

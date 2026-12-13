@@ -31,7 +31,7 @@ a reasonable remediation window before publication.
 
 ## Security boundaries
 
-Astraea encrypts synced event contents, but Nostr does not hide all metadata.
+Echoes Calendar encrypts synced event contents, but Nostr does not hide all metadata.
 Relay operators can still observe the user's IP address, public key, relay
 choice, event kind, timestamps, frequency and approximate payload sizes. Local
 data is protected by the operating-system application sandbox; a rooted or

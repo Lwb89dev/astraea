@@ -1,8 +1,6 @@
 {
   "@@locale": "ro",
-
-  "appTitle": "Astraea",
-
+  "appTitle": "Echoes Calendar",
   "cancel": "Anulează",
   "save": "Salvează",
   "delete": "Șterge",
@@ -10,7 +8,6 @@
   "next": "Următorul",
   "back": "Înapoi",
   "loading": "Se încarcă…",
-
   "settingsTooltip": "Setări",
   "newEventButton": "Eveniment nou",
   "couldNotLoadEvents": "Evenimentele nu au putut fi încărcate:\n{error}",
@@ -24,9 +21,7 @@
   "allDay": "Toată ziua",
   "addAccountToSyncTooltip": "Adaugă un cont Nostr pentru sincronizare",
   "syncNowTooltip": "Sincronizează acum",
-
   "addNostrAccountTitle": "Adaugă un cont Nostr",
-
   "eventNotFound": "Evenimentul nu a fost găsit.",
   "eventAppBarTitle": "Eveniment",
   "editTooltip": "Editează",
@@ -37,7 +32,6 @@
   "notYetSynced": "Încă nesincronizat",
   "deleteEventTitle": "Ștergi evenimentul?",
   "deleteEventBody": "Aceasta elimină evenimentul de pe acest dispozitiv și solicită ștergerea de pe relee.",
-
   "editEventTitle": "Editează evenimentul",
   "newEventTitle": "Eveniment nou",
   "fieldTitle": "Titlu",
@@ -54,7 +48,6 @@
   "locationLabel": "Locație",
   "descriptionLabel": "Descriere",
   "couldNotSaveEvent": "Evenimentul nu a putut fi salvat: {error}",
-
   "recurrenceNone": "Nu se repetă",
   "recurrenceDaily": "Zilnic",
   "recurrenceWeekly": "Săptămânal",
@@ -64,10 +57,9 @@
   "reminderMinutesBefore": "{count} min înainte",
   "reminderHoursBefore": "{count, plural, one{cu 1 oră înainte} few{cu {count} ore înainte} other{cu {count} de ore înainte}}",
   "reminderDaysBefore": "{count, plural, one{cu 1 zi înainte} few{cu {count} zile înainte} other{cu {count} de zile înainte}}",
-
   "getStarted": "Începe",
   "useOffline": "Utilizează offline",
-  "welcomeTitle": "Bine ai venit la Astraea",
+  "welcomeTitle": "Bine ai venit la Echoes Calendar",
   "welcomeSubtitle": "Un calendar privat, offline-first, care îți lasă ție controlul.",
   "featureLocalTitle": "Calendarul tău rămâne pe dispozitivul tău",
   "featureLocalBody": "Creează evenimente, recurențe și mementouri fără cont sau conexiune la internet.",
@@ -76,11 +68,11 @@
   "featureEncryptedTitle": "Întotdeauna criptat înainte de încărcare",
   "featureEncryptedBody": "Conținutul calendarului este criptat integral înainte de a părăsi acest dispozitiv. Operatorii releelor nu îl pot citi.",
   "featureAmberTitle": "Păstrează-ți cheia în Amber",
-  "featureAmberBody": "Pe Android, un semnatar extern poate aproba accesul fără a expune cheia ta privată către Astraea.",
+  "featureAmberBody": "Pe Android, un semnatar extern poate aproba accesul fără a expune cheia ta privată către Echoes Calendar.",
   "featureRemindersTitle": "Mementouri locale private",
   "featureRemindersBody": "Notificările sunt programate de dispozitivul tău și nu depind de un serviciu de calendar în cloud.",
   "connectNostrAccountTitle": "Conectează un cont Nostr",
-  "connectNostrAccountBody": "Acest lucru este necesar doar pentru sincronizarea criptată. Poți folosi Astraea și complet offline.",
+  "connectNostrAccountBody": "Acest lucru este necesar doar pentru sincronizarea criptată. Poți folosi Echoes Calendar și complet offline.",
   "chooseRelaysTitle": "Alege relee pentru sincronizare",
   "chooseRelaysBody": "Releele stochează calendarul tău criptat și îl fac disponibil pe celelalte dispozitive ale tale. Adaugă unul sau mai multe, sau lasă lista goală și configureaz-o mai târziu.",
   "couldNotLoadRelaySettings": "Setările releelor nu au putut fi încărcate: {error}",
@@ -92,7 +84,6 @@
   "removeRelayTooltip": "Elimină releul",
   "invalidRelayUrl": "Introdu o adresă URL wss:// validă (sau ws:// pentru un releu privat).",
   "insecureRelayWarning": "ws:// nu este criptat în timpul transportului — folosește-l doar pentru un releu în care ai încredere.",
-
   "nostrAccountConnected": "Cont Nostr conectat",
   "invalidPrivateKey": "Această cheie privată nu este validă. Verific-o și încearcă din nou.",
   "couldNotSignIn": "Autentificarea a eșuat: {error}",
@@ -102,11 +93,9 @@
   "importExistingKey": "Importă o cheie existentă",
   "privateKeyFieldLabel": "nsec sau cheie privată hexazecimală",
   "importButton": "Importă",
-
   "followDeviceTimezone": "Urmează fusul orar al dispozitivului",
   "searchCityRegion": "Caută un oraș sau o regiune",
   "noMatchingTimezone": "Niciun fus orar corespunzător.",
-
   "settingsTitle": "Setări",
   "couldNotLoadSettings": "Setările nu au putut fi încărcate:\n{error}",
   "sectionAccount": "Cont",
@@ -116,7 +105,6 @@
   "sectionData": "Date",
   "sectionRemindersTimezone": "Mementouri și fus orar",
   "sectionSupport": "Asistență",
-
   "somethingWentWrong": "Ceva a mers greșit: {error}",
   "offlineNoAccount": "Offline — niciun cont",
   "signInToSyncAcrossDevices": "Autentifică-te pentru a sincroniza calendarul criptat între dispozitive.",
@@ -133,7 +121,6 @@
   "nsecWarning": "Oricine deține această cheie controlează contul tău. Nu o distribui niciodată; păstreaz-o într-un manager de parole.",
   "copy": "Copiază",
   "done": "Gata",
-
   "syncNowTitle": "Sincronizează acum",
   "signInToSyncSubtitle": "Autentifică-te pentru a sincroniza calendarul criptat.",
   "addRelayToSyncSubtitle": "Adaugă cel puțin un releu pentru a sincroniza.",
@@ -142,7 +129,6 @@
   "lastSyncedLabel": "Ultima sincronizare {when}",
   "lastSyncFailedLabel": "Ultima sincronizare a eșuat: {error}",
   "pullMergePublish": "Preia, combină și publică evenimentele tale",
-
   "publicRelays": "Relee publice",
   "relaysConfiguredCount": "{count, plural, one{1 configurat} few{{count} configurate} other{{count} de configurate}}",
   "addRelay": "Adaugă releu",
@@ -151,18 +137,16 @@
   "homeRelayBackup": "Releu personal (backup)",
   "homeRelayNotConfigured": "Neconfigurat — un releu personal suplimentar pentru a face backup evenimentelor tale",
   "homeRelayDialogTitle": "Releu personal",
-
   "lightTheme": "Temă deschisă",
-  "darkThemeDefault": "Astraea folosește implicit tema întunecată",
+  "darkThemeDefault": "Echoes Calendar folosește implicit tema întunecată",
   "languageLabel": "Limbă",
   "systemLanguage": "Limba sistemului",
-
   "exportEvents": "Exportă evenimente",
   "exportEventsSubtitle": "Salvează un fișier .ics — opțional protejat prin parolă",
   "importEvents": "Importă evenimente",
-  "importEventsSubtitle": "Dintr-un fișier .ics sau un export criptat Astraea",
+  "importEventsSubtitle": "Dintr-un fișier .ics sau un export criptat Echoes Calendar",
   "encryptExportTitle": "Criptezi acest export?",
-  "encryptExportBody": "Un fișier .ics simplu poate fi deschis de orice aplicație de calendar — și de oricine îl obține. Setează o parolă pentru a-l cripta (doar Astraea va putea să-l reimporte).",
+  "encryptExportBody": "Un fișier .ics simplu poate fi deschis de orice aplicație de calendar — și de oricine îl obține. Setează o parolă pentru a-l cripta (doar Echoes Calendar va putea să-l reimporte).",
   "exportPasswordLabel": "Parolă (lasă gol pentru un .ics simplu)",
   "export": "Exportă",
   "encryptedExportSaved": "Export criptat salvat.",
@@ -176,16 +160,13 @@
   "passwordLabel": "Parolă",
   "wrongPassword": "Parolă incorectă.",
   "invalidEncryptedExport": "Acest export criptat nu este valid.",
-
   "reminders": "Mementouri",
   "scheduleLocalNotifications": "Programează notificări locale pentru mementourile evenimentelor",
   "timezone": "Fus orar",
   "followDeviceTimezoneWithName": "Urmează fusul orar al dispozitivului ({zone})",
-
-  "supportAstraea": "Susține Astraea",
+  "supportAstraea": "Susține Echoes Calendar",
   "noLightningWalletFound": "Nu s-a găsit niciun portofel Lightning — adresa a fost copiată: {address}",
-
-  "desktopServiceUnreachableTitle": "Serviciul de fundal Astraea este indisponibil",
+  "desktopServiceUnreachableTitle": "Serviciul de fundal Echoes Calendar este indisponibil",
   "desktopServiceUnreachableBody": "Aplicația desktop comunică cu astraea-service prin D-Bus pentru stocare, sincronizare și notificări și nu a putut fi contactat. Dacă îl rulezi din sursă, instalează-l cu:\n\n./scripts/install-dev.sh",
   "retry": "Încearcă din nou",
   "calendarsLabel": "Calendare",
@@ -196,7 +177,6 @@
   "localOnlyMode": "Mod doar local (fără identitate Nostr)",
   "syncStarted": "Sincronizare pornită",
   "syncUnavailable": "Sincronizare indisponibilă: {error}",
-
   "notSignedIn": "Neautentificat",
   "signInWithBrowserSubtitle": "Autentifică-te cu browserul tău (NIP-07) pentru a sincroniza acest calendar prin Nostr.",
   "signedInBackgroundSigning": "Autentificat — semnare în fundal printr-o cheie delegată",
@@ -208,20 +188,16 @@
   "loginSessionExpired": "Această sesiune de autentificare a expirat. Încearcă din nou.",
   "loginWaitingBody": "A fost deschisă o filă de browser pentru a confirma identitatea ta Nostr (NIP-07). Aprob-o acolo — această fereastră se închide automat. Cheia ta privată nu este niciodată solicitată.",
   "openAgain": "Deschide din nou",
-
   "offlineWillRetry": "Offline — va reîncerca automat.",
   "upToDate": "Actualizat",
   "operationsFailingCount": "{count, plural, one{1 operațiune eșuată} few{{count} operațiuni eșuate} other{{count} de operațiuni eșuate}}",
   "pendingCount": "{count, plural, one{1 în așteptare} few{{count} în așteptare} other{{count} în așteptare}}",
   "pendingFailingCount": "{pending}, {failing}",
   "relayStatus": "Starea releelor",
-
   "relaysLabel": "Relee",
   "relaysConfiguredLabel": "{count, plural, one{1 configurat} few{{count} configurate} other{{count} de configurate}}",
   "unencryptedTransport": "Transport necriptat",
-
   "couldNotReachService": "Nu s-a putut contacta astraea-service: {error}",
-
   "inviteSectionTitle": "Participanți",
   "inviteButtonLabel": "Invită",
   "noAttendeesYet": "Nimeni nu a fost invitat încă",
@@ -243,7 +219,6 @@
   "respondToInvitationFailed": "Răspunsul nu a putut fi trimis: {error}",
   "invitationAccepted": "Invitație acceptată",
   "invitationDeclined": "Invitație refuzată",
-
   "accentColorLabel": "Culoare de accent",
   "accentNavy": "Bleumarin",
   "accentBitcoin": "Portocaliu Bitcoin",

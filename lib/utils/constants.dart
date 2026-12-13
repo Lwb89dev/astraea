@@ -2,7 +2,7 @@
 class AppConstants {
   AppConstants._();
 
-  static const String appName = 'Astraea';
+  static const String appName = 'Echoes Calendar';
 
   // ---------------------------------------------------------------------
   // Nostr event kinds
@@ -76,7 +76,7 @@ class AppConstants {
 
   /// Identifying agent required by the public Nominatim usage policy.
   static const String geocoderUserAgent =
-      'Astraea/1.1.0 (+https://github.com/Lwb89dev/astraea)';
+      'EchoesCalendar/1.2.0 (+https://github.com/Lwb89dev/astraea)';
 
   // ---------------------------------------------------------------------
   // SharedPreferences keys (non-sensitive settings)

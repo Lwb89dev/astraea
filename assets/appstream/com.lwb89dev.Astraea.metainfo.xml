@@ -3,18 +3,20 @@
   <id>com.lwb89dev.Astraea</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>GPL-3.0-or-later</project_license>
-  <name>Astraea</name>
+  <name>Echoes Calendar</name>
   <summary>Nostr-synced calendar and agenda</summary>
   <summary xml:lang="it">Calendario e agenda sincronizzati via Nostr</summary>
   <description>
     <p>
-      Astraea is an offline-first, privacy-first calendar. Events are stored
+      Echoes Calendar (formerly Astraea) is an offline-first, privacy-first
+      calendar in the Echoes suite. Events are stored
       locally, end-to-end encrypted with your own Nostr key (NIP-44), and
       synchronized through Nostr relays — no account, no server of ours,
       the same calendar on your phone and your desktop.
     </p>
     <p xml:lang="it">
-      Astraea è un calendario offline-first e privacy-first. Gli eventi sono
+      Echoes Calendar (già Astraea) è un calendario offline-first e
+      privacy-first della suite Echoes. Gli eventi sono
       salvati in locale, cifrati end-to-end con la tua chiave Nostr (NIP-44)
       e sincronizzati attraverso i relay Nostr — nessun account, nessun
       nostro server, lo stesso calendario su telefono e desktop.
@@ -51,6 +53,16 @@
     <control>touch</control>
   </supports>
   <releases>
+    <release version="1.2.0" date="2026-12-13">
+      <description>
+        <p>Rebranded from Astraea to Echoes Calendar as part of the unified
+        Echoes suite alongside Echoes Notes and Echoes Tasks, with a new app
+        icon and splash screen matching the Echoes visual language. Also adds
+        "Import from another calendar" (Android system calendars and .ics
+        files, with three ICS import fixes) and 2-hop Web of Trust filtering
+        for incoming Nostr event invites.</p>
+      </description>
+    </release>
     <release version="1.1.0" date="2026-09-29">
       <description>
         <p>The interface follows the Echoes desk: iris and coral replace teal,

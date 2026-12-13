@@ -103,7 +103,7 @@ async fn fire_due_reminders(
             crate::notify::notify(
                 connection,
                 if event.title.is_empty() {
-                    "Astraea"
+                    "Echoes Calendar"
                 } else {
                     &event.title
                 },

@@ -1,10 +1,24 @@
 # Changelog
 
-All notable changes to Astraea are documented here. The format follows
+All notable changes to **Echoes Calendar** (formerly *Astraea*) are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+### Planned
+
+- Final Android application ID and production signing setup.
+- Dedicated production hardening for additional platforms.
+
+## [1.2.0] - 2026-12-13
+
+### Changed
+
+- **Unified Echoes Suite identity**: Renamed the app from **Astraea** to **Echoes Calendar** (launcher label: **Calendar**) to unify the productivity suite alongside **Echoes Notes** and **Echoes Tasks**.
+- **New suite-aligned app icon & splash screen**: Redesigned the icon in the Echoes visual style (layered colored sheets, pearlescent squircle, Echoes rainbow ripple motif, top calendar binding rings, and minimal date grid) with matching adaptive foreground and Android 12 splash screen assets.
+- Updated app titles, launcher labels, widget labels, desktop entries, GNOME extension strings, COSMIC applet header, login bridge page, packaging metadata, onboarding copy, and documentation across all 27 languages.
+- Preserved all Android package identifiers, home-screen widget classes, local storage keys, D-Bus service names, and Nostr/ICS wire formats for seamless in-place upgrades.
 
 ### Added
 
@@ -12,7 +26,6 @@ All notable changes to Astraea are documented here. The format follows
   saved. Only that location text is sent to the geocoder. The coordinates
   stay inside the encrypted event, and on Android Navigate opens Roadstr
   when that app is installed.
-
 - Import from another calendar (Settings, and offered once on a fresh install
   with an empty calendar). On Android it reads the calendars already on the
   phone, which needs the read-only `READ_CALENDAR` permission, asked only when
@@ -33,14 +46,9 @@ All notable changes to Astraea are documented here. The format follows
 - Importing the same calendar from another app twice created every event
   twice. Imported events now keep a stable identity, and a re-import leaves
   alone what you edited and does not bring back what you deleted.
-- Restoring an old Astraea backup could overwrite events you had edited since,
+- Restoring an old Echoes Calendar / Astraea backup could overwrite events you had edited since,
   because the importer stamped every restored event as changed "now". The
   backup's own timestamps are now used, so the newest version wins.
-
-### Planned
-
-- Final Android application ID and production signing setup.
-- Dedicated production hardening for additional platforms.
 
 ## [1.1.0] - 2026-09-29
 

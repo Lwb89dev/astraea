@@ -149,7 +149,7 @@ impl SignerBackend for BrowserNip07Signer {
 
     async fn sign_event(&self, _unsigned: UnsignedEvent) -> Result<Event, SignerError> {
         Err(SignerError::Unavailable(
-            "browser signing requires user interaction; open Astraea to approve pending changes"
+            "browser signing requires user interaction; open Echoes Calendar to approve pending changes"
                 .into(),
         ))
     }
