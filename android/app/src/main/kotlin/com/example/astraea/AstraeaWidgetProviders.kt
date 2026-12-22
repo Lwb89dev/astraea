@@ -3,11 +3,13 @@ package com.example.astraea
 import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.appwidget.AppWidgetProvider
+import android.content.BroadcastReceiver
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -22,20 +24,11 @@ import java.util.Locale
  * The home-screen agenda widgets: daily, weekly and monthly.
  *
  * These are standalone widgets, not shortcuts. Each is drawn natively
- * (RemoteViews + a RemoteViewsFactory backed by [AstraeaWidgetData]) from data
- * the app published earlier, so Android can redraw them by itself — on its
- * periodic tick, when the date changes at midnight, on a timezone change, or
- * after a reboot — while Astraea isn't running.
- *
- * They're interactive, not read-only: the "+" in the header creates an event,
- * and tapping a row opens that event. Both go through home_widget's LAUNCH
- * action carrying an `astraea://…` URI, which the Dart side turns into a screen
- * (see WidgetLaunchHandler).
- *
- * Added the ordinary Android way — long-press the home screen → Widgets — and
- * resizable by long-pressing and dragging the handles (see `resizeMode` and
- * `minResizeWidth`/`minResizeHeight` in the appwidget-info XML). The app has no
- * "add widget" UI.
+ * (RemoteViews + inline [RemoteViews.RemoteCollectionItems] on API 31+ or
+ * [AstraeaWidgetService] on older Android, backed by [AstraeaWidgetData]) from
+ * data the app published earlier, so Android can redraw them by itself — on
+ * its periodic tick, when the date changes at midnight, on a timezone change,
+ * or after a reboot — while Echoes Calendar isn't running.
  */
 abstract class AstraeaWidgetProvider : AppWidgetProvider() {
     companion object {
@@ -44,16 +37,30 @@ abstract class AstraeaWidgetProvider : AppWidgetProvider() {
 
         /**
          * Some third-party AppWidgetHost implementations (observed on
-         * Lawnchair beta) briefly restore a stale cached RemoteViews
-         * snapshot right after a click-triggered update — the header
-         * flashes the correct new text, then reverts to the old one for a
-         * moment, even though the grid (bound separately through
-         * notifyAppWidgetViewDataChanged) already shows the new period.
-         * Nothing in this file ever writes the offset backwards, so a
-         * second, identical update shortly after wins that race on hosts
-         * that do this; it's a harmless no-op everywhere else.
+         * Lawnchair beta) briefly restore a stale cached RemoteViews snapshot
+         * right after a click-triggered update. Keep a single debounced
+         * per-widget reapply so rapid taps cancel stale callbacks rather than
+         * racing each other.
          */
-        private const val STUBBORN_REAPPLY_DELAY_MS = 400L
+        private const val STUBBORN_REAPPLY_DELAY_MS = 350L
+        private val mainHandler = Handler(Looper.getMainLooper())
+        private val pendingReapplies = mutableMapOf<Int, PendingReapply>()
+
+        private data class PendingReapply(
+            val runnable: Runnable,
+            val pendingResult: BroadcastReceiver.PendingResult,
+        )
+
+        private fun cancelPendingReapply(widgetId: Int) {
+            pendingReapplies.remove(widgetId)?.let { old ->
+                mainHandler.removeCallbacks(old.runnable)
+                try {
+                    old.pendingResult.finish()
+                } catch (_: IllegalStateException) {
+                    // Already finished.
+                }
+            }
+        }
     }
 
     /** Which list/grid this widget shows — see [AstraeaWidgetService]. */
@@ -74,10 +81,7 @@ abstract class AstraeaWidgetProvider : AppWidgetProvider() {
     /**
      * How far PREVIOUS/NEXT may move, in this widget's own offset unit
      * (days/weeks/months). Must track HomeWidgetService's cache window
-     * (currently 92 days back, 185 days forward) converted to that unit —
-     * past that, the Flutter side never published data for the period at
-     * all, so the widget would keep "navigating" into a permanently empty
-     * view instead of the empty state actually meaning "no events".
+     * (currently 92 days back, 185 days forward) converted to that unit.
      */
     abstract val maxPastOffset: Int
     abstract val maxFutureOffset: Int
@@ -94,91 +98,110 @@ abstract class AstraeaWidgetProvider : AppWidgetProvider() {
         appWidgetIds: IntArray,
     ) {
         appWidgetIds.forEach { widgetId ->
-            // Persist the widget's current size so the factories (which have
-            // no access to the widget options) can scale their rows too.
-            val options = appWidgetManager.getAppWidgetOptions(widgetId)
-            val landscape = context.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
-            val widthKey = if (landscape) AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH
-                else AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH
-            val heightKey = if (landscape) AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT
-                else AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT
-            val widthDp = options.getInt(widthKey)
-            val heightDp = options.getInt(heightKey)
-            if (widthDp > 0 && heightDp > 0) {
-                AstraeaWidgetData.saveWidgetSize(context, widgetId, widthDp, heightDp)
-            }
-            val scale = AstraeaWidgetData.widgetScale(context, widgetId, baseWidthDp, baseHeightDp)
+            updateSingleWidget(context, appWidgetManager, widgetId)
+        }
+    }
 
-            val views = RemoteViews(context.packageName, layoutId)
-            val offset = AstraeaWidgetData.periodOffset(context, widgetId)
-            val accent = AstraeaWidgetData.widgetAccent(context, widgetId)
-            views.setInt(R.id.widget_add, "setBackgroundResource", accent.addBackground)
-            views.setTextViewText(R.id.widget_header, headerText(offset))
-            views.setTextViewTextSize(R.id.widget_header, TypedValue.COMPLEX_UNIT_SP, 13f * scale)
-            views.setTextViewTextSize(R.id.widget_empty, TypedValue.COMPLEX_UNIT_SP, 12f * scale)
-            applyScale(views, scale)
+    private fun updateSingleWidget(
+        context: Context,
+        appWidgetManager: AppWidgetManager,
+        widgetId: Int,
+    ) {
+        // Persist the widget's current size so the factories (which have
+        // no access to the widget options) can scale their rows too.
+        val options = appWidgetManager.getAppWidgetOptions(widgetId)
+        val landscape = context.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+        val widthKey = if (landscape) AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH
+            else AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH
+        val heightKey = if (landscape) AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT
+            else AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT
+        val widthDp = options.getInt(widthKey)
+        val heightDp = options.getInt(heightKey)
+        if (widthDp > 0 && heightDp > 0) {
+            AstraeaWidgetData.saveWidgetSize(context, widgetId, widthDp, heightDp)
+        }
+        val scale = AstraeaWidgetData.widgetScale(context, widgetId, baseWidthDp, baseHeightDp)
 
-            views.setOnClickPendingIntent(
-                R.id.widget_previous,
-                navigationIntent(context, widgetId, ACTION_PREVIOUS),
+        val views = RemoteViews(context.packageName, layoutId)
+        val offset = AstraeaWidgetData.periodOffset(context, widgetId)
+        val accent = AstraeaWidgetData.widgetAccent(context, widgetId)
+        views.setInt(R.id.widget_add, "setBackgroundResource", accent.addBackground)
+        views.setTextViewText(R.id.widget_header, headerText(offset))
+        views.setTextViewTextSize(R.id.widget_header, TypedValue.COMPLEX_UNIT_SP, 13f * scale)
+        views.setTextViewTextSize(R.id.widget_empty, TypedValue.COMPLEX_UNIT_SP, 12f * scale)
+        applyScale(views, scale)
+
+        views.setOnClickPendingIntent(
+            R.id.widget_previous,
+            navigationIntent(context, widgetId, ACTION_PREVIOUS),
+        )
+        views.setOnClickPendingIntent(
+            R.id.widget_next,
+            navigationIntent(context, widgetId, ACTION_NEXT),
+        )
+
+        // On Android 12+ (API 31+), embed the collection items directly into
+        // the same RemoteViews Parcel as the header text. That makes the month
+        // title and month grid update atomically in a single updateAppWidget()
+        // call, eliminating the split-brain bug where the grid scrolled via
+        // notifyAppWidgetViewDataChanged() while the header stayed on the
+        // previous month.
+        val inlineItems = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            AstraeaWidgetItems.buildCollectionItems(
+                context = context,
+                widgetId = widgetId,
+                widgetType = widgetType,
+                offset = offset,
+                scale = scale,
+                accent = accent,
             )
-            views.setOnClickPendingIntent(
-                R.id.widget_next,
-                navigationIntent(context, widgetId, ACTION_NEXT),
-            )
+        } else {
+            null
+        }
 
-            // Each widget instance needs an intent Android considers distinct,
-            // or they'd all share one factory: the data URI is what makes it so.
+        if (inlineItems != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            views.setRemoteAdapter(collectionViewId, inlineItems)
+        } else {
             val serviceIntent = Intent(context, AstraeaWidgetService::class.java).apply {
                 putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId)
                 putExtra(AstraeaWidgetService.EXTRA_TYPE, widgetType)
                 data = Uri.parse(toUri(Intent.URI_INTENT_SCHEME))
             }
+            @Suppress("DEPRECATION")
             views.setRemoteAdapter(collectionViewId, serviceIntent)
-            views.setEmptyView(collectionViewId, R.id.widget_empty)
+        }
+        views.setEmptyView(collectionViewId, R.id.widget_empty)
 
-            // "+" → new event. A complete URI, so this one can stay immutable.
-            views.setOnClickPendingIntent(
-                R.id.widget_add,
-                HomeWidgetLaunchIntent.getActivity(
-                    context,
-                    MainActivity::class.java,
-                    Uri.parse("${AstraeaWidgetService.URI_SCHEME}://${AstraeaWidgetService.HOST_NEW_EVENT}"),
-                ),
-            )
-
-            // Header (and the empty state behind it) → just open the app.
-            views.setOnClickPendingIntent(
-                R.id.widget_header,
-                HomeWidgetLaunchIntent.getActivity(context, MainActivity::class.java),
-            )
-
-            // Rows → open that event. A collection's children can't hold their
-            // own PendingIntent: they fill in this template, which therefore
-            // must be MUTABLE (home_widget's own helper builds an immutable one,
-            // so this is constructed by hand with the same LAUNCH action its
-            // Dart side listens for). Request code 1, NOT 0: the header's
-            // PendingIntent above uses 0 with a filterEquals-identical intent
-            // (same component + action, both data-less), and the system would
-            // hand back that existing IMMUTABLE record — silently breaking
-            // every row's fill-in. The base intent must also stay data-less:
-            // Intent.fillIn only lets a row set the data URI if the template
-            // didn't set one.
-            val templateIntent = Intent(context, MainActivity::class.java).apply {
-                action = HomeWidgetLaunchIntent.HOME_WIDGET_LAUNCH_ACTION
-            }
-            val template = PendingIntent.getActivity(
+        // "+" → new event. A complete URI, so this one can stay immutable.
+        views.setOnClickPendingIntent(
+            R.id.widget_add,
+            HomeWidgetLaunchIntent.getActivity(
                 context,
-                1,
-                templateIntent,
-                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE,
-            )
-            views.setPendingIntentTemplate(collectionViewId, template)
+                MainActivity::class.java,
+                Uri.parse("${AstraeaWidgetService.URI_SCHEME}://${AstraeaWidgetService.HOST_NEW_EVENT}"),
+            ),
+        )
 
-            appWidgetManager.updateAppWidget(widgetId, views)
-            // The header is part of the RemoteViews, but the rows come from the
-            // factory — it must be told the data changed or it would keep
-            // serving yesterday's list.
+        // Header (and the empty state behind it) → just open the app.
+        views.setOnClickPendingIntent(
+            R.id.widget_header,
+            HomeWidgetLaunchIntent.getActivity(context, MainActivity::class.java),
+        )
+
+        val templateIntent = Intent(context, MainActivity::class.java).apply {
+            action = HomeWidgetLaunchIntent.HOME_WIDGET_LAUNCH_ACTION
+        }
+        val template = PendingIntent.getActivity(
+            context,
+            1,
+            templateIntent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE,
+        )
+        views.setPendingIntentTemplate(collectionViewId, template)
+
+        appWidgetManager.updateAppWidget(widgetId, views)
+        if (inlineItems == null) {
+            @Suppress("DEPRECATION")
             appWidgetManager.notifyAppWidgetViewDataChanged(widgetId, collectionViewId)
         }
     }
@@ -186,8 +209,7 @@ abstract class AstraeaWidgetProvider : AppWidgetProvider() {
     /**
      * Fired by the launcher when the user long-presses and drags the resize
      * handles. Re-running [onUpdate] re-reads the new size, rescales the
-     * header, and its notifyAppWidgetViewDataChanged makes the factory rebuild
-     * the rows at the new scale.
+     * header, and redraws the collection at the new scale.
      */
     override fun onAppWidgetOptionsChanged(
         context: Context,
@@ -202,14 +224,16 @@ abstract class AstraeaWidgetProvider : AppWidgetProvider() {
     /** Drop the persisted size of widgets removed from the home screen. */
     override fun onDeleted(context: Context, appWidgetIds: IntArray) {
         super.onDeleted(context, appWidgetIds)
-        appWidgetIds.forEach { AstraeaWidgetData.clearWidgetSize(context, it) }
+        appWidgetIds.forEach { widgetId ->
+            cancelPendingReapply(widgetId)
+            AstraeaWidgetData.clearWidgetSize(context, widgetId)
+        }
     }
 
     /**
      * Redraws on the broadcasts that invalidate a calendar view but that the
      * app can't announce, because it may well not be running: midnight rollover,
-     * a timezone change, and the manual/periodic update. This is what keeps the
-     * widget correct on its own.
+     * a timezone change, and the manual/periodic update.
      */
     override fun onReceive(context: Context, intent: Intent) {
         super.onReceive(context, intent)
@@ -229,19 +253,38 @@ abstract class AstraeaWidgetProvider : AppWidgetProvider() {
                         minOffset = -maxPastOffset,
                         maxOffset = maxFutureOffset,
                     )
-                    onUpdate(context, manager, intArrayOf(widgetId))
+                    updateSingleWidget(context, manager, widgetId)
 
-                    // See STUBBORN_REAPPLY_DELAY_MS. goAsync() keeps this
-                    // receiver (and the process) alive long enough for the
-                    // delayed re-update to actually run.
+                    // Cancel any stale delayed reapply from an earlier tap on
+                    // the same widget so rapid taps never race or leak goAsync().
+                    cancelPendingReapply(widgetId)
                     val pending = goAsync()
-                    Handler(Looper.getMainLooper()).postDelayed({
+                    val appContext = context.applicationContext
+                    val reapply = Runnable {
+                        pendingReapplies.remove(widgetId)
                         try {
-                            onUpdate(context, manager, intArrayOf(widgetId))
+                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                                // Atomic header + collection reapply (no RemoteViewsService race).
+                                updateSingleWidget(appContext, manager, widgetId)
+                            } else {
+                                // On pre-API 31, update only the header text so we
+                                // don't re-trigger setRemoteAdapter / factory rebind.
+                                val currentOffset = AstraeaWidgetData.periodOffset(appContext, widgetId)
+                                val headerOnly = RemoteViews(appContext.packageName, layoutId).apply {
+                                    setTextViewText(R.id.widget_header, headerText(currentOffset))
+                                }
+                                manager.partiallyUpdateAppWidget(widgetId, headerOnly)
+                            }
                         } finally {
-                            pending.finish()
+                            try {
+                                pending.finish()
+                            } catch (_: IllegalStateException) {
+                                // Already finished.
+                            }
                         }
-                    }, STUBBORN_REAPPLY_DELAY_MS)
+                    }
+                    pendingReapplies[widgetId] = PendingReapply(reapply, pending)
+                    mainHandler.postDelayed(reapply, STUBBORN_REAPPLY_DELAY_MS)
                 }
             }
             Intent.ACTION_DATE_CHANGED,
@@ -288,6 +331,7 @@ class AstraeaDayWidgetProvider : AstraeaWidgetProvider() {
     override fun headerText(offset: Int): String =
         SimpleDateFormat("EEEE d MMMM", Locale.getDefault())
             .format(AstraeaWidgetData.startOfToday(offset).time)
+            .replaceFirstChar { if (it.isLowerCase()) it.titlecase(Locale.getDefault()) else it.toString() }
 }
 
 class AstraeaWeekWidgetProvider : AstraeaWidgetProvider() {
@@ -320,8 +364,9 @@ class AstraeaMonthWidgetProvider : AstraeaWidgetProvider() {
     override val maxFutureOffset = 6
 
     override fun headerText(offset: Int): String =
-        SimpleDateFormat("MMMM y", Locale.getDefault())
+        SimpleDateFormat("LLLL y", Locale.getDefault())
             .format(AstraeaWidgetData.startOfMonth(offset).time)
+            .replaceFirstChar { if (it.isLowerCase()) it.titlecase(Locale.getDefault()) else it.toString() }
 
     private val weekdayIds = intArrayOf(
         R.id.weekday_mon, R.id.weekday_tue, R.id.weekday_wed, R.id.weekday_thu,

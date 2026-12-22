@@ -104,6 +104,21 @@ class NostrService {
     return _nostr.services.bech32.encodePublicKeyToNpub(publicKeyHex);
   }
 
+  /// Decodes a bech32 `npub1…` string to its 64-char lowercase hex public key,
+  /// or returns `null` if [npub] is malformed.
+  String? decodeNpubToHex(String npub) {
+    final trimmed = npub.trim();
+    if (!trimmed.toLowerCase().startsWith('npub1')) return null;
+    try {
+      final hex = _nostr.services.bech32
+          .decodeNpubKeyToPublicKey(trimmed)
+          .toLowerCase();
+      return RegExp(r'^[0-9a-f]{64}$').hasMatch(hex) ? hex : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
   /// Converts a hex private key to its bech32 `nsec` — shown once to a user
   /// who just generated an account so they can back it up. Never logged or
   /// persisted in this form.
@@ -425,6 +440,246 @@ class NostrService {
       );
       return null;
     }
+  }
+
+  /// Fetches the signed-in account's NIP-02 contact list (`kind: 3`) and
+  /// returns up to [maxContacts] unique 64-char lowercase hex pubkeys.
+  Future<List<String>> fetchContactPubkeys({
+    required String publicKeyHex,
+    required List<String> relayUrls,
+    int maxContacts = 500,
+  }) async {
+    final urls = _safeRelayPool([
+      ...relayUrls,
+      ...AppConstants.profileMetadataFallbackRelayUrls,
+    ]);
+    if (urls.isEmpty) return const [];
+    await connectToRelays(urls);
+
+    final events = await _fetchFromRelays(
+      request: NostrRequest(
+        filters: [
+          NostrFilter(
+            authors: [publicKeyHex],
+            kinds: const [AppConstants.contactListKind],
+            limit: 5,
+          ),
+        ],
+      ),
+      relayUrls: urls,
+      timeout: AppConstants.personSearchTimeout,
+    );
+    final authentic = events
+        .where(
+          (event) => isAuthenticNostrEvent(
+            event,
+            expectedAuthor: publicKeyHex,
+            expectedKind: AppConstants.contactListKind,
+          ),
+        )
+        .toList();
+    if (authentic.isEmpty) return const [];
+
+    final epoch = DateTime.fromMillisecondsSinceEpoch(0);
+    final latest = authentic.reduce(
+      (a, b) => (a.createdAt ?? epoch).isAfter(b.createdAt ?? epoch) ? a : b,
+    );
+    final hexPattern = RegExp(r'^[0-9a-f]{64}$');
+    final contacts = <String>{};
+    for (final tag in latest.tags ?? const <List<String>>[]) {
+      if (tag.length < 2 || tag[0] != 'p') continue;
+      final candidate = tag[1].trim().toLowerCase();
+      if (hexPattern.hasMatch(candidate)) {
+        contacts.add(candidate);
+        if (contacts.length >= maxContacts) break;
+      }
+    }
+    return contacts.toList(growable: false);
+  }
+
+  /// Fetches `kind: 0` profiles for a batch of [pubkeysHex]. Relays are
+  /// untrusted, so every event is verified with [isAuthenticNostrEvent] and
+  /// restricted to the requested pubkey set; newest per author wins.
+  Future<Map<String, NostrProfile>> fetchProfilesMetadata({
+    required List<String> pubkeysHex,
+    required List<String> relayUrls,
+  }) async {
+    final unique = pubkeysHex
+        .map((p) => p.trim().toLowerCase())
+        .where((p) => RegExp(r'^[0-9a-f]{64}$').hasMatch(p))
+        .toSet()
+        .toList(growable: false);
+    if (unique.isEmpty) return const {};
+
+    final urls = _safeRelayPool([
+      ...relayUrls,
+      ...AppConstants.profileMetadataFallbackRelayUrls,
+    ]);
+    if (urls.isEmpty) return const {};
+    await connectToRelays(urls);
+
+    final requested = unique.toSet();
+    final newestByPubkey = <String, NostrEvent>{};
+    for (var i = 0; i < unique.length; i += 100) {
+      final chunk = unique.sublist(
+        i,
+        i + 100 > unique.length ? unique.length : i + 100,
+      );
+      final rawEvents = await _fetchFromRelays(
+        request: NostrRequest(
+          filters: [
+            NostrFilter(authors: chunk, kinds: const [0], limit: chunk.length),
+          ],
+        ),
+        relayUrls: urls,
+        timeout: AppConstants.personSearchTimeout,
+      );
+      for (final raw in rawEvents) {
+        final author = raw.pubkey.toLowerCase();
+        if (!requested.contains(author)) continue;
+        if (!isAuthenticNostrEvent(
+          raw,
+          expectedAuthor: author,
+          expectedKind: 0,
+        )) {
+          continue;
+        }
+        _keepNewest(newestByPubkey, author, raw);
+      }
+    }
+
+    final profiles = <String, NostrProfile>{};
+    for (final entry in newestByPubkey.entries) {
+      final parsed = _parseKind0Profile(entry.key, entry.value);
+      if (parsed != null) profiles[entry.key] = parsed;
+    }
+    return profiles;
+  }
+
+  /// Searches the Nostr network for `kind: 0` profiles matching [query] via
+  /// NIP-50 (`search` filter). Every returned event is verified with
+  /// [isAuthenticNostrEvent] before parsing; newest per author wins.
+  Future<List<NostrProfile>> searchProfilesNip50({
+    required String query,
+    required List<String> relayUrls,
+    int limit = 20,
+  }) async {
+    final trimmed = query.trim();
+    if (trimmed.isEmpty) return const [];
+    final urls = _safeRelayPool([
+      ...AppConstants.nip50SearchRelayUrls,
+      ...relayUrls,
+    ]);
+    if (urls.isEmpty) return const [];
+    await connectToRelays(urls);
+
+    final rawEvents = await _fetchFromRelays(
+      request: NostrRequest(
+        filters: [
+          NostrFilter(kinds: const [0], search: trimmed, limit: limit),
+        ],
+      ),
+      relayUrls: urls,
+      timeout: AppConstants.personSearchTimeout,
+    );
+
+    final newestByPubkey = <String, NostrEvent>{};
+    for (final raw in rawEvents) {
+      final author = raw.pubkey.toLowerCase();
+      if (!isAuthenticNostrEvent(
+        raw,
+        expectedAuthor: author,
+        expectedKind: 0,
+      )) {
+        continue;
+      }
+      _keepNewest(newestByPubkey, author, raw);
+    }
+
+    final profiles = <NostrProfile>[];
+    for (final entry in newestByPubkey.entries) {
+      final parsed = _parseKind0Profile(entry.key, entry.value);
+      if (parsed != null) profiles.add(parsed);
+    }
+    return profiles;
+  }
+
+  /// Publishes an ADR-007 encrypted event invitation (`kind: 30078`,
+  /// `d: astraea-invite:v1:<eventId>`, `p`-tagged to [recipientPubkeyHex]),
+  /// NIP-44 encrypted directly to [recipientPubkeyHex] so only the organizer
+  /// and invitee can read it. Sent strictly to [relayUrls] configured by the
+  /// user.
+  Future<String> publishEventInvite({
+    required User author,
+    required Event event,
+    required String recipientPubkeyHex,
+    required List<String> relayUrls,
+  }) async {
+    developer.log(
+      'NostrService.publishEventInvite called: event=${event.id}',
+      name: 'NostrService',
+    );
+    if (relayUrls.isEmpty) throw StateError('No relay configured.');
+    final recipient = recipientPubkeyHex.trim().toLowerCase();
+    if (!RegExp(r'^[0-9a-f]{64}$').hasMatch(recipient)) {
+      throw ArgumentError.value(
+        recipientPubkeyHex,
+        'recipientPubkeyHex',
+        'Invalid recipient public key.',
+      );
+    }
+    await connectToRelays(relayUrls);
+
+    final payload = <String, dynamic>{
+      '_astraeaInvite': 'invite',
+      'eventId': event.id,
+      'title': event.title,
+      'description': event.description,
+      if (event.location != null && event.location!.isNotEmpty)
+        'location': event.location,
+      'startTimeUtc': event.startTimeUtc.toUtc().toIso8601String(),
+      'endTimeUtc': event.endTimeUtc.toUtc().toIso8601String(),
+      'timezone': event.timezone,
+      'isAllDay': event.isAllDay,
+    };
+    final ciphertext = await _encryptTo(author, recipient, jsonEncode(payload));
+    final signed = await _signEvent(
+      author: author,
+      kind: AppConstants.calendarEventKind,
+      tags: [
+        ['d', '${AppConstants.inviteDTagPrefix}${event.id}'],
+        ['p', recipient],
+      ],
+      content: ciphertext,
+      createdAt: DateTime.now().toUtc(),
+    );
+    await _sendToAtLeastOneRelay(signed, relayUrls);
+    return signed.id!;
+  }
+
+  NostrProfile? _parseKind0Profile(String pubkeyHex, NostrEvent raw) {
+    final content = raw.content;
+    if (content == null || content.isEmpty || content.length > 65536) {
+      return null;
+    }
+    try {
+      final decoded = jsonDecode(content);
+      if (decoded is! Map<String, dynamic>) return null;
+      return NostrProfile.fromMetadataJson(pubkeyHex, decoded);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  List<String> _safeRelayPool(Iterable<String> candidates) {
+    final valid = <String>{};
+    for (final raw in candidates) {
+      final normalized = normalizeRelayUrl(raw);
+      if (normalized != null && normalized.length <= 2048) {
+        valid.add(normalized);
+      }
+    }
+    return valid.toList(growable: false);
   }
 
   /// Encrypts [event]'s JSON (NIP-44 self-encryption), signs it as a
@@ -995,11 +1250,19 @@ class NostrService {
   // Encryption / signing (local key vs Amber)
   // -------------------------------------------------------------------
 
-  /// NIP-44 self-encryption of [plaintext] for [author], routed to whichever
-  /// backend holds the account key. One switch over every login method, so a
-  /// future mode cannot be forgotten here: the analyzer flags a non-exhaustive
-  /// switch.
-  Future<String> _encrypt(User author, String plaintext) {
+  /// NIP-44 self-encryption of [plaintext] for [author].
+  Future<String> _encrypt(User author, String plaintext) =>
+      _encryptTo(author, author.publicKeyHex, plaintext);
+
+  /// NIP-44 encryption of [plaintext] from [author] to [recipientPublicKeyHex],
+  /// routed to whichever backend holds the account key. One switch over every
+  /// login method, so a future mode cannot be forgotten here: the analyzer
+  /// flags a non-exhaustive switch.
+  Future<String> _encryptTo(
+    User author,
+    String recipientPublicKeyHex,
+    String plaintext,
+  ) {
     switch (author.loginMethod) {
       case LoginMethod.importedKey:
       case LoginMethod.generatedKey:
@@ -1007,25 +1270,29 @@ class NostrService {
           CryptoUtils.encryptNip44(
             plaintext: plaintext,
             privateKeyHex: _requireLocalKey(author),
-            recipientPublicKeyHex: author.publicKeyHex,
+            recipientPublicKeyHex: recipientPublicKeyHex,
           ),
         );
       case LoginMethod.amber:
-        return _amberEncrypt(author, plaintext);
+        return _amberEncrypt(author, recipientPublicKeyHex, plaintext);
       case LoginMethod.remoteSigner:
         return _requireRemoteSigner().nip44Encrypt(
-          peerPubkeyHex: author.publicKeyHex,
+          peerPubkeyHex: recipientPublicKeyHex,
           plaintext: plaintext,
         );
     }
   }
 
-  Future<String> _amberEncrypt(User author, String plaintext) async {
+  Future<String> _amberEncrypt(
+    User author,
+    String recipientPublicKeyHex,
+    String plaintext,
+  ) async {
     final result = await _awaitAmber(
       _amber.nip44Encrypt(
         plaintext: plaintext,
         currentUser: author.npub,
-        pubKey: author.publicKeyHex,
+        pubKey: recipientPublicKeyHex,
       ),
     );
     final encrypted = (result['signature'] as String?) ?? '';
@@ -1037,7 +1304,14 @@ class NostrService {
 
   /// Counterpart of [_encrypt]. Returns the plaintext; the caller decides what
   /// to do with a failure.
-  Future<String> _decrypt(User author, String ciphertext) {
+  Future<String> _decrypt(User author, String ciphertext) =>
+      _decryptFrom(author, author.publicKeyHex, ciphertext);
+
+  Future<String> _decryptFrom(
+    User author,
+    String senderPublicKeyHex,
+    String ciphertext,
+  ) {
     switch (author.loginMethod) {
       case LoginMethod.importedKey:
       case LoginMethod.generatedKey:
@@ -1045,25 +1319,29 @@ class NostrService {
           CryptoUtils.decryptNip44(
             ciphertext: ciphertext,
             privateKeyHex: _requireLocalKey(author),
-            senderPublicKeyHex: author.publicKeyHex,
+            senderPublicKeyHex: senderPublicKeyHex,
           ),
         );
       case LoginMethod.amber:
-        return _amberDecrypt(author, ciphertext);
+        return _amberDecrypt(author, senderPublicKeyHex, ciphertext);
       case LoginMethod.remoteSigner:
         return _requireRemoteSigner().nip44Decrypt(
-          peerPubkeyHex: author.publicKeyHex,
+          peerPubkeyHex: senderPublicKeyHex,
           ciphertext: ciphertext,
         );
     }
   }
 
-  Future<String> _amberDecrypt(User author, String ciphertext) async {
+  Future<String> _amberDecrypt(
+    User author,
+    String senderPublicKeyHex,
+    String ciphertext,
+  ) async {
     final result = await _awaitAmber(
       _amber.nip44Decrypt(
         ciphertext: ciphertext,
         currentUser: author.npub,
-        pubKey: author.publicKeyHex,
+        pubKey: senderPublicKeyHex,
       ),
     );
     final decrypted = result['signature'] as String?;
@@ -1221,6 +1499,7 @@ class NostrService {
   Future<List<NostrEvent>> _fetchFromRelays({
     required NostrRequest request,
     required List<String> relayUrls,
+    Duration timeout = AppConstants.syncEoseTimeout,
   }) async {
     if (relayUrls.isEmpty) return const [];
     _validateRelayUrls(relayUrls);
@@ -1261,10 +1540,7 @@ class NostrService {
     });
 
     try {
-      await finished.future.timeout(
-        AppConstants.syncEoseTimeout,
-        onTimeout: () {},
-      );
+      await finished.future.timeout(timeout, onTimeout: () {});
     } finally {
       await listener.cancel();
       subscription.close();

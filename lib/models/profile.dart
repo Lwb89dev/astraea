@@ -9,6 +9,7 @@ class NostrProfile {
   final String publicKeyHex;
   final String? name;
   final String? displayName;
+  final String? nip05;
   final String? picture;
   final String? about;
 
@@ -16,6 +17,7 @@ class NostrProfile {
     required this.publicKeyHex,
     this.name,
     this.displayName,
+    this.nip05,
     this.picture,
     this.about,
   });
@@ -40,12 +42,18 @@ class NostrProfile {
     String publicKeyHex,
     Map<String, dynamic> json,
   ) {
+    String? str(String key) {
+      final value = json[key];
+      return value is String ? value : null;
+    }
+
     return NostrProfile(
       publicKeyHex: publicKeyHex,
-      name: json['name'] as String?,
-      displayName: json['display_name'] as String?,
-      picture: json['picture'] as String?,
-      about: json['about'] as String?,
+      name: str('name'),
+      displayName: str('display_name'),
+      nip05: str('nip05'),
+      picture: str('picture'),
+      about: str('about'),
     );
   }
 
@@ -55,6 +63,7 @@ class NostrProfile {
     'publicKeyHex': publicKeyHex,
     'name': name,
     'displayName': displayName,
+    if (nip05 != null) 'nip05': nip05,
     'picture': picture,
     'about': about,
   };
@@ -64,6 +73,7 @@ class NostrProfile {
       publicKeyHex: json['publicKeyHex'] as String,
       name: json['name'] as String?,
       displayName: json['displayName'] as String?,
+      nip05: json['nip05'] as String?,
       picture: json['picture'] as String?,
       about: json['about'] as String?,
     );

@@ -7,6 +7,7 @@ import '../providers/events_provider.dart';
 import '../utils/event_color.dart';
 import '../utils/formatter.dart';
 import 'event_editor_screen.dart';
+import 'widgets/attendee_picker.dart';
 import 'widgets/place_location.dart';
 import '../widgets/astraea_ui.dart';
 
@@ -104,6 +105,8 @@ class EventDetailsScreen extends ConsumerWidget {
                       )
                       .join(', '),
                 ),
+              if (event.attendees.isNotEmpty)
+                AttendeesDetailSection(attendees: event.attendees),
               if (event.description.isNotEmpty) ...[
                 const SizedBox(height: 12),
                 Text(

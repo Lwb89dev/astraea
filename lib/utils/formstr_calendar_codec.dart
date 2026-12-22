@@ -285,6 +285,13 @@ class FormstrCalendarCodec {
     }
 
     tags.add(['p', authorPubkeyHex]);
+    final seenPubkeys = <String>{authorPubkeyHex.toLowerCase()};
+    for (final attendee in event.attendees) {
+      final pk = attendee.pubkeyHex.toLowerCase();
+      if (seenPubkeys.add(pk)) {
+        tags.add(['p', pk]);
+      }
+    }
     return tags;
   }
 

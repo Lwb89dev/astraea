@@ -3,6 +3,7 @@ import 'dart:developer' as developer;
 import 'package:uuid/uuid.dart';
 
 import '../models/app_settings.dart';
+import '../models/event_attendee.dart';
 import '../models/event_model.dart';
 import '../models/user_model.dart';
 import '../utils/constants.dart';
@@ -98,6 +99,13 @@ class CalendarSyncService {
         name: 'CalendarSyncService',
       );
     }
+
+    // Best-effort encrypted ADR-007 invites for newly added attendees.
+    saved = await _sendPendingInvites(
+      event: saved,
+      author: author,
+      relayUrls: relays,
+    );
 
     await _localStorage.saveEvent(saved);
   }
@@ -400,6 +408,11 @@ class CalendarSyncService {
                 name: 'CalendarSyncService',
               );
             }
+            saved = await _sendPendingInvites(
+              event: saved,
+              author: author,
+              relayUrls: relays,
+            );
             await _localStorage.saveEvent(saved);
             existingById[local.id] = saved;
           }
@@ -446,6 +459,27 @@ class CalendarSyncService {
           'Formstr backfill skipped for ${local.id}: $e',
           name: 'CalendarSyncService',
         );
+      }
+    }
+
+    // 4b. Retry any pending attendee invites on already-synced local events
+    //     (e.g. if an invite failed earlier while offline).
+    for (final local in existingById.values.toList()) {
+      if (local.deleted || !local.synced) continue;
+      final owner = local.syncOwnerPubkey;
+      if (owner != null && owner != author.publicKeyHex) continue;
+      final hasUnsent = local.attendees.any(
+        (a) => a.inviteSentAt == null && a.pubkeyHex != author.publicKeyHex,
+      );
+      if (!hasUnsent) continue;
+      final updated = await _sendPendingInvites(
+        event: local,
+        author: author,
+        relayUrls: relays,
+      );
+      if (!identical(updated, local)) {
+        await _localStorage.saveEvent(updated);
+        existingById[local.id] = updated;
       }
     }
 
@@ -715,4 +749,41 @@ class CalendarSyncService {
   bool _isStrictlyNewerSecond(DateTime a, DateTime b) =>
       a.toUtc().millisecondsSinceEpoch ~/ 1000 >
       b.toUtc().millisecondsSinceEpoch ~/ 1000;
+
+  /// Best-effort publishes ADR-007 encrypted event invites for attendees whose
+  /// invite has not yet been delivered (`inviteSentAt == null`). Never throws
+  /// so an invite error cannot block calendar event sync.
+  Future<Event> _sendPendingInvites({
+    required Event event,
+    required User author,
+    required List<String> relayUrls,
+  }) async {
+    if (event.attendees.isEmpty || relayUrls.isEmpty) return event;
+    var anySent = false;
+    final updated = <EventAttendee>[];
+    for (final attendee in event.attendees) {
+      if (attendee.inviteSentAt != null ||
+          attendee.pubkeyHex == author.publicKeyHex) {
+        updated.add(attendee);
+        continue;
+      }
+      try {
+        await _nostr.publishEventInvite(
+          author: author,
+          event: event,
+          recipientPubkeyHex: attendee.pubkeyHex,
+          relayUrls: relayUrls,
+        );
+        updated.add(attendee.copyWith(inviteSentAt: DateTime.now().toUtc()));
+        anySent = true;
+      } catch (e) {
+        developer.log(
+          'Event invite skipped for ${event.id}: $e',
+          name: 'CalendarSyncService',
+        );
+        updated.add(attendee);
+      }
+    }
+    return anySent ? event.copyWith(attendees: updated) : event;
+  }
 }

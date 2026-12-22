@@ -157,6 +157,7 @@ class AuthNotifier extends AsyncNotifier<User?> {
   Future<void> logout() async {
     developer.log('AuthNotifier.logout called', name: 'AuthNotifier');
     await ref.read(nostrServiceProvider).disconnectRemoteSigner();
+    ref.read(nostrPersonSearchServiceProvider).clearCache();
     await ref.read(localStorageServiceProvider).clearSession();
     await ref.read(fileCacheServiceProvider).clear();
     state = const AsyncData(null);

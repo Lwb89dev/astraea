@@ -7,6 +7,7 @@ import '../services/export_encryption_service.dart';
 import '../services/file_cache_service.dart';
 import '../services/home_widget_service.dart';
 import '../services/local_storage_service.dart';
+import '../services/nostr_person_search_service.dart';
 import '../services/notification_service.dart';
 import '../services/nostr_service.dart';
 
@@ -39,6 +40,14 @@ final deviceCalendarServiceProvider = Provider<DeviceCalendarService>((ref) {
 
 final nostrServiceProvider = Provider<NostrService>((ref) {
   return NostrService();
+});
+
+final nostrPersonSearchServiceProvider = Provider<NostrPersonSearchService>((
+  ref,
+) {
+  return NostrPersonSearchService(
+    nostrService: ref.watch(nostrServiceProvider),
+  );
 });
 
 final notificationServiceProvider = Provider<NotificationService>((ref) {

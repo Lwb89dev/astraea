@@ -11,6 +11,20 @@ All notable changes to **Echoes Calendar** (formerly *Astraea*) are documented h
 - Final Android application ID and production signing setup.
 - Dedicated production hardening for additional platforms.
 
+## [1.3.0] - 2026-12-22
+
+### Added
+
+- **Event attendee invitations with automatic Nostr network search**:
+  - Invite Nostr contacts directly while creating or editing an event, and view invited attendees on the event details screen.
+  - Supports looking up people by **`npub` / hex public key** (instant local decoding with `kind: 0` profile enrichment), **NIP-05 identifier** (`name@domain`, SSRF-hardened HTTPS `.well-known/nostr.json` lookup with explicit recipient key confirmation), and **username / handle** (automatic debounced search across your NIP-02 contact list `kind: 3` and NIP-50 search relays, ranked with contacts and exact matches first).
+  - Publishes end-to-end NIP-44 encrypted invitations (`kind: 30078`, `astraea-invite:v1:<eventId>`) to your configured relays across local key, Amber (NIP-55), and remote signer (NIP-46) sessions, and includes attendee `p` tags inside encrypted Formstr private events (`kind: 32678`).
+
+### Fixed
+
+- **Android home-screen month widget header desync**: Navigating between months on the monthly home-screen widget could scroll the day grid while leaving the month title stuck on the previous month. On Android 12+ (API 31+), the header and month grid are now delivered atomically in a single `RemoteViews` via `RemoteCollectionItems`; on older Android versions, delayed header refreshes use `partiallyUpdateAppWidget` with per-widget debouncing and synchronous offset persistence.
+- **Formstr metadata preservation on edit**: Editing an existing Formstr-linked event now preserves its `formstrViewKey`, `formstrEventId`, and `formstrCalendarId` metadata.
+
 ## [1.2.1] - 2026-12-13
 
 ### Added

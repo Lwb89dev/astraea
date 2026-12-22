@@ -147,10 +147,14 @@ object AstraeaWidgetData {
      * not a generic constant, since day/week/month each interpret this
      * offset in a different unit.
      */
-    fun changePeriodOffset(context: Context, widgetId: Int, delta: Int, minOffset: Int, maxOffset: Int) {
+    fun changePeriodOffset(context: Context, widgetId: Int, delta: Int, minOffset: Int, maxOffset: Int): Int {
         val prefs = context.getSharedPreferences(STATE_PREFS, Context.MODE_PRIVATE)
         val current = prefs.getInt("offset_$widgetId", 0)
-        prefs.edit().putInt("offset_$widgetId", (current + delta).coerceIn(minOffset, maxOffset)).apply()
+        val next = (current + delta).coerceIn(minOffset, maxOffset)
+        // commit() guarantees synchronous persistence before onUpdate or a
+        // RemoteViewsService binder callback reads the new offset.
+        prefs.edit().putInt("offset_$widgetId", next).commit()
+        return next
     }
 
     /** This widget instance's theme (see [WidgetAccent]); BITCOIN until chosen. */

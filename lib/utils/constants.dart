@@ -30,6 +30,10 @@ class AppConstants {
   static const int nip52DateEventKind = 31922;
   static const int nip52TimeEventKind = 31923;
 
+  /// NIP-02 contact list (follows) kind, used to surface followed contacts
+  /// first when searching for someone to invite to an event.
+  static const int contactListKind = 3;
+
   /// NIP-09 event deletion request kind, used to retract a calendar event
   /// from the relays. Relays may ignore deletion requests, so deletion is
   /// also tracked with a local `deleted` flag (see [CalendarSyncService]).
@@ -41,6 +45,10 @@ class AppConstants {
   /// sharing the same keypair. Full tag remains `epochs:<event-uuid>` for
   /// wire compatibility with calendars created before the Astraea rename.
   static const String dTagPrefix = 'epochs:';
+
+  /// `d`-tag prefix for ADR-007 encrypted event invites (`kind: 30078`,
+  /// `p`-tagged to the invitee, NIP-44 encrypted to the invitee's pubkey).
+  static const String inviteDTagPrefix = 'astraea-invite:v1:';
 
   // ---------------------------------------------------------------------
   // Default relays
@@ -81,6 +89,14 @@ class AppConstants {
     'wss://purplepag.es',
   ];
 
+  /// Public Nostr relays that implement NIP-50 (`search` filter on `kind: 0`
+  /// profiles) for finding invitees by username or NIP-05 handle.
+  static const List<String> nip50SearchRelayUrls = [
+    'wss://relay.nostr.band',
+    'wss://search.nos.today',
+    'wss://relay.primal.net',
+  ];
+
   /// The developer's Lightning address, offered in Settings > Support.
   static const String lightningAddress = 'lwb89@blink.sv';
 
@@ -91,7 +107,7 @@ class AppConstants {
 
   /// Identifying agent required by the public Nominatim usage policy.
   static const String geocoderUserAgent =
-      'EchoesCalendar/1.2.1 (+https://github.com/Lwb89dev/astraea)';
+      'EchoesCalendar/1.3.0 (+https://github.com/Lwb89dev/astraea)';
 
   // ---------------------------------------------------------------------
   // SharedPreferences keys (non-sensitive settings)
@@ -174,6 +190,10 @@ class AppConstants {
   /// relay's EOSE ("end of stored events"), after which we treat the
   /// initial fetch as complete even if a slow relay never sent EOSE.
   static const Duration syncEoseTimeout = Duration(seconds: 10);
+
+  /// Shorter timeout for interactive Nostr profile / NIP-50 searches so typing
+  /// a username in the invite picker stays responsive even if one relay stalls.
+  static const Duration personSearchTimeout = Duration(seconds: 4);
 
   /// Upper bound on how long we wait for a NIP-46 remote signer to answer one
   /// request. Generous on purpose: a bunker typically has to wake the user's

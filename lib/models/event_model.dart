@@ -1,3 +1,4 @@
+import 'event_attendee.dart';
 import 'event_place.dart';
 import 'reminder_model.dart';
 
@@ -71,6 +72,9 @@ class Event {
   /// and on events whose location text changed after a previous resolution.
   final EventPlace? place;
 
+  /// Invited Nostr attendees (kept inside the encrypted event payload).
+  final List<EventAttendee> attendees;
+
   /// Whether the latest local version has been published to the relays.
   final bool synced;
 
@@ -119,6 +123,7 @@ class Event {
     this.color = '0xFF2196F3',
     this.location,
     this.place,
+    this.attendees = const [],
     this.synced = false,
     this.nostrEventId,
     this.syncOwnerPubkey,
@@ -147,6 +152,7 @@ class Event {
     bool clearLocation = false,
     EventPlace? place,
     bool clearPlace = false,
+    List<EventAttendee>? attendees,
     bool? synced,
     String? nostrEventId,
     String? syncOwnerPubkey,
@@ -172,6 +178,7 @@ class Event {
       color: color ?? this.color,
       location: clearLocation ? null : (location ?? this.location),
       place: clearPlace ? null : (place ?? this.place),
+      attendees: attendees ?? this.attendees,
       synced: synced ?? this.synced,
       nostrEventId: nostrEventId ?? this.nostrEventId,
       syncOwnerPubkey: syncOwnerPubkey ?? this.syncOwnerPubkey,
@@ -205,6 +212,8 @@ class Event {
     'color': color,
     'location': location,
     if (place != null) 'place': place!.toJson(),
+    if (attendees.isNotEmpty)
+      'attendees': attendees.map((a) => a.toJson()).toList(),
     'synced': synced,
     'nostrEventId': nostrEventId,
     'syncOwnerPubkey': syncOwnerPubkey,
@@ -240,6 +249,10 @@ class Event {
       color: json['color'] as String? ?? '0xFF2196F3',
       location: json['location'] as String?,
       place: EventPlace.tryParse(json['place']),
+      attendees: (json['attendees'] as List<dynamic>? ?? const [])
+          .map(EventAttendee.tryParse)
+          .whereType<EventAttendee>()
+          .toList(),
       synced: json['synced'] as bool? ?? false,
       nostrEventId: json['nostrEventId'] as String?,
       syncOwnerPubkey: json['syncOwnerPubkey'] as String?,

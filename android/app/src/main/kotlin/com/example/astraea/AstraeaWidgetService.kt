@@ -9,6 +9,7 @@ import android.util.TypedValue
 import android.view.View
 import android.widget.RemoteViews
 import android.widget.RemoteViewsService
+import androidx.annotation.RequiresApi
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Locale
@@ -17,15 +18,13 @@ import java.util.Locale
  * Feeds the widgets' collection views. One service serves all three widget
  * types, selected by [EXTRA_TYPE] on the intent.
  *
- * Everything here runs without the app: rows are built from the cached
- * occurrences ([AstraeaWidgetData]) and the current date — and the widget's
- * current size, for text scaling — are read at
- * [RemoteViewsFactory.onDataSetChanged] time, so a widget Android redraws after
- * midnight or a resize is correct by itself.
- *
- * Rows are tappable: each fills in the provider's pending-intent template with
- * an `astraea://event?id=…` URI, which the Dart side routes to that event's
- * details screen.
+ * On Android 12+ (API 31+), [AstraeaWidgetItems.buildCollectionItems] builds
+ * the exact same item RemoteViews inline so [AstraeaWidgetProvider] can attach
+ * them atomically to the same RemoteViews as the header — eliminating the
+ * header/grid desync race between `updateAppWidget` and
+ * `notifyAppWidgetViewDataChanged`. Pre-API 31 devices (and oversized
+ * day/week lists above [AstraeaWidgetItems.MAX_INLINE_ITEMS]) continue to use
+ * this RemoteViewsService transparently.
  */
 class AstraeaWidgetService : RemoteViewsService() {
     companion object {
@@ -50,6 +49,178 @@ class AstraeaWidgetService : RemoteViewsService() {
             TYPE_MONTH -> MonthGridFactory(applicationContext, widgetId)
             else -> DayAgendaFactory(applicationContext, widgetId)
         }
+    }
+}
+
+/**
+ * Shared item builders used by both the inline API 31+ [RemoteViews.RemoteCollectionItems]
+ * path and the legacy [RemoteViewsService.RemoteViewsFactory] path so every
+ * widget renders identically regardless of Android version.
+ */
+internal object AstraeaWidgetItems {
+    /**
+     * Keep inline RemoteCollectionItems comfortably below the Binder transaction
+     * limit. Month grids always have 28–42 cells, so they always take the
+     * atomic inline path; day/week lists with more than 60 events fall back to
+     * [AstraeaWidgetService].
+     */
+    const val MAX_INLINE_ITEMS = 60
+
+    /** [day] is null for the blank leading/trailing cells around the month. */
+    data class MonthCell(val day: Int?, val isToday: Boolean, val firstEventId: String?)
+
+    /**
+     * Encodes the period [offset] into every collection item's id so two
+     * consecutive periods with identical item counts (e.g. two 35-cell months)
+     * never collide in the host's adapter cache.
+     */
+    fun itemId(offset: Int, position: Int): Long =
+        ((offset.toLong() + 10_000L) shl 16) or (position.toLong() and 0xFFFFL)
+
+    fun dayRows(context: Context, offset: Int): List<WidgetEvent> =
+        AstraeaWidgetData.eventsOn(
+            AstraeaWidgetData.loadEvents(context),
+            AstraeaWidgetData.startOfToday(offset),
+        )
+
+    fun weekRows(context: Context, offset: Int): List<WidgetEvent> {
+        val start = AstraeaWidgetData.startOfWeek(offset)
+        val end = (start.clone() as Calendar).apply { add(Calendar.DAY_OF_YEAR, 7) }
+        return AstraeaWidgetData.eventsBetween(AstraeaWidgetData.loadEvents(context), start, end)
+    }
+
+    fun monthCells(context: Context, offset: Int): List<MonthCell> {
+        val events = AstraeaWidgetData.loadEvents(context)
+        val monthStart = AstraeaWidgetData.startOfMonth(offset)
+        val today = Calendar.getInstance()
+        val isCurrentMonth = monthStart.get(Calendar.MONTH) == today.get(Calendar.MONTH) &&
+            monthStart.get(Calendar.YEAR) == today.get(Calendar.YEAR)
+        val daysInMonth = monthStart.getActualMaximum(Calendar.DAY_OF_MONTH)
+        // Blank cells before the 1st, with the week starting on Monday.
+        val leading = (monthStart.get(Calendar.DAY_OF_WEEK) + 5) % 7
+
+        val firstEventByDay = mutableMapOf<Int, String>()
+        for (day in 1..daysInMonth) {
+            val dayCalendar = (monthStart.clone() as Calendar).apply {
+                set(Calendar.DAY_OF_MONTH, day)
+            }
+            AstraeaWidgetData.eventsOn(events, dayCalendar).firstOrNull()?.let {
+                firstEventByDay[day] = it.id
+            }
+        }
+
+        val populated = (0 until leading).map { MonthCell(null, false, null) } +
+            (1..daysInMonth).map { day ->
+                MonthCell(
+                    day = day,
+                    isToday = isCurrentMonth && day == today.get(Calendar.DAY_OF_MONTH),
+                    firstEventId = firstEventByDay[day],
+                )
+            }
+        val trailing = (7 - populated.size % 7) % 7
+        return populated + (0 until trailing).map { MonthCell(null, false, null) }
+    }
+
+    fun dayItemView(context: Context, event: WidgetEvent, scale: Float): RemoteViews =
+        agendaRow(context, event, formatTime(event), scale)
+
+    fun weekItemView(context: Context, event: WidgetEvent, scale: Float): RemoteViews {
+        val weekday = SimpleDateFormat("EEE", Locale.getDefault()).format(event.startCalendar().time)
+        return agendaRow(context, event, "$weekday ${formatTime(event)}", scale)
+    }
+
+    fun monthCellView(
+        context: Context,
+        widgetId: Int,
+        cell: MonthCell,
+        totalCells: Int,
+        scale: Float,
+        accent: WidgetAccent,
+    ): RemoteViews {
+        val canGrowBox = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+        val textScale = if (canGrowBox) scale else scale.coerceAtMost(1.2f)
+        val rowCount = (totalCells / 7).coerceAtLeast(1)
+        val widgetHeight = AstraeaWidgetData.widgetHeight(context, widgetId, 180)
+        // Root padding + header + weekday strip + margins consume roughly 70dp.
+        val cellHeight = ((widgetHeight - 70f) / rowCount).coerceIn(24f, 72f)
+
+        return RemoteViews(context.packageName, R.layout.astraea_widget_month_cell).apply {
+            setTextViewTextSize(R.id.cell_day, TypedValue.COMPLEX_UNIT_SP, 10f * textScale)
+            if (canGrowBox) {
+                setViewLayoutHeight(R.id.cell_root, cellHeight, TypedValue.COMPLEX_UNIT_DIP)
+                setViewLayoutWidth(R.id.cell_day, 18f * scale, TypedValue.COMPLEX_UNIT_DIP)
+                setViewLayoutHeight(R.id.cell_day, 18f * scale, TypedValue.COMPLEX_UNIT_DIP)
+            }
+            if (cell.day == null) {
+                setTextViewText(R.id.cell_day, "")
+                setViewVisibility(R.id.cell_dot, View.INVISIBLE)
+                setInt(R.id.cell_day, "setBackgroundResource", 0)
+            } else {
+                setTextViewText(R.id.cell_day, cell.day.toString())
+                if (cell.firstEventId != null) {
+                    setImageViewResource(R.id.cell_dot, accent.dot)
+                    setViewVisibility(R.id.cell_dot, View.VISIBLE)
+                } else {
+                    setViewVisibility(R.id.cell_dot, View.INVISIBLE)
+                }
+                if (cell.isToday) {
+                    setInt(R.id.cell_day, "setBackgroundResource", accent.dayBackground)
+                    setTextColor(R.id.cell_day, 0xFF161A2E.toInt())
+                } else {
+                    setInt(R.id.cell_day, "setBackgroundResource", 0)
+                    setTextColor(R.id.cell_day, 0xFFFFFFFF.toInt())
+                }
+                setOnClickFillInIntent(
+                    R.id.cell_root,
+                    cell.firstEventId?.let { openEventIntent(it) } ?: Intent(),
+                )
+            }
+        }
+    }
+
+    /**
+     * Builds inline [RemoteViews.RemoteCollectionItems] for API 31+, or returns
+     * `null` if the list exceeds [MAX_INLINE_ITEMS] and should fall back to
+     * [AstraeaWidgetService].
+     */
+    @RequiresApi(Build.VERSION_CODES.S)
+    fun buildCollectionItems(
+        context: Context,
+        widgetId: Int,
+        widgetType: String,
+        offset: Int,
+        scale: Float,
+        accent: WidgetAccent,
+    ): RemoteViews.RemoteCollectionItems? {
+        val builder = RemoteViews.RemoteCollectionItems.Builder()
+            .setHasStableIds(false)
+            .setViewTypeCount(1)
+        when (widgetType) {
+            AstraeaWidgetService.TYPE_MONTH -> {
+                val cells = monthCells(context, offset)
+                cells.forEachIndexed { index, cell ->
+                    builder.addItem(
+                        itemId(offset, index),
+                        monthCellView(context, widgetId, cell, cells.size, scale, accent),
+                    )
+                }
+            }
+            AstraeaWidgetService.TYPE_WEEK -> {
+                val rows = weekRows(context, offset)
+                if (rows.size > MAX_INLINE_ITEMS) return null
+                rows.forEachIndexed { index, event ->
+                    builder.addItem(itemId(offset, index), weekItemView(context, event, scale))
+                }
+            }
+            else -> {
+                val rows = dayRows(context, offset)
+                if (rows.size > MAX_INLINE_ITEMS) return null
+                rows.forEachIndexed { index, event ->
+                    builder.addItem(itemId(offset, index), dayItemView(context, event, scale))
+                }
+            }
+        }
+        return builder.build()
     }
 }
 
@@ -97,10 +268,7 @@ private class DayAgendaFactory(
 
     override fun onDataSetChanged() {
         offset = AstraeaWidgetData.periodOffset(context, widgetId)
-        rows = AstraeaWidgetData.eventsOn(
-            AstraeaWidgetData.loadEvents(context),
-            AstraeaWidgetData.startOfToday(offset),
-        )
+        rows = AstraeaWidgetItems.dayRows(context, offset)
         scale = AstraeaWidgetData.widgetScale(context, widgetId, 250f, 110f)
     }
 
@@ -108,13 +276,11 @@ private class DayAgendaFactory(
     override fun getCount() = rows.size
     override fun getLoadingView(): RemoteViews? = null
     override fun getViewTypeCount() = 1
-    override fun getItemId(position: Int) = position.toLong()
-    // The payload can change without changing the period or item count. Do
-    // not let the launcher reuse a previously bound row in that case.
+    override fun getItemId(position: Int) = AstraeaWidgetItems.itemId(offset, position)
     override fun hasStableIds() = false
 
     override fun getViewAt(position: Int): RemoteViews =
-        agendaRow(context, rows[position], formatTime(rows[position]), scale)
+        AstraeaWidgetItems.dayItemView(context, rows[position], scale)
 }
 
 /** This week, Monday–Sunday: one row per event, prefixed with its weekday. */
@@ -130,9 +296,7 @@ private class WeekAgendaFactory(
 
     override fun onDataSetChanged() {
         offset = AstraeaWidgetData.periodOffset(context, widgetId)
-        val start = AstraeaWidgetData.startOfWeek(offset)
-        val end = (start.clone() as Calendar).apply { add(Calendar.DAY_OF_YEAR, 7) }
-        rows = AstraeaWidgetData.eventsBetween(AstraeaWidgetData.loadEvents(context), start, end)
+        rows = AstraeaWidgetItems.weekRows(context, offset)
         scale = AstraeaWidgetData.widgetScale(context, widgetId, 250f, 150f)
     }
 
@@ -140,14 +304,11 @@ private class WeekAgendaFactory(
     override fun getCount() = rows.size
     override fun getLoadingView(): RemoteViews? = null
     override fun getViewTypeCount() = 1
-    override fun getItemId(position: Int) = position.toLong()
+    override fun getItemId(position: Int) = AstraeaWidgetItems.itemId(offset, position)
     override fun hasStableIds() = false
 
-    override fun getViewAt(position: Int): RemoteViews {
-        val event = rows[position]
-        val weekday = SimpleDateFormat("EEE", Locale.getDefault()).format(event.startCalendar().time)
-        return agendaRow(context, event, "$weekday ${formatTime(event)}", scale)
-    }
+    override fun getViewAt(position: Int): RemoteViews =
+        AstraeaWidgetItems.weekItemView(context, rows[position], scale)
 }
 
 /**
@@ -159,110 +320,29 @@ private class MonthGridFactory(
     private val context: Context,
     private val widgetId: Int,
 ) : RemoteViewsService.RemoteViewsFactory {
-    private var cells: List<Cell> = emptyList()
+    private var cells: List<AstraeaWidgetItems.MonthCell> = emptyList()
     private var scale = 1f
     private var offset = 0
     private var accent = WidgetAccent.BITCOIN
-
-    /** [day] is null for the blank cells before the 1st. */
-    private data class Cell(val day: Int?, val isToday: Boolean, val firstEventId: String?)
 
     override fun onCreate() {}
 
     override fun onDataSetChanged() {
         scale = AstraeaWidgetData.widgetScale(context, widgetId, 250f, 180f)
         accent = AstraeaWidgetData.widgetAccent(context, widgetId)
-        val events = AstraeaWidgetData.loadEvents(context)
         offset = AstraeaWidgetData.periodOffset(context, widgetId)
-        val monthStart = AstraeaWidgetData.startOfMonth(offset)
-        val today = Calendar.getInstance()
-        val isCurrentMonth = monthStart.get(Calendar.MONTH) == today.get(Calendar.MONTH) &&
-            monthStart.get(Calendar.YEAR) == today.get(Calendar.YEAR)
-        val daysInMonth = monthStart.getActualMaximum(Calendar.DAY_OF_MONTH)
-        // Blank cells before the 1st, with the week starting on Monday.
-        val leading = (monthStart.get(Calendar.DAY_OF_WEEK) + 5) % 7
-
-        // First event per day of this month — both the dot and the tap target.
-        val firstEventByDay = mutableMapOf<Int, String>()
-        for (day in 1..daysInMonth) {
-            val dayCalendar = (monthStart.clone() as Calendar).apply {
-                set(Calendar.DAY_OF_MONTH, day)
-            }
-            AstraeaWidgetData.eventsOn(events, dayCalendar).firstOrNull()?.let {
-                firstEventByDay[day] = it.id
-            }
-        }
-
-        val populated = (0 until leading).map { Cell(null, false, null) } +
-            (1..daysInMonth).map { day ->
-                Cell(
-                    day = day,
-                    isToday = isCurrentMonth && day == today.get(Calendar.DAY_OF_MONTH),
-                    firstEventId = firstEventByDay[day],
-                )
-            }
-        // Always provide complete weeks. Besides looking like a calendar, this
-        // makes its row count deterministic for the height calculation below.
-        val trailing = (7 - populated.size % 7) % 7
-        cells = populated + (0 until trailing).map { Cell(null, false, null) }
+        cells = AstraeaWidgetItems.monthCells(context, offset)
     }
 
     override fun onDestroy() { cells = emptyList() }
     override fun getCount() = cells.size
     override fun getLoadingView(): RemoteViews? = null
     override fun getViewTypeCount() = 1
-    override fun getItemId(position: Int) = position.toLong()
+    override fun getItemId(position: Int) = AstraeaWidgetItems.itemId(offset, position)
     override fun hasStableIds() = false
 
-    override fun getViewAt(position: Int): RemoteViews {
-        val cell = cells[position]
-        // The day number sits in a fixed 18dp box (the today-circle). On 31+
-        // the box grows with the text; before that, cap the text so it can't
-        // outgrow the box it's centred in.
-        val canGrowBox = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-        val textScale = if (canGrowBox) scale else scale.coerceAtMost(1.2f)
-        val rowCount = (cells.size / 7).coerceAtLeast(1)
-        val widgetHeight = AstraeaWidgetData.widgetHeight(context, widgetId, 180)
-        // Root padding + header + weekday strip + margins consume roughly 70dp.
-        // Divide the actual remainder between calendar weeks so resizing the
-        // widget grows/shrinks the grid rather than leaving dead space.
-        val cellHeight = ((widgetHeight - 70f) / rowCount).coerceIn(24f, 72f)
-
-        return RemoteViews(context.packageName, R.layout.astraea_widget_month_cell).apply {
-            setTextViewTextSize(R.id.cell_day, TypedValue.COMPLEX_UNIT_SP, 10f * textScale)
-            if (canGrowBox) {
-                setViewLayoutHeight(R.id.cell_root, cellHeight, TypedValue.COMPLEX_UNIT_DIP)
-                setViewLayoutWidth(R.id.cell_day, 18f * scale, TypedValue.COMPLEX_UNIT_DIP)
-                setViewLayoutHeight(R.id.cell_day, 18f * scale, TypedValue.COMPLEX_UNIT_DIP)
-            }
-            if (cell.day == null) {
-                setTextViewText(R.id.cell_day, "")
-                setViewVisibility(R.id.cell_dot, View.INVISIBLE)
-                setInt(R.id.cell_day, "setBackgroundResource", 0)
-            } else {
-                setTextViewText(R.id.cell_day, cell.day.toString())
-                if (cell.firstEventId != null) {
-                    setImageViewResource(R.id.cell_dot, accent.dot)
-                    setViewVisibility(R.id.cell_dot, View.VISIBLE)
-                } else {
-                    setViewVisibility(R.id.cell_dot, View.INVISIBLE)
-                }
-                if (cell.isToday) {
-                    setInt(R.id.cell_day, "setBackgroundResource", accent.dayBackground)
-                    setTextColor(R.id.cell_day, 0xFF161A2E.toInt())
-                } else {
-                    setInt(R.id.cell_day, "setBackgroundResource", 0)
-                    setTextColor(R.id.cell_day, 0xFFFFFFFF.toInt())
-                }
-                // A day with no events has nothing to open; an empty fill-in
-                // intent just opens the app.
-                setOnClickFillInIntent(
-                    R.id.cell_root,
-                    cell.firstEventId?.let { openEventIntent(it) } ?: Intent(),
-                )
-            }
-        }
-    }
+    override fun getViewAt(position: Int): RemoteViews =
+        AstraeaWidgetItems.monthCellView(context, widgetId, cells[position], cells.size, scale, accent)
 }
 
 /** "13:00", or a bullet for an all-day event. */

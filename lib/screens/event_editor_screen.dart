@@ -4,6 +4,7 @@ import 'package:timezone/timezone.dart' as tz;
 import 'package:uuid/uuid.dart';
 
 import '../l10n/app_localizations.dart';
+import '../models/event_attendee.dart';
 import '../models/event_model.dart';
 import '../models/event_place.dart';
 import '../models/reminder_model.dart';
@@ -13,6 +14,7 @@ import '../providers/settings_provider.dart';
 import '../services/geocoding_service.dart';
 import '../utils/event_color.dart';
 import '../utils/formatter.dart';
+import 'widgets/attendee_picker.dart';
 import 'widgets/place_location.dart';
 import 'widgets/timezone_picker.dart';
 import '../widgets/astraea_ui.dart';
@@ -44,6 +46,7 @@ class _EventEditorScreenState extends ConsumerState<EventEditorScreen> {
   RecurrenceType _recurrence = RecurrenceType.none;
   DateTime? _recurrenceEnd;
   List<Reminder> _reminders = const [Reminder(minutesBefore: 15)];
+  List<EventAttendee> _attendees = const [];
   int _colorValue = kEventColorPalette.first;
   bool _saving = false;
   EventPlace? _place;
@@ -74,6 +77,7 @@ class _EventEditorScreenState extends ConsumerState<EventEditorScreen> {
           ? null
           : Formatter.toZoned(e.recurrenceEnd!, e.timezone);
       _reminders = List.of(e.reminders);
+      _attendees = List.of(e.attendees);
       _colorValue = parseEventColor(e.color).toARGB32();
     } else {
       final day = widget.initialDay ?? DateTime.now();
@@ -266,9 +270,13 @@ class _EventEditorScreenState extends ConsumerState<EventEditorScreen> {
       color: '0x${_colorValue.toRadixString(16).padLeft(8, '0').toUpperCase()}',
       location: _locationText,
       place: prepared.place,
+      attendees: _attendees,
       synced: false,
       nostrEventId: existing?.nostrEventId,
       syncOwnerPubkey: existing?.syncOwnerPubkey,
+      formstrViewKey: existing?.formstrViewKey,
+      formstrEventId: existing?.formstrEventId,
+      formstrCalendarId: existing?.formstrCalendarId,
       createdAt: existing?.createdAt ?? now,
       // The notifier advances this at Nostr's whole-second resolution. Keep
       // the stored value when editing so an edit made before a prior synthetic
@@ -543,6 +551,25 @@ class _EventEditorScreenState extends ConsumerState<EventEditorScreen> {
                     ],
                   ),
                 ),
+              ),
+              const SizedBox(height: 18),
+              AttendeesEditorSection(
+                attendees: _attendees,
+                onAdd: (attendee) {
+                  if (_attendees.any(
+                    (a) => a.pubkeyHex == attendee.pubkeyHex,
+                  )) {
+                    return;
+                  }
+                  setState(() => _attendees = [..._attendees, attendee]);
+                },
+                onRemove: (attendee) {
+                  setState(
+                    () => _attendees = _attendees
+                        .where((a) => a.pubkeyHex != attendee.pubkeyHex)
+                        .toList(),
+                  );
+                },
               ),
               const SizedBox(height: 18),
               AstraeaSection(
